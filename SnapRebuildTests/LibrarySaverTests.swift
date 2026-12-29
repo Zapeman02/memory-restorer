@@ -1,3 +1,5 @@
+import AVFoundation
+import CoreLocation
 import Photos
 import SnapCore
 import Testing
@@ -92,6 +94,42 @@ private func saveByHand(_ memory: Memory, from export: SnapExport, date: Date, p
     let matches = try await DuplicateFinder.find(export.memories, in: export, among: [asset]) { _ in }
     #expect(matches.keys.map(\.self) == [video.id])
     #expect(matches[video.id]?.memoryHasMore == false)
+
+    // Videos that are only in iCloud are first compared by this picture.
+    let poster = try #require(DuplicateFinder.smallPicture(of: asset))
+    for other in export.videos {
+        let print = try await export.fingerprint(of: other).finished
+        #expect(print.mayBeVideo(startingWith: poster, length: asset.duration) == (other.id == video.id))
+    }
+}
+
+@MainActor
+@Test func prefersTheVideoWithSound() async throws {
+    let zips = try FileManager.default.contentsOfDirectory(at: smallExport, includingPropertiesForKeys: nil)
+        .filter { $0.pathExtension == "zip" }
+    let export = try await SnapExport(zips: zips)
+    var video: Memory?
+    for candidate in export.videos where video == nil {
+        if try await export.fingerprint(of: candidate).finished.hasSound { video = candidate }
+    }
+    let memory = try #require(video)
+    let file = URL.temporaryDirectory.appending(path: "\(UUID()).mp4")
+    try await export.withFinishedVideo(memory) { original in
+        let silent = AVMutableComposition()
+        let asset = AVURLAsset(url: original)
+        let source = try #require(try await asset.loadTracks(withMediaType: .video).first)
+        let track = try #require(silent.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid))
+        try await track.insertTimeRange(source.load(.timeRange), of: source, at: .zero)
+        track.preferredTransform = try await source.load(.preferredTransform)
+        let session = try #require(AVAssetExportSession(asset: silent, presetName: AVAssetExportPresetPassthrough))
+        // A track does not keep its file open, so the asset has to live until here.
+        try await session.export(to: file, as: .mp4)
+        withExtendedLifetime(asset) {}
+    }
+    let assetID = try #require(try addToPhotos(file, like: memory))
+    let asset = try #require(PHAsset.fetchAssets(withLocalIdentifiers: [assetID], options: nil).firstObject)
+    let matches = try await DuplicateFinder.find([memory], in: export, among: [asset]) { _ in }
+    #expect(matches[memory.id]?.memoryHasMore == true)
 }
 
 @MainActor
@@ -123,4 +161,16 @@ private func saveByHand(_ memory: Memory, from export: SnapExport, date: Date, p
     #expect(again.saved == 0 && again.skipped == 5)
     #expect(try FileManager.default.contentsOfDirectory(atPath: folder.path).count == files.count)
     again.forgetFinishedZips(.snapchat)
+}
+
+/// Not on the main actor, since Photos makes the change on a thread of its own.
+private nonisolated func addToPhotos(_ video: URL, like memory: Memory) throws -> String? {
+    var id: String?
+    try PHPhotoLibrary.shared().performChangesAndWait {
+        let request = PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: video)
+        request?.creationDate = memory.date
+        request?.location = memory.place.map { CLLocation(latitude: $0.latitude, longitude: $0.longitude) }
+        id = request?.placeholderForCreatedAsset?.localIdentifier
+    }
+    return id
 }

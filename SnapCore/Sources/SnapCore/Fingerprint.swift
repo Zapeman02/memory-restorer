@@ -78,16 +78,22 @@ public struct Fingerprint: Sendable {
 public struct MediaFingerprint: Sendable {
     private static let moments = [0.1, 0.3, 0.5, 0.7, 0.9]
     private static let maxLengthDifference = 0.35
+    private static let maxPosterDifference = 15.0
 
     /// Nil for a photo.
     private let duration: Double?
     /// Nil where the picture is nearly blank.
     private let frames: [Fingerprint?]
+    /// The first picture of a video, or nil when it is nearly blank.
+    private let start: Fingerprint?
+    public let hasSound: Bool
 
     public var aspectRatio: Double? { frames.compactMap(\.self).first?.aspectRatio }
 
     public init(photo: CGImage) {
         duration = nil
+        start = nil
+        hasSound = false
         frames = [Fingerprint(photo)]
     }
 
@@ -106,6 +112,12 @@ public struct MediaFingerprint: Sendable {
         }
         duration = length
         self.frames = frames
+        start = Fingerprint(try await generator.image(at: .zero).image)
+        var hasSound = false
+        for track in try await video.loadTracks(withMediaType: .audio) where !hasSound {
+            hasSound = try await track.load(.segments).contains { !$0.isEmpty }
+        }
+        self.hasSound = hasSound
     }
 
     /// The average colour difference, or nil when it is not the same photo or video.
@@ -120,6 +132,13 @@ public struct MediaFingerprint: Sendable {
         }
         guard distances.count * 2 > frames.count else { return nil }
         return distances.reduce(0, +) / Double(distances.count)
+    }
+
+    /// A quick look at the length and first picture, to tell whether a video is worth downloading.
+    public func mayBeVideo(startingWith poster: CGImage, length: Double) -> Bool {
+        guard hasLength(length) else { return false }
+        guard let start, let poster = Fingerprint(poster) else { return true }
+        return start.difference(to: poster) <= Self.maxPosterDifference
     }
 
     public func hasLength(_ seconds: Double) -> Bool {

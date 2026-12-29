@@ -301,6 +301,16 @@
         }
       }
     },
+    "%lld of %lld memories are saved": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld av %2$lld minnen är sparade"
+          }
+        }
+      }
+    },
     "%lld of %lld memories found": {
       "localizations": {
         "sv": {
@@ -344,46 +354,6 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld foton och videor ligger i mappen du valde."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "%lld photos in them are not saved": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld photo in them is not saved"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld photos in them are not saved"
-                }
-              }
-            }
-          }
-        },
-        "sv": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld foto i dem är inte sparat"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld foton i dem är inte sparade"
                 }
               }
             }
@@ -447,46 +417,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld att kontrollera"
-          }
-        }
-      }
-    },
-    "%lld videos are moved into the app first": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld video is moved into the app first"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld videos are moved into the app first"
-                }
-              }
-            }
-          }
-        },
-        "sv": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld video flyttas till appen först"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld videor flyttas till appen först"
-                }
-              }
-            }
           }
         }
       }
@@ -1007,6 +937,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Allt i Bilder kopieras, tillsammans med de Snapchat-minnen som inte finns där än. Gömda bilder tas inte med."
+          }
+        }
+      }
+    },
+    "Everything is saved. You can delete the ZIP files.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allt är sparat. Du kan radera ZIP-filerna."
           }
         }
       }
@@ -2083,16 +2023,6 @@
         }
       }
     },
-    "The ZIP files still take up space": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP-filerna tar fortfarande plats"
-          }
-        }
-      }
-    },
     "The finished ZIP files are fine. Move them away or free up space, then continue with the years that are left.": {
       "localizations": {
         "sv": {
@@ -2113,16 +2043,6 @@
         }
       }
     },
-    "The photos that are not saved are lost, and so is everything under Removed. This cannot be undone.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Foton som inte är sparade försvinner, och allt under Borttagna också. Det går inte att ångra."
-          }
-        }
-      }
-    },
     "The place is unclear": {
       "localizations": {
         "sv": {
@@ -2139,6 +2059,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resten kan ligga i en ZIP-fil du inte har lagt till, eller vara raderade från Snapchat."
+          }
+        }
+      }
+    },
+    "The rest stay in the app until you save or remove them.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resten ligger kvar i appen tills du sparar eller tar bort dem."
           }
         }
       }

@@ -188,7 +188,6 @@ final class SnapRebuildUITests: XCTestCase {
 
         let app = launch(export: "deletable")
         app.buttons["Show my memories"].tap()
-        // Only one photo is saved, so every video has to be moved.
         app.buttons["Select"].tap()
         app.buttons.matching(identifier: "memory").element(boundBy: 0)
             .coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
@@ -196,25 +195,29 @@ final class SnapRebuildUITests: XCTestCase {
         app.buttons["Save"].tap()
         app.buttons["Save to Photos"].tap()
         allowPhotoAccess()
+        // Nothing can be deleted while most of it is not saved.
+        let progress = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '1 of ' AND label ENDSWITH 'are saved'")).firstMatch
+        XCTAssertTrue(progress.waitForExistence(timeout: 30))
         let delete = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Free up'")).firstMatch
-        XCTAssertTrue(delete.waitForExistence(timeout: 30))
+        sleep(1)
+        XCTAssertFalse(delete.exists)
+        XCTAssertFalse(app.alerts.firstMatch.exists)
+        capture("some-saved")
+        app.buttons["Close"].tap()
+
+        app.buttons["Cancel"].tap()
+        app.buttons["Save"].tap()
+        app.switches.matching(NSPredicate(format: "label BEGINSWITH 'Include'")).firstMatch
+            .coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
+        app.buttons["Save to Photos"].tap()
+        XCTAssertTrue(delete.waitForExistence(timeout: 60))
         sleep(1)
         capture("delete-zips")
         if !app.alerts.firstMatch.exists { delete.tap() }
         app.alerts.buttons["Delete"].tap()
-        XCTAssertTrue(app.tabBars.buttons["Unsure"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.tabBars.firstMatch.waitForNonExistence(timeout: 10))
         let left = try files.contentsOfDirectory(atPath: folder.path).filter { $0.hasSuffix(".zip") }
         XCTAssertEqual(left, [])
-
-        XCTAssertTrue(app.tabBars.buttons["Album"].exists)
-        let memories = app.buttons.matching(identifier: "memory")
-        XCTAssertTrue(memories.firstMatch.waitForExistence(timeout: 5))
-        sleep(1)
-        capture("after-deleting")
-        memories.firstMatch.tap()
-        XCTAssertTrue(app.sliders.firstMatch.waitForExistence(timeout: 10), "The moved video plays")
-        sleep(1)
-        capture("moved-video")
     }
 
     func testMovingZipsIntoTheApp() throws {

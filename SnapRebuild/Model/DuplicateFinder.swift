@@ -7,7 +7,7 @@ import UIKit
 struct DuplicateFinder {
     struct Match {
         let assetID: String
-        /// The memory has a place, text, date or resolution that the existing one lacks.
+        /// The memory has a place, text, date, sound or resolution that the existing one lacks.
         let memoryHasMore: Bool
     }
 
@@ -21,6 +21,7 @@ struct DuplicateFinder {
         let existing: Existing
         let distance: Double
         let lacksText: Bool
+        let hasSound: Bool
         let pixelWidth: Int
     }
 
@@ -43,10 +44,11 @@ struct DuplicateFinder {
             guard shapes.contains(where: { abs(shape / $0 - 1) < 0.03 }) else { return false }
             return asset.mediaType == .image || prints.contains { $0.1.finished.hasLength(asset.duration) }
         }
+        let videos = prints.filter { $0.0.kind == .video }.flatMap { [$0.1.finished, $0.1.withoutOverlay].compactMap(\.self) }
         var existing: [Existing] = []
         for (index, batch) in candidates.batches(of: 4).enumerated() {
             existing += try await concurrently(batch) { asset in
-                await fingerprint(of: asset).map { Existing(asset: asset, fingerprint: $0) }
+                await fingerprint(of: asset, lookingFor: videos).map { Existing(asset: asset, fingerprint: $0) }
             }
             try await step(0.5 + 0.5 * min(Double((index + 1) * 4) / Double(candidates.count), 1))
         }
@@ -60,7 +62,8 @@ struct DuplicateFinder {
                 let plain = print.withoutOverlay?.distance(to: photo.fingerprint)
                 guard let distance = [finished, plain].compactMap(\.self).min() else { return nil }
                 return Pair(memory: memory, existing: photo, distance: distance,
-                            lacksText: plain.map { $0 < finished ?? .infinity } ?? false, pixelWidth: print.pixelWidth)
+                            lacksText: plain.map { $0 < finished ?? .infinity } ?? false,
+                            hasSound: print.finished.hasSound, pixelWidth: print.pixelWidth)
             }
         }
     }
@@ -75,6 +78,7 @@ struct DuplicateFinder {
             let knowsDate = !pair.memory.issues.contains(.noHistoryRow)
             let isWrongDate = abs((asset.creationDate ?? .distantPast).timeIntervalSince(pair.memory.date)) > 24 * 3600
             let memoryHasMore = pair.lacksText
+                || pair.hasSound && !pair.existing.fingerprint.hasSound
                 || pair.memory.place != nil && asset.location == nil
                 || knowsDate && isWrongDate
                 || Double(pair.pixelWidth) > Double(asset.pixelWidth) * 1.1
@@ -83,16 +87,21 @@ struct DuplicateFinder {
         return matches
     }
 
-    private static func fingerprint(of asset: PHAsset) async -> MediaFingerprint? {
-        guard asset.mediaType == .video else { return photoFingerprint(of: asset) }
-        guard let video = await videoFile(of: asset) else { return nil }
+    private static func fingerprint(of asset: PHAsset, lookingFor videos: [MediaFingerprint]) async -> MediaFingerprint? {
+        guard asset.mediaType == .video else { return smallPicture(of: asset).map(MediaFingerprint.init(photo:)) }
+        if let video = await videoFile(of: asset, downloads: false) { return try? await MediaFingerprint(video: video) }
+        // Only in iCloud. The small picture is always on the phone and rules out nearly every other video.
+        guard let poster = smallPicture(of: asset),
+              videos.contains(where: { $0.mayBeVideo(startingWith: poster, length: asset.duration) }),
+              let video = await videoFile(of: asset, downloads: true) else { return nil }
         return try? await MediaFingerprint(video: video)
     }
 
-    /// Nil for videos that are only in iCloud.
-    private static func videoFile(of asset: PHAsset) async -> AVURLAsset? {
+    private static func videoFile(of asset: PHAsset, downloads: Bool) async -> AVURLAsset? {
         let options = PHVideoRequestOptions()
-        options.isNetworkAccessAllowed = false
+        options.isNetworkAccessAllowed = downloads
+        // A smaller version is enough to compare with.
+        if downloads { options.deliveryMode = .mediumQualityFormat }
         options.version = .current
         return await withCheckedContinuation { continuation in
             PHImageManager.default().requestAVAsset(forVideo: asset, options: options) { video, _, _ in
@@ -101,16 +110,16 @@ struct DuplicateFinder {
         }
     }
 
-    private static func photoFingerprint(of asset: PHAsset) -> MediaFingerprint? {
+    static func smallPicture(of asset: PHAsset) -> CGImage? {
         let options = PHImageRequestOptions()
         options.isSynchronous = true
         options.isNetworkAccessAllowed = false
         options.deliveryMode = .highQualityFormat
         options.resizeMode = .fast
-        var result: MediaFingerprint?
+        var result: CGImage?
         PHImageManager.default().requestImage(for: asset, targetSize: CGSize(width: 256, height: 256),
                                               contentMode: .aspectFit, options: options) { image, _ in
-            result = image?.cgImage.map(MediaFingerprint.init(photo:))
+            result = image?.cgImage
         }
         return result
     }

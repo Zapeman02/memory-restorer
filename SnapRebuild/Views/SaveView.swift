@@ -239,7 +239,13 @@ struct SaveView: View {
             if makesZips {
                 Button("Done") { dismiss() }.buttonStyle(PrimaryButtonStyle())
             } else {
-                if let savedNames = job.savedNames, canFreeUp(savedNames) { deletion(savedNames: savedNames) }
+                if let savedNames = job.savedNames {
+                    if canFreeUp(savedNames) {
+                        deletion(savedNames: savedNames)
+                    } else if library.hasZips {
+                        progress(savedNames: savedNames)
+                    }
+                }
                 Button("Open Photos") { if let url = URL(string: "photos-redirect://") { openURL(url) } }
                     .buttonStyle(PrimaryButtonStyle())
             }
@@ -254,24 +260,27 @@ struct SaveView: View {
         }
     }
 
+    /// Deleting the ZIPs too early would lose what is left in them.
     private func canFreeUp(_ savedNames: Set<String>) -> Bool {
-        library.hasZips || library.storedSize(savedNames: savedNames) > 0
+        library.hasZips ? library.unsaved(savedNames: savedNames) == 0 : library.storedSize(savedNames: savedNames) > 0
+    }
+
+    private func progress(savedNames: Set<String>) -> some View {
+        let count = library.count
+        return VStack(spacing: 4) {
+            Text("\(count - library.unsaved(savedNames: savedNames)) of \(count) memories are saved").font(.headline)
+            Text("The rest stay in the app until you save or remove them.").font(.footnote).foregroundStyle(.secondary)
+        }
+        .multilineTextAlignment(.center)
+        .padding(.bottom, 8)
     }
 
     private func deletion(savedNames: Set<String>) -> some View {
-        let photos = library.unsaved(.photo, savedNames: savedNames)
-        let videos = library.hasZips ? library.unsaved(.video, savedNames: savedNames) : 0
         let size = library.zipSize + library.storedSize(savedNames: savedNames)
         return VStack(spacing: 8) {
-            Text(library.hasZips ? "The ZIP files still take up space" : "The saved videos are still in the app too").font(.headline)
-            if photos > 0 {
-                Label("\(photos) photos in them are not saved", systemImage: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange)
-            }
-            if videos > 0 {
-                Label("\(videos) videos are moved into the app first", systemImage: "video.fill")
-                    .foregroundStyle(.secondary)
-            }
+            Text(library.hasZips ? "Everything is saved. You can delete the ZIP files." : "The saved videos are still in the app too")
+                .font(.headline)
+                .multilineTextAlignment(.center)
             Button("Free up \(size.formatted(.byteCount(style: .file)))", role: .destructive) {
                 asksToDelete = true
             }
@@ -291,9 +300,7 @@ struct SaveView: View {
             }
             Button("Not now", role: .cancel) {}
         } message: {
-            Text(photos > 0
-                 ? "The photos that are not saved are lost, and so is everything under Removed. This cannot be undone."
-                 : "What you saved stays in Photos. Everything under Removed is lost. This cannot be undone.")
+            Text("What you saved stays in Photos. Everything under Removed is lost. This cannot be undone.")
         }
     }
 

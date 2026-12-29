@@ -234,8 +234,10 @@ final class Library {
         return storedVideos.value.filter { !needed.contains($0.id) }.compactMap(VideoStore.memory).reduce(0) { $0 + $1.size }
     }
 
-    func unsaved(_ kind: MediaKind, savedNames: Set<String>) -> Int {
-        (album + unsure).count { $0.kind == kind && !$0.isSaved(in: savedNames) }
+    var count: Int { album.count + unsure.count }
+
+    func unsaved(savedNames: Set<String>) -> Int {
+        (album + unsure).count { !$0.isSaved(in: savedNames) }
     }
 
     /// The videos that are neither saved nor removed, piece by piece.
