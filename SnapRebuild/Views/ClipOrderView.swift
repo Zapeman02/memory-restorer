@@ -39,6 +39,12 @@ struct ClipOrderView: View {
                 VStack(spacing: 12) {
                     Button("Join in this order") { finish(order: pieces.map(\.id)) }.buttonStyle(PrimaryButtonStyle())
                     Button("Keep as separate videos") { finish(order: nil) }.buttonStyle(SecondaryButtonStyle())
+                    Button("Remove", role: .destructive) {
+                        library.remove([original.id])
+                        dismiss()
+                    }
+                    .buttonStyle(SecondaryButtonStyle())
+                    .foregroundStyle(.red)
                 }
                 .padding(24)
             }
