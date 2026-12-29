@@ -22,6 +22,9 @@ app_tests() {
 # New names every time, since the simulator's Photos remembers what earlier runs saved.
 rm -rf $out/fresh && python3 testdata/generate.py $out/fresh --seed $RANDOM
 
+python3 testdata/server.py $out/small & server=$!
+trap 'kill $server' EXIT
+
 # The UI tests come first, since they grant the photo access that the other tests need.
 app_tests SnapRebuildUITests
 app_tests SnapRebuildTests

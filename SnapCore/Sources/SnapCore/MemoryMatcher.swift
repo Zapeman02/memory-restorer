@@ -1,3 +1,4 @@
+import CoreLocation
 import Foundation
 
 /// Pairs media files with history rows. The export has no shared ID, so the ZIP timestamp is the only link.
@@ -9,6 +10,8 @@ struct MemoryMatcher {
     }
 
     private static let window: TimeInterval = 2
+    /// Places closer than this count as the same, in metres.
+    private static let samePlace: CLLocationDistance = 20
     private let rows: [MediaKind: [HistoryRow]]
 
     init(rows: [HistoryRow]) {
@@ -33,10 +36,16 @@ struct MemoryMatcher {
             return Match(date: file.day, place: nil, issue: .noHistoryRow)
         }
         let places = Set(found.map(\.place))
-        guard places.count > 1 else { return Match(date: nearest.date, place: nearest.place, issue: nil) }
+        guard places.count > 1, !areClose(places) else { return Match(date: nearest.date, place: nearest.place, issue: nil) }
         var suggestions: [Place] = []
         for case let place? in found.map(\.place) where !suggestions.contains(place) { suggestions.append(place) }
         return Match(date: nearest.date, place: nil, issue: .placeUnclear(suggestions))
+    }
+
+    private func areClose(_ places: Set<Place?>) -> Bool {
+        let known = places.compactMap { $0.map { CLLocation(latitude: $0.latitude, longitude: $0.longitude) } }
+        guard known.count == places.count else { return false }
+        return known.allSatisfy { place in known.allSatisfy { $0.distance(from: place) < Self.samePlace } }
     }
 
     private func distance(_ row: HistoryRow, _ stamp: Date) -> TimeInterval {

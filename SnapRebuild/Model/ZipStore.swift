@@ -45,6 +45,16 @@ enum ZipStore {
         return file
     }
 
+    /// Takes over a finished download. A whole ZIP that is already here may be open, so it is kept.
+    static func receive(_ download: URL, name: String) throws -> URL {
+        try createFolder()
+        let file = folder.appending(path: URL(filePath: name).lastPathComponent)
+        if SnapExport.isReadable(file) { return file }
+        try? FileManager.default.removeItem(at: file)
+        try FileManager.default.moveItem(at: download, to: file)
+        return file
+    }
+
     static func delete(_ zip: URL) async -> Bool {
         NSFileCoordinator().coordinate(writingItemAt: zip, options: .forDeleting, error: nil) { file in
             try? FileManager.default.removeItem(at: file)

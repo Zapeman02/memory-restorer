@@ -97,6 +97,12 @@ final class SnapRebuildUITests: XCTestCase {
         XCTFail("iOS did not ask before deleting")
     }
 
+    private func allowNotifications() {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let button = springboard.alerts.buttons.matching(NSPredicate(format: "label IN %@", ["Allow", "Tillåt"])).firstMatch
+        if button.waitForExistence(timeout: 5) { button.tap() }
+    }
+
     private func allowPhotoAccess() {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let labels = ["Allow Full Access", "Tillåt full åtkomst"]
@@ -362,6 +368,49 @@ final class SnapRebuildUITests: XCTestCase {
         capture("large-saved")
     }
 
+    /// Uses the pretend page in testdata/server.py, which check.sh starts.
+    func testDownloadingFromSnapchat() throws {
+        let app = launch(export: nil, extra: ["-snapchat", "http://localhost:8765/"])
+        app.buttons["Download from Snapchat"].tap()
+        let all = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Download all'")).firstMatch
+        XCTAssertTrue(all.waitForExistence(timeout: 20))
+        capture("download-page")
+        let count = try XCTUnwrap(Int(all.label.filter(\.isNumber)))
+        all.tap()
+        allowNotifications()
+        XCTAssertTrue(app.staticTexts["The link is too old. Download it again."].waitForExistence(timeout: 20))
+        // Every ZIP is cut off once and continues by itself.
+        let open = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Open \(count - 1) ZIP")).firstMatch
+        XCTAssertTrue(open.waitForExistence(timeout: 90))
+        XCTAssertTrue(app.staticTexts["\(count - 1) of \(count) downloaded"].exists)
+        sleep(1)
+        capture("downloaded")
+        // Only the one that failed is fetched again.
+        app.buttons["Download 1 again"].tap()
+        XCTAssertTrue(app.buttons["Starting the downloads"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Download 1 again"].waitForExistence(timeout: 40))
+        XCTAssertTrue(app.staticTexts["\(count - 1) of \(count) downloaded"].exists)
+        open.tap()
+        XCTAssertTrue(app.buttons["Show my memories"].waitForExistence(timeout: 20))
+        XCTAssertFalse(app.alerts.firstMatch.exists, "They are already in the app, so there is nothing to move")
+        app.buttons["Show my memories"].tap()
+        XCTAssertTrue(app.buttons.matching(identifier: "memory").firstMatch.waitForExistence(timeout: 5))
+    }
+
+    func testSettings() throws {
+        let app = launch(export: "small")
+        app.buttons["Show my memories"].tap()
+        app.tabBars.buttons["Settings"].tap()
+        XCTAssertTrue(app.staticTexts["ZIP files in the app"].waitForExistence(timeout: 5))
+        capture("settings")
+        app.buttons["Imported ZIP files"].tap()
+        XCTAssertTrue(app.buttons["Add ZIP files"].waitForExistence(timeout: 5))
+        app.buttons["Close"].tap()
+        app.buttons["Log out from Snapchat"].tap()
+        app.alerts.buttons["Log out"].tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForNonExistence(timeout: 5))
+    }
+
     func testGuide() throws {
         let app = launch(export: nil)
         capture("start")
@@ -375,10 +424,10 @@ final class SnapRebuildUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Add ZIP files"].waitForExistence(timeout: 5))
     }
 
-    private func launch(export: String?, keepsZips: Bool = true) -> XCUIApplication {
+    private func launch(export: String?, keepsZips: Bool = true, extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-resetStorage", "YES",
-                               "-backupFolder", Self.output.appending(path: "backup").path]
+                               "-backupFolder", Self.output.appending(path: "backup").path] + extra
         if let export { app.launchArguments += ["-export", Self.output.appending(path: export).path] }
         let backup = Self.output.appending(path: "backup")
         try? FileManager.default.removeItem(at: backup)

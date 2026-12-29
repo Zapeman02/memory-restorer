@@ -79,7 +79,7 @@ struct PhotoThumbnail: View {
 }
 
 /// Starts with the small version on the phone, and gets sharp once iCloud has delivered the photo.
-private struct PhotoPicture: View {
+struct PhotoPicture: View {
     let asset: PHAsset
     let maxPixels: Double
     let contentMode: ContentMode

@@ -43,12 +43,12 @@ struct GuideView: View {
                     page(4, "Wait for the email", "It can take hours or days. You can follow it on the same page, under Your exports.") {
                         symbol("envelope.badge")
                     }
-                    page(5, "Download every ZIP", "Save all of them in Files. Do not unzip them, since that can destroy the dates.") {
+                    page(5, "Download everything here", "Tap Download from Snapchat on the first page, log in, open My Data and tap Download all. You can leave the app meanwhile.") {
                         file("mydata.zip")
                         file("mydata-2.zip")
                         file("mydata-3.zip")
                     }
-                    page(6, "Choose the ZIPs here", "Select all of them, or add more later. Begin with the one without a number at the end if you take one at a time.") {
+                    page(6, "Or add the ZIPs yourself", "If you downloaded them somewhere else, save them in Files without unzipping them. Begin with the one without a number at the end if you take one at a time.") {
                         symbol("checkmark.circle")
                     }
                 }

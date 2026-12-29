@@ -6,6 +6,7 @@ struct ImportsView: View {
     @Environment(Library.self) private var library
     @Environment(\.dismiss) private var dismiss
     @State private var isPicking = false
+    @State private var showsDownload = false
     @State private var deleted: ImportedZip?
     @State private var asksToMove = false
 
@@ -45,6 +46,7 @@ struct ImportsView: View {
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 12) {
                     Button("Add ZIP files") { isPicking = true }.buttonStyle(PrimaryButtonStyle())
+                    Button("Download from Snapchat") { showsDownload = true }.buttonStyle(SecondaryButtonStyle())
                     if library.hasZipsInFiles {
                         Button("Delete from Files, keep in the app") { asksToMove = true }
                             .buttonStyle(SecondaryButtonStyle())
@@ -64,6 +66,7 @@ struct ImportsView: View {
                 Text("It is only in the app, so what you have not saved from it is lost.")
             }
             .filePicker(isPresented: $isPicking) { await library.add($0) }
+            .fullScreenCover(isPresented: $showsDownload) { DownloadView() }
         }
     }
 
@@ -85,27 +88,5 @@ struct ImportsView: View {
             }
         }
         .padding(.vertical, 6)
-    }
-}
-
-extension View {
-    func asksToDeleteFromFiles(isPresented: Binding<Bool>) -> some View {
-        modifier(DeleteFromFilesAlert(isPresented: isPresented))
-    }
-}
-
-private struct DeleteFromFilesAlert: ViewModifier {
-    @Binding var isPresented: Bool
-
-    @Environment(Library.self) private var library
-
-    func body(content: Content) -> some View {
-        content
-            .alert("Delete the ZIP files from Files?", isPresented: $isPresented) {
-                Button("Yes, delete from Files") { Task { await library.moveZipsIntoApp() } }
-                Button("No, keep them in Files", role: .cancel) {}
-            } message: {
-                Text("They are copied into this app first, so nothing disappears here. They take up the same space until you have saved your memories. If you delete the app, they are gone.")
-            }
     }
 }

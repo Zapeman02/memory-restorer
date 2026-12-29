@@ -377,3 +377,20 @@ private func recompressed(_ memory: Memory, from export: SnapExport, withOverlay
     #expect(!PhotoRenderer.canDecode(Data("not an image".utf8)))
     #expect(!PhotoRenderer.canDecode(Data()))
 }
+
+@Test func placesCloserThan20MetresAreTheSame() {
+    let date = Date(timeIntervalSince1970: 1_700_000_000)
+    let here = Place(latitude: 59.3293, longitude: 18.0686)
+    /// One degree of latitude is about 111 km.
+    func match(metres: Double?) -> MemoryMatcher.Match {
+        let other = metres.map { Place(latitude: here.latitude + $0 / 111_320, longitude: here.longitude) }
+        let rows = [HistoryRow(date: date, kind: .photo, place: here),
+                    HistoryRow(date: date + 1, kind: .photo, place: other)]
+        let main = MediaReference(file: URL(filePath: "/photo.jpg"))
+        return MemoryMatcher(rows: rows).match(MediaFile(stem: "photo", day: date, kind: .photo, zipDate: date, main: main), offset: 0)
+    }
+    #expect(match(metres: 15).place == here)
+    #expect(match(metres: 15).issue == nil)
+    #expect(match(metres: 25).issue != nil)
+    #expect(match(metres: nil).issue != nil)
+}

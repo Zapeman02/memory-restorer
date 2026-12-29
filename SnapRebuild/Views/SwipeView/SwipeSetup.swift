@@ -1,0 +1,129 @@
+import SnapCore
+import SwiftUI
+
+/// Choose which dates to go through.
+struct SwipeSetup<Source: SwipeSource, Removed: View>: View {
+    let source: Source
+    let explanation: LocalizedStringKey
+    var isJoiningVideos = false
+    @ViewBuilder let removedView: Removed
+
+    @State private var start = Date.now
+    @State private var end = Date.now
+    @State private var deck: Deck?
+    @State private var kind: MediaKind?
+
+    private struct Deck: Identifiable {
+        let id = UUID()
+        let items: [Source.Item]
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                if source is Library { CleanPrompt() }
+                if let timeline = source.timeline { choices(timeline) }
+            }
+            .padding(24)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom) { if source.timeline != nil { startButton } }
+        .overlay {
+            if source.timeline == nil { ContentUnavailableView("No photos here", systemImage: "photo") }
+        }
+        .fullScreenCover(item: $deck, onDismiss: source.arrange) { SwipeView(source: source, items: $0.items) }
+        .onAppear {
+            guard let bounds = source.timeline?.bounds, start > bounds.upperBound || end > bounds.upperBound else { return }
+            start = bounds.lowerBound
+            end = bounds.upperBound
+        }
+    }
+
+    @ViewBuilder
+    private func choices(_ timeline: Timeline) -> some View {
+        Text(explanation).foregroundStyle(.secondary)
+        Picker("Show", selection: $kind) {
+            Text("Everything").tag(MediaKind?.none)
+            Text("Only photos").tag(MediaKind?.some(.photo))
+            Text("Only videos").tag(MediaKind?.some(.video))
+        }
+        .pickerStyle(.segmented)
+        ScrollView(.horizontal) {
+            HStack {
+                chip(Text("All"), from: timeline.bounds.lowerBound, to: timeline.bounds.upperBound, in: timeline.bounds)
+                ForEach(timeline.years, id: \.start) { year in
+                    chip(Text(year.start, format: .dateTime.year()), from: year.start, to: year.end - 1, in: timeline.bounds)
+                }
+            }
+        }
+        .scrollIndicators(.hidden)
+        VStack(spacing: 12) {
+            DatePicker("From", selection: $start, in: timeline.bounds, displayedComponents: .date)
+            DatePicker("To", selection: $end, in: timeline.bounds, displayedComponents: .date)
+        }
+        .padding(16)
+        .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 16))
+        if !source.maybe.isEmpty {
+            Button { deck = Deck(items: source.maybe) } label: { maybeRow }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("open-maybe")
+        }
+        if !source.removed.isEmpty {
+            NavigationLink { removedView } label: { RemovedStatistics(items: source.removed, isLink: true) }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("open-removed")
+        }
+    }
+
+    private var startButton: some View {
+        let items = chosen
+        return VStack(alignment: .leading, spacing: 12) {
+            Text("\(items.count) left to swipe").font(.title2.bold())
+            Button("Start") { deck = Deck(items: items) }
+                .buttonStyle(PrimaryButtonStyle())
+                .disabled(items.isEmpty)
+            if isJoiningVideos, kind != .photo {
+                Text("Videos appear here when the split ones are joined.").font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.horizontal, 24)
+        .padding(.vertical, 12)
+        .background(Color(.systemBackground))
+    }
+
+    private var maybeRow: some View {
+        HStack {
+            Label("Maybe (\(source.maybe.count))", systemImage: "questionmark").font(.headline)
+            Spacer()
+            Text("Swipe again").foregroundStyle(.secondary)
+            Image(systemName: "chevron.right").font(.footnote.bold()).foregroundStyle(.secondary)
+        }
+        .padding(16)
+        .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 16))
+        .contentShape(.rect)
+    }
+
+    private var chosen: [Source.Item] {
+        let calendar = Calendar.current
+        let lastDay = calendar.dateInterval(of: .day, for: end)?.end ?? end
+        return source.undecided(kind, from: calendar.startOfDay(for: start), through: lastDay - 1)
+    }
+
+    private func chip(_ title: Text, from first: Date, to last: Date, in bounds: ClosedRange<Date>) -> some View {
+        let from = max(first, bounds.lowerBound), to = min(last, bounds.upperBound)
+        let isChosen = start == from && end == to
+        return Button {
+            start = from
+            end = to
+        } label: {
+            title
+                .font(.headline)
+                .foregroundStyle(isChosen ? .black : .primary)
+                .padding(.horizontal, 18)
+                .frame(minHeight: 44)
+                .background(isChosen ? Color.brand : Color(.secondarySystemBackground), in: .capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isChosen ? .isSelected : [])
+    }
+}
