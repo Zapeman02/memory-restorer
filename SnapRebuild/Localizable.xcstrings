@@ -2685,12 +2685,12 @@
         }
       }
     },
-    "Tap the one you want to keep. Swipe right to keep both." : {
+    "Tap the one you want to keep. Swipe right to keep both or left to remove both." : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tryck på den du vill behålla. Svajpa höger för att behålla båda."
+            "value" : "Tryck på den du vill behålla. Svajpa höger för att behålla båda eller vänster för att ta bort båda."
           }
         }
       }

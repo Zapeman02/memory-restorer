@@ -38,7 +38,7 @@ struct SwipeView<Source: SwipeSource>: View {
                 if index < items.count {
                     cards
                     if other(than: items[index]) != nil {
-                        Text("Tap the one you want to keep. Swipe right to keep both.")
+                        Text("Tap the one you want to keep. Swipe right to keep both or left to remove both.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
@@ -224,7 +224,10 @@ struct SwipeView<Source: SwipeSource>: View {
 
     private func choose(_ decision: Decision) {
         guard index < items.count else { return }
-        decide([(items[index], decision)], leaving: decision)
+        let item = items[index]
+        // Removing a pair removes both. Keeping it only decides on the one that was suggested.
+        let removed = decision == .remove ? other(than: item) : nil
+        decide([(item, decision)] + (removed.map { [($0, .remove)] } ?? []), leaving: decision)
     }
 
     private func keep(_ kept: Source.Item, insteadOf removed: Source.Item) {

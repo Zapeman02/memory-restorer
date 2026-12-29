@@ -490,6 +490,10 @@ final class SnapRebuildUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["2 kept, 2 removed, 0 maybe"].waitForExistence(timeout: 5))
         app.buttons["Undo last"].tap()
         XCTAssertTrue(app.staticTexts["3 of 4"].waitForExistence(timeout: 5))
+        card.swipeLeft()
+        XCTAssertTrue(app.staticTexts["1 kept, 3 removed, 0 maybe"].waitForExistence(timeout: 5))
+        app.buttons["Undo last"].tap()
+        XCTAssertTrue(app.staticTexts["3 of 4"].waitForExistence(timeout: 5))
         // Both are kept, so the one with text is judged on its own.
         card.swipeRight()
         XCTAssertTrue(app.staticTexts["4 of 4"].waitForExistence(timeout: 5))
