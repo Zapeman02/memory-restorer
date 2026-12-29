@@ -95,6 +95,19 @@ struct PhotoPicture: View {
         }
     }
 
+    /// Only the sharp version, since the first one from iCloud can look blurry.
+    nonisolated static func small(_ asset: PHAsset, maxPixels: Double) async -> UIImage? {
+        let options = PHImageRequestOptions()
+        options.isNetworkAccessAllowed = true
+        options.deliveryMode = .highQualityFormat
+        options.resizeMode = .fast
+        return await withCheckedContinuation { continuation in
+            PHImageManager.default().requestImage(
+                for: asset, targetSize: CGSize(width: maxPixels, height: maxPixels), contentMode: .aspectFit, options: options
+            ) { image, _ in continuation.resume(returning: image) }
+        }
+    }
+
     private nonisolated static func versions(of asset: PHAsset, maxPixels: Double) -> AsyncStream<UIImage> {
         AsyncStream { continuation in
             let options = PHImageRequestOptions()

@@ -4,30 +4,31 @@ import SwiftUI
 struct DownloadView: View {
     @Environment(Library.self) private var library
     @Environment(\.dismiss) private var dismiss
-    @State private var host = ""
-    @State private var visit = 0
-    @State private var files = PageFiles()
     @State private var asksToStop = false
 
+    private let files = PageFiles.shared
     private let downloader = SnapchatDownloader.shared
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
                 if downloader.downloads.isEmpty { hint }
-                SnapchatBrowser(start: Self.start, host: $host, files: files).id(visit)
+                SnapchatBrowser()
                 if !missing.isEmpty, !downloader.waitsForSpace || downloader.finished.isEmpty { downloadAll }
                 if !downloader.downloads.isEmpty { downloads }
             }
-            .navigationTitle(host)
+            .navigationTitle(files.host)
             .navigationBarTitleDisplayMode(.inline)
             .task { await files.watch() }
+            // The next download can only be started while the app is open.
+            .onChange(of: downloader.isDownloading, initial: true) { UIApplication.shared.isIdleTimerDisabled = downloader.isDownloading }
+            .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
                 ToolbarItem {
                     Menu("More", systemImage: "ellipsis") {
-                        Button("Reload", systemImage: "arrow.clockwise") { visit += 1 }
-                        Button("Log out from Snapchat", systemImage: "rectangle.portrait.and.arrow.right", action: logOut)
+                        Button("Reload", systemImage: "arrow.clockwise") { SnapchatBrowser.goToStart() }
+                        Button("Log out from Snapchat", systemImage: "rectangle.portrait.and.arrow.right", action: { Task { await SnapchatBrowser.logOut() } })
                     }
                 }
             }
@@ -35,16 +36,13 @@ struct DownloadView: View {
     }
 
     private var downloadAll: some View {
-        let hasFailed = !downloader.failed.isEmpty
-        let title: LocalizedStringKey = if files.isTapping { "Starting the downloads" }
-            else if downloader.waitsForSpace { "Download the next \(missing.count)" }
-            else if hasFailed { "Download \(missing.count) again" }
+        let title: LocalizedStringKey = if downloader.waitsForSpace { "Download the next \(missing.count)" }
+            else if !downloader.failed.isEmpty { "Download \(missing.count) again" }
             else { "Download all \(missing.count)" }
         return Button(title) {
-            Task { await files.tapAll(except: here, reloads: hasFailed) { here.contains($0) } }
+            Task { await files.download(missing) }
         }
         .buttonStyle(PrimaryButtonStyle())
-        .disabled(files.isTapping)
         .padding(16)
     }
 
@@ -75,7 +73,6 @@ struct DownloadView: View {
                     .foregroundStyle(.red)
                     .alert("Stop all downloads?", isPresented: $asksToStop) {
                         Button("Stop", role: .destructive) {
-                            files.stopTapping()
                             downloader.stopAll()
                         }
                         Button("Cancel", role: .cancel) {}
@@ -96,7 +93,7 @@ struct DownloadView: View {
             .scrollBounceBehavior(.basedOnSize)
             let finished = downloader.finished
             if downloader.isDownloading {
-                Text("You can lock the phone and get a notification when it is done. Do not swipe the app away, since that stops the download.")
+                Text("Keep the app open, preferably on a charger. Each file starts when the one before is done. If you leave, you get a notification when you are needed. Do not swipe the app away.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -113,17 +110,4 @@ struct DownloadView: View {
         .background(.bar)
     }
 
-    private func logOut() {
-        Task {
-            await SnapchatBrowser.logOut()
-            visit += 1
-        }
-    }
-
-    private static var start: URL {
-        #if DEBUG
-        if let text = UserDefaults.standard.string(forKey: "snapchat"), let url = URL(string: text) { return url }
-        #endif
-        return URL(string: "https://accounts.snapchat.com")!
-    }
 }

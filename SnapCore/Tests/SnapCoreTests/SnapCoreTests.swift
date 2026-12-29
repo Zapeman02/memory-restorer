@@ -1,5 +1,6 @@
 import AVFoundation
 import CoreGraphics
+import CoreImage
 import Foundation
 import ImageIO
 import Testing
@@ -393,4 +394,40 @@ private func recompressed(_ memory: Memory, from export: SnapExport, withOverlay
     #expect(match(metres: 15).issue == nil)
     #expect(match(metres: 25).issue != nil)
     #expect(match(metres: nil).issue != nil)
+}
+
+private func review(_ score: Float, twin: String? = nil, isUtility: Bool = false, isBlank: Bool = false) -> PhotoReview {
+    PhotoReview(score: score, isUtility: isUtility, isBlank: isBlank, twin: twin)
+}
+
+@Test func suggestsBadPhotosButKeepsTheBestOfSimilarOnes() {
+    let reviews = ["a": review(0.2), "b": review(0.6, twin: "a"), "c": review(0.1, twin: "b"), "d": review(-0.2),
+                   "e": review(-0.8), "f": review(0.5, isUtility: true), "g": review(0, isBlank: true)]
+    let ids = ["a", "b", "c", "d", "e", "f", "g", "not reviewed"]
+    #expect(PhotoReview.flaws(of: ids, in: reviews) == ["a": .similar, "c": .similar, "e": .poor, "f": .utility, "g": .blank])
+    // When the others are gone, the last one is not similar to anything.
+    #expect(PhotoReview.flaws(of: ["c"], in: reviews).isEmpty)
+}
+
+@Test func findsBlurryAndSimilarPhotos() async throws {
+    let file = URL(filePath: "/System/Library/Desktop Pictures/.thumbnails/Tree.heic")
+    guard let photo = CIImage(contentsOf: file) else { return }
+    let area = photo.extent
+    func image(_ image: CIImage) throws -> CGImage { try #require(CIContext().createCGImage(image, from: image.extent)) }
+    let sharp = try image(photo)
+    let moved = try image(photo.cropped(to: area.insetBy(dx: 6, dy: 6)))
+    let blurry = try image(photo.clampedToExtent().applyingGaussianBlur(sigma: 6).cropped(to: area))
+    let blank = try image(CIImage(color: .gray).cropped(to: area))
+
+    var reviewer = PhotoReviewer()
+    var reviews: [String: PhotoReview] = [:]
+    let photos = [("sharp", sharp, 0.0), ("moved", moved, 5), ("blurry", blurry, 10), ("blank", blank, 15), ("later", sharp, 500), ("much later", moved, 900)]
+    for (id, photo, seconds) in photos {
+        reviews[id] = try await reviewer.review(photo, id: id, date: Date(timeIntervalSince1970: seconds))
+    }
+    let flaws = PhotoReview.flaws(of: photos.map(\.0), in: reviews)
+    #expect(flaws["blurry"] == .poor)
+    #expect(flaws["blank"] == .blank)
+    #expect(flaws["later"] == nil && flaws["much later"] == nil)
+    #expect([flaws["sharp"], flaws["moved"]].count { $0 == .similar } == 1)
 }

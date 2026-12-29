@@ -18,7 +18,7 @@ struct SecondaryButtonStyle: ButtonStyle {
         configuration.label
             .font(.headline)
             .frame(maxWidth: .infinity, minHeight: 54)
-            .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 16))
+            .background(Color(.systemGray4), in: .rect(cornerRadius: 16))
             .opacity(configuration.isPressed ? 0.7 : 1)
     }
 }

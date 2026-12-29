@@ -16,6 +16,7 @@ struct SwipeSetup<Source: SwipeSource, Removed: View>: View {
     private struct Deck: Identifiable {
         let id = UUID()
         let items: [Source.Item]
+        var flaws: [String: PhotoFlaw] = [:]
     }
 
     var body: some View {
@@ -27,21 +28,36 @@ struct SwipeSetup<Source: SwipeSource, Removed: View>: View {
             .padding(24)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .safeAreaInset(edge: .bottom) { if source.timeline != nil { startButton } }
         .overlay {
             if source.timeline == nil { ContentUnavailableView("No photos here", systemImage: "photo") }
         }
-        .fullScreenCover(item: $deck, onDismiss: source.arrange) { SwipeView(source: source, items: $0.items) }
+        .fullScreenCover(item: $deck, onDismiss: arrange) { SwipeView(source: source, items: $0.items, flaws: $0.flaws) }
         .onAppear {
+            source.updateSuggestions()
             guard let bounds = source.timeline?.bounds, start > bounds.upperBound || end > bounds.upperBound else { return }
             start = bounds.lowerBound
             end = bounds.upperBound
         }
     }
 
+    private func arrange() {
+        source.arrange()
+        source.updateSuggestions()
+    }
+
+    private var suggested: [Source.Item] {
+        let flaws = source.suggestions.flaws
+        return flaws.isEmpty ? [] : source.undecided(.photo, from: .distantPast, through: .distantFuture).filter { flaws[$0.id] != nil }
+    }
+
     @ViewBuilder
     private func choices(_ timeline: Timeline) -> some View {
-        Text(explanation).foregroundStyle(.secondary)
+        let suggested = suggested
+        SuggestionsSection(source: source, suggested: suggested) { deck = Deck(items: suggested, flaws: source.suggestions.flaws) }
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Or go through everything").font(.title3.bold())
+            Text(explanation).foregroundStyle(.secondary)
+        }
         Picker("Show", selection: $kind) {
             Text("Everything").tag(MediaKind?.none)
             Text("Only photos").tag(MediaKind?.some(.photo))
@@ -63,6 +79,7 @@ struct SwipeSetup<Source: SwipeSource, Removed: View>: View {
         }
         .padding(16)
         .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 16))
+        startButton
         if !source.maybe.isEmpty {
             Button { deck = Deck(items: source.maybe) } label: { maybeRow }
                 .buttonStyle(.plain)
@@ -80,15 +97,12 @@ struct SwipeSetup<Source: SwipeSource, Removed: View>: View {
         return VStack(alignment: .leading, spacing: 12) {
             Text("\(items.count) left to swipe").font(.title2.bold())
             Button("Start") { deck = Deck(items: items) }
-                .buttonStyle(PrimaryButtonStyle())
+                .buttonStyle(SecondaryButtonStyle())
                 .disabled(items.isEmpty)
             if isJoiningVideos, kind != .photo {
                 Text("Videos appear here when the split ones are joined.").font(.footnote).foregroundStyle(.secondary)
             }
         }
-        .padding(.horizontal, 24)
-        .padding(.vertical, 12)
-        .background(Color(.systemBackground))
     }
 
     private var maybeRow: some View {

@@ -15,7 +15,7 @@ struct DownloadRow: View {
                 } else if case .failed = download.state, download.resumeData == nil {
                     Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
                 } else {
-                    if download.state == .running {
+                    if download.state == .running, download.received > 0 {
                         Button("Pause", systemImage: "pause.fill") { downloader.pause(download.id) }
                     } else if download.resumeData != nil, download.state != .waiting {
                         Button("Continue", systemImage: "arrow.clockwise") { downloader.resume(download.id) }
@@ -35,7 +35,8 @@ struct DownloadRow: View {
         let received = download.received.formatted(.byteCount(style: .file))
         let total = download.total.formatted(.byteCount(style: .file))
         return switch download.state {
-        case .running where download.received == 0: Text("Waiting for its turn")
+        case .queued: Text("Waiting for its turn")
+        case .running where download.received == 0: Text("Starting")
         case .running: download.total > 0 ? Text("\(received) of \(total)") : Text(verbatim: received)
         case .waiting: Text("Lost the connection. Trying again.")
         case .stopped: Text("Paused at \(received) of \(total)")

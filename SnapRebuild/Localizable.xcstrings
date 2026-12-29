@@ -1,59 +1,79 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "%@ is not complete (%@). Download it again.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ är inte komplett (%2$@). Ladda ner den igen."
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ is not complete (%@). Download it again." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ är inte komplett (%2$@). Ladda ner den igen."
           }
         }
       }
     },
-    "%@ of %@": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ av %2$@"
+    "%@ of %@" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ av %2$@"
           }
         }
       }
     },
-    "%lld ZIP files ready": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld ZIP file ready"
+    "%lld already in Photos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld finns redan i Bilder"
+          }
+        }
+      }
+    },
+    "%lld could not be saved" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld kunde inte sparas"
+          }
+        }
+      }
+    },
+    "%lld files could not be understood" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld file could not be understood"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld ZIP files ready"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld files could not be understood"
                 }
               }
             }
           }
         },
-        "sv": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld ZIP-fil klar"
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld fil gick inte att tolka"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld ZIP-filer klara"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld filer gick inte att tolka"
                 }
               }
             }
@@ -61,119 +81,59 @@
         }
       }
     },
-    "%lld already in Photos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld finns redan i Bilder"
+    "%lld kept, %lld removed, %lld maybe" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld behållna, %2$lld borttagna, %3$lld kanske"
           }
         }
       }
     },
-    "%lld could not be saved": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld kunde inte sparas"
+    "%lld left to swipe" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld kvar att svajpa"
           }
         }
       }
     },
-    "%lld files could not be understood": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld file could not be understood"
+    "%lld memories added to Photos" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld memory added to Photos"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld files could not be understood"
-                }
-              }
-            }
-          }
-        },
-        "sv": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld fil gick inte att tolka"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld filer gick inte att tolka"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "%lld kept, %lld removed, %lld maybe": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld behållna, %2$lld borttagna, %3$lld kanske"
-          }
-        }
-      }
-    },
-    "%lld left to swipe": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld kvar att svajpa"
-          }
-        }
-      }
-    },
-    "%lld memories added to Photos": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld memory added to Photos"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld memories added to Photos"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld memories added to Photos"
                 }
               }
             }
           }
         },
-        "sv": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld minne tillagt i Bilder"
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minne tillagt i Bilder"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld minnen tillagda i Bilder"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minnen tillagda i Bilder"
                 }
               }
             }
@@ -181,79 +141,39 @@
         }
       }
     },
-    "%lld memories are added to the album Snapchat Memories in Photos.": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld memory is added to the album Snapchat Memories in Photos."
+    "%lld memories are added to the album Snapchat Memories in Photos." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld memory is added to the album Snapchat Memories in Photos."
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld memories are added to the album Snapchat Memories in Photos."
-                }
-              }
-            }
-          }
-        },
-        "sv": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld minne läggs till i albumet Snapchat Memories i Bilder."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld minnen läggs till i albumet Snapchat Memories i Bilder."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "%lld memories are copied.": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld memory is copied."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld memories are copied."
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld memories are added to the album Snapchat Memories in Photos."
                 }
               }
             }
           }
         },
-        "sv": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld minne kopieras."
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minne läggs till i albumet Snapchat Memories i Bilder."
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld minnen kopieras."
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minnen läggs till i albumet Snapchat Memories i Bilder."
                 }
               }
             }
@@ -261,119 +181,39 @@
         }
       }
     },
-    "%lld memories are in other ZIP files or deleted from Snapchat": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld memory is in another ZIP file or deleted from Snapchat"
+    "%lld memories are copied." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld memory is copied."
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld memories are in other ZIP files or deleted from Snapchat"
-                }
-              }
-            }
-          }
-        },
-        "sv": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld minne finns i en annan ZIP-fil eller är raderat från Snapchat"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld minnen finns i andra ZIP-filer eller är raderade från Snapchat"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "%lld of %lld": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld av %2$lld"
-          }
-        }
-      }
-    },
-    "%lld of %lld downloaded": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld av %2$lld nedladdade"
-          }
-        }
-      }
-    },
-    "%lld of %lld memories are saved": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld av %2$lld minnen är sparade"
-          }
-        }
-      }
-    },
-    "%lld of %lld memories found": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld av %2$lld minnen hittade"
-          }
-        }
-      }
-    },
-    "%lld photos and videos are in the folder you chose.": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld photo or video is in the folder you chose."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld photos and videos are in the folder you chose."
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld memories are copied."
                 }
               }
             }
           }
         },
-        "sv": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld foto eller video ligger i mappen du valde."
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minne kopieras."
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld foton och videor ligger i mappen du valde."
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minnen kopieras."
                 }
               }
             }
@@ -381,99 +221,39 @@
         }
       }
     },
-    "%lld photos ready": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld photo ready"
+    "%lld memories are in other ZIP files or deleted from Snapchat" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld memory is in another ZIP file or deleted from Snapchat"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld photos ready"
-                }
-              }
-            }
-          }
-        },
-        "sv": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld foto klart"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld foton klara"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "%lld selected": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld valda"
-          }
-        }
-      }
-    },
-    "%lld to check": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld att kontrollera"
-          }
-        }
-      }
-    },
-    "%lld videos ready": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld video ready"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld videos ready"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld memories are in other ZIP files or deleted from Snapchat"
                 }
               }
             }
           }
         },
-        "sv": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld video klar"
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minne finns i en annan ZIP-fil eller är raderat från Snapchat"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld videor klara"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minnen finns i andra ZIP-filer eller är raderade från Snapchat"
                 }
               }
             }
@@ -481,310 +261,79 @@
         }
       }
     },
-    "%lld were already saved": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld var redan sparade"
+    "%lld of %lld" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld av %2$lld"
           }
         }
       }
     },
-    "A backup for a computer or cloud storage": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En säkerhetskopia för datorn eller en molntjänst"
+    "%lld of %lld downloaded" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld av %2$lld nedladdade"
           }
         }
       }
     },
-    "About %@ left": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ungefär %@ kvar"
+    "%lld of %lld memories are saved" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld av %2$lld minnen är sparade"
           }
         }
       }
     },
-    "Add ZIP files": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lägg till ZIP-filer"
+    "%lld of %lld memories found" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld av %2$lld minnen hittade"
           }
         }
       }
     },
-    "Adding to Photos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lägger till i Bilder"
-          }
-        }
-      }
-    },
-    "Album": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Album"
-          }
-        }
-      }
-    },
-    "All": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alla"
-          }
-        }
-      }
-    },
-    "All ZIP files are downloaded": {
-      "extractionState": "stale",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alla ZIP-filer är nedladdade"
-          }
-        }
-      }
-    },
-    "All done": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allt klart"
-          }
-        }
-      }
-    },
-    "Allow full access in Settings to go through your photos.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tillåt full åtkomst i Inställningar för att gå igenom dina bilder."
-          }
-        }
-      }
-    },
-    "Allow full access in Settings. It is needed to avoid saving the same photo twice.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tillåt full åtkomst i Inställningar. Det behövs för att samma foto inte ska sparas två gånger."
-          }
-        }
-      }
-    },
-    "Already in Photos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Finns redan i Bilder"
-          }
-        }
-      }
-    },
-    "Cancel": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avbryt"
-          }
-        }
-      }
-    },
-    "Check that the app has full access to Photos and that there is free space.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kontrollera att appen har full åtkomst till Bilder och att det finns ledigt utrymme."
-          }
-        }
-      }
-    },
-    "Check that there is enough free space and try again.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kontrollera att det finns tillräckligt med ledigt utrymme och försök igen."
-          }
-        }
-      }
-    },
-    "Choose a folder and start": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Välj mapp och starta"
-          }
-        }
-      }
-    },
-    "Chosen place": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vald plats"
-          }
-        }
-      }
-    },
-    "Clean up Photos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rensa i Bilder"
-          }
-        }
-      }
-    },
-    "Close": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stäng"
-          }
-        }
-      }
-    },
-    "Continue": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fortsätt"
-          }
-        }
-      }
-    },
-    "Copying to ZIP files": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopierar till ZIP-filer"
-          }
-        }
-      }
-    },
-    "Could not delete": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Det gick inte att ta bort"
-          }
-        }
-      }
-    },
-    "Could not rebuild": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Det gick inte att återskapa"
-          }
-        }
-      }
-    },
-    "Could not save": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Det gick inte att spara"
-          }
-        }
-      }
-    },
-    "Date": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Datum"
-          }
-        }
-      }
-    },
-    "Delete": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Radera"
-          }
-        }
-      }
-    },
-    "Delete %lld from Photos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Radera %lld från Bilder"
-          }
-        }
-      }
-    },
-    "Delete %lld memories for good?": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Delete %lld memory for good?"
+    "%lld photos and videos are in the folder you chose." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photo or video is in the folder you chose."
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Delete %lld memories for good?"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photos and videos are in the folder you chose."
                 }
               }
             }
           }
         },
-        "sv": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Radera %lld minne för gott?"
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld foto eller video ligger i mappen du valde."
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Radera %lld minnen för gott?"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld foton och videor ligger i mappen du valde."
                 }
               }
             }
@@ -792,939 +341,39 @@
         }
       }
     },
-    "Delete %lld memories?": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Delete %lld memory?"
+    "%lld photos ready" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photo ready"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Delete %lld memories?"
-                }
-              }
-            }
-          }
-        },
-        "sv": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Radera %lld minne?"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Radera %lld minnen?"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "Delete from Files, keep in the app": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Radera från Filer, behåll i appen"
-          }
-        }
-      }
-    },
-    "Delete the ZIP files from Files?": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Radera ZIP-filerna från Filer?"
-          }
-        }
-      }
-    },
-    "Delete the ZIP files you used?": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vill du radera ZIP-filerna du använt?"
-          }
-        }
-      }
-    },
-    "Delete the saved videos from the app?": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Radera de sparade videorna ur appen?"
-          }
-        }
-      }
-    },
-    "Delete this ZIP file?": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Radera den här ZIP-filen?"
-          }
-        }
-      }
-    },
-    "Deleted from Photos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Raderade från Bilder"
-          }
-        }
-      }
-    },
-    "Do you have more photos to clean up?": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Har du fler foton du vill rensa?"
-          }
-        }
-      }
-    },
-    "Does the photo look good?": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ser bilden bra ut?"
-          }
-        }
-      }
-    },
-    "Does the video look good?": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ser videon bra ut?"
-          }
-        }
-      }
-    },
-    "Done": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klar"
-          }
-        }
-      }
-    },
-    "Done!": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klart!"
-          }
-        }
-      }
-    },
-    "Download %lld again": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ladda ner %lld igen"
-          }
-        }
-      }
-    },
-    "Download all %lld": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ladda ner alla %lld"
-          }
-        }
-      }
-    },
-    "Download everything here": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ladda ner allt här"
-          }
-        }
-      }
-    },
-    "Download from Snapchat": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hämta från Snapchat"
-          }
-        }
-      }
-    },
-    "Download the next %lld": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ladda ner nästa %lld"
-          }
-        }
-      }
-    },
-    "Downloaded": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nedladdad"
-          }
-        }
-      }
-    },
-    "Drag the clips into the right order. The video above plays them as they are now.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dra klippen till rätt ordning. Videon ovanför spelar dem som de ligger nu."
-          }
-        }
-      }
-    },
-    "Each ZIP is deleted once its videos are safe.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Varje ZIP raderas först när dess videor är säkrade."
-          }
-        }
-      }
-    },
-    "Empty": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Töm"
-          }
-        }
-      }
-    },
-    "Everything": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allt"
-          }
-        }
-      }
-    },
-    "Everything here has a date and is in the album.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allt här har ett datum och finns i albumet."
-          }
-        }
-      }
-    },
-    "Everything in Photos is copied, together with the Snapchat memories that are not there yet. Hidden photos are not included.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allt i Bilder kopieras, tillsammans med de Snapchat-minnen som inte finns där än. Gömda bilder tas inte med."
-          }
-        }
-      }
-    },
-    "Everything is saved. You can delete the ZIP files.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allt är sparat. Du kan radera ZIP-filerna."
-          }
-        }
-      }
-    },
-    "Export JSON files": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exportera JSON-filer"
-          }
-        }
-      }
-    },
-    "Export data from a specific date range?": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vill du exportera data från ett specifikt datumintervall?"
-          }
-        }
-      }
-    },
-    "Export your Memories": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exportera dina Memories"
-          }
-        }
-      }
-    },
-    "Free up %@": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Frigör %@"
-          }
-        }
-      }
-    },
-    "From": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Från"
-          }
-        }
-      }
-    },
-    "Get your files": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hämta dina filer"
-          }
-        }
-      }
-    },
-    "Hide text": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dölj text"
-          }
-        }
-      }
-    },
-    "How to get your files": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Så hämtar du dina filer"
-          }
-        }
-      }
-    },
-    "If you downloaded them somewhere else, save them in Files without unzipping them. Begin with the one without a number at the end if you take one at a time.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Har du laddat ner dem någon annanstans sparar du dem i Filer utan att packa upp dem. Börja med den utan nummer på slutet om du tar en i taget."
-          }
-        }
-      }
-    },
-    "Imported ZIP files": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importerade ZIP-filer"
-          }
-        }
-      }
-    },
-    "In Files": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I Filer"
-          }
-        }
-      }
-    },
-    "In the app": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I appen"
-          }
-        }
-      }
-    },
-    "Include %lld unsure": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ta med %lld osäkra"
-          }
-        }
-      }
-    },
-    "Include every year": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ta med alla år"
-          }
-        }
-      }
-    },
-    "It can take hours or days. You can follow it on the same page, under Your exports.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Det kan ta timmar eller dagar. Du kan följa det på samma sida, under Dina exporter."
-          }
-        }
-      }
-    },
-    "It is on the page that opens when you have logged in. After that you can choose what to export.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Den finns på sidan som öppnas när du har loggat in. Sedan kan du välja vad du vill exportera."
-          }
-        }
-      }
-    },
-    "It is only in the app, so what you have not saved from it is lost.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Den finns bara i appen, så det du inte har sparat från den försvinner."
-          }
-        }
-      }
-    },
-    "It is the only one you need. Dates and places are included.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Det är det enda du behöver. Datum och platser följer med."
-          }
-        }
-      }
-    },
-    "Its text or drawing is missing": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Texten eller ritningen saknas"
-          }
-        }
-      }
-    },
-    "Join in this order": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Slå ihop i den här ordningen"
-          }
-        }
-      }
-    },
-    "Joining split videos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Slår ihop delade videor"
-          }
-        }
-      }
-    },
-    "Joining split videos first": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Slår ihop delade videor först"
-          }
-        }
-      }
-    },
-    "Keep": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Behåll"
-          }
-        }
-      }
-    },
-    "Keep as separate videos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Behåll som separata videor"
-          }
-        }
-      }
-    },
-    "Keep the app open. If you leave, it continues when you come back.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ha appen öppen. Om du lämnar den fortsätter den när du kommer tillbaka."
-          }
-        }
-      }
-    },
-    "Language, notifications and Photos access": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Språk, notiser och åtkomst till Bilder"
-          }
-        }
-      }
-    },
-    "Leave the date range off, check your email address and submit.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Låt datumintervallet vara av, kontrollera din e-postadress och skicka in."
-          }
-        }
-      }
-    },
-    "Less to save": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mindre att spara"
-          }
-        }
-      }
-    },
-    "Log in to Snapchat": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Logga in på Snapchat"
-          }
-        }
-      }
-    },
-    "Log in, open My Data and tap Download all.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Logga in, öppna My Data och tryck på Ladda ner alla."
-          }
-        }
-      }
-    },
-    "Log out": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Logga ut"
-          }
-        }
-      }
-    },
-    "Log out from Snapchat": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Logga ut från Snapchat"
-          }
-        }
-      }
-    },
-    "Log out from Snapchat?": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Logga ut från Snapchat?"
-          }
-        }
-      }
-    },
-    "Looking for what you already have": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Letar efter det du redan har"
-          }
-        }
-      }
-    },
-    "Looks good, add to the album": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ser bra ut, lägg i albumet"
-          }
-        }
-      }
-    },
-    "Lost the connection. Trying again.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tappade anslutningen. Försöker igen."
-          }
-        }
-      }
-    },
-    "Maybe": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kanske"
-          }
-        }
-      }
-    },
-    "Maybe (%lld)": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kanske (%lld)"
-          }
-        }
-      }
-    },
-    "More": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mer"
-          }
-        }
-      }
-    },
-    "Moving the ZIP files into the app": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Flyttar ZIP-filerna till appen"
-          }
-        }
-      }
-    },
-    "Moving videos into the app": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Flyttar videor till appen"
-          }
-        }
-      }
-    },
-    "My Data": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "My Data"
-          }
-        }
-      }
-    },
-    "Needs about %@ of free space.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Behöver ungefär %@ ledigt utrymme."
-          }
-        }
-      }
-    },
-    "Needs about as much free space as your photos take up.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Behöver ungefär lika mycket ledigt utrymme som dina bilder tar upp."
-          }
-        }
-      }
-    },
-    "Newest first": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nyast först"
-          }
-        }
-      }
-    },
-    "Next": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nästa"
-          }
-        }
-      }
-    },
-    "No ZIP files": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inga ZIP-filer"
-          }
-        }
-      }
-    },
-    "No access to Photos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ingen åtkomst till Bilder"
-          }
-        }
-      }
-    },
-    "No photos here": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inga foton här"
-          }
-        }
-      }
-    },
-    "No place chosen": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ingen plats vald"
-          }
-        }
-      }
-    },
-    "No, keep them in Files": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nej, behåll i Filer"
-          }
-        }
-      }
-    },
-    "Not complete. Download it again.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inte komplett. Ladda ner den igen."
-          }
-        }
-      }
-    },
-    "Not now": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inte nu"
-          }
-        }
-      }
-    },
-    "Nothing is deleted.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inget raderas."
-          }
-        }
-      }
-    },
-    "Nothing removed": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inget borttaget"
-          }
-        }
-      }
-    },
-    "Nothing to check": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inget att kontrollera"
-          }
-        }
-      }
-    },
-    "OK": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
-          }
-        }
-      }
-    },
-    "Oldest first": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Äldst först"
-          }
-        }
-      }
-    },
-    "Only Snapchat": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bara Snapchat"
-          }
-        }
-      }
-    },
-    "Only photos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bara foton"
-          }
-        }
-      }
-    },
-    "Only the day is known": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bara dagen är känd"
-          }
-        }
-      }
-    },
-    "Only videos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bara videor"
-          }
-        }
-      }
-    },
-    "Open %lld ZIP files": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Open %lld ZIP file"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Open %lld ZIP files"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photos ready"
                 }
               }
             }
           }
         },
-        "sv": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Öppna %lld ZIP-fil"
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld foto klart"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Öppna %lld ZIP-filer"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld foton klara"
                 }
               }
             }
@@ -1732,231 +381,59 @@
         }
       }
     },
-    "Open Photos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öppna Bilder"
+    "%lld selected" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld valda"
           }
         }
       }
     },
-    "Open Settings": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öppna Inställningar"
+    "%lld to check" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld att kontrollera"
           }
         }
       }
     },
-    "Open accounts.snapchat.com": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öppna accounts.snapchat.com"
-          }
-        }
-      }
-    },
-    "Open accounts.snapchat.com and log in with your usual account.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öppna accounts.snapchat.com och logga in med ditt vanliga konto."
-          }
-        }
-      }
-    },
-    "Open the app to see your memories.": {
-      "extractionState": "stale",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öppna appen för att se dina minnen."
-          }
-        }
-      }
-    },
-    "Open the app to try again.": {
-      "extractionState": "stale",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öppna appen för att försöka igen."
-          }
-        }
-      }
-    },
-    "Open the first ZIP before the others, the one without a number at the end. It holds the dates and places.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öppna den första ZIP-filen före de andra, den utan nummer på slutet. I den finns datum och platser."
-          }
-        }
-      }
-    },
-    "Opening your Snapchat memories": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öppnar dina Snapchat-minnen"
-          }
-        }
-      }
-    },
-    "Or add the ZIPs yourself": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eller lägg till ZIP-filerna själv"
-          }
-        }
-      }
-    },
-    "Pause": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pausa"
-          }
-        }
-      }
-    },
-    "Paused at %@ of %@": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pausad vid %1$@ av %2$@"
-          }
-        }
-      }
-    },
-    "Photos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Foton"
-          }
-        }
-      }
-    },
-    "Photos (%lld)": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Foton (%lld)"
-          }
-        }
-      }
-    },
-    "Photos removed": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Borttagna foton"
-          }
-        }
-      }
-    },
-    "Place": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plats"
-          }
-        }
-      }
-    },
-    "Position in the video": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Position i videon"
-          }
-        }
-      }
-    },
-    "Reading your ZIP files": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Läser dina ZIP-filer"
-          }
-        }
-      }
-    },
-    "Reload": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ladda om"
-          }
-        }
-      }
-    },
-    "Remove": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ta bort"
-          }
-        }
-      }
-    },
-    "Remove %lld older copies": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Remove %lld older copy"
+    "%lld videos ready" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld video ready"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Remove %lld older copies"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld videos ready"
                 }
               }
             }
           }
         },
-        "sv": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Ta bort %lld äldre kopia"
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld video klar"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Ta bort %lld äldre kopior"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld videor klara"
                 }
               }
             }
@@ -1964,1011 +441,2720 @@
         }
       }
     },
-    "Remove place": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ta bort plats"
+    "%lld were already saved" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld var redan sparade"
           }
         }
       }
     },
-    "Removed": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Borttagna"
+    "%lld ZIP files ready" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ZIP file ready"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ZIP files ready"
+                }
+              }
+            }
           }
+        },
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ZIP-fil klar"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ZIP-filer klara"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "A backup for a computer or cloud storage" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En säkerhetskopia för datorn eller en molntjänst"
+          }
+        }
+      }
+    },
+    "About %@ left" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ungefär %@ kvar"
+          }
+        }
+      }
+    },
+    "Add ZIP files" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lägg till ZIP-filer"
+          }
+        }
+      }
+    },
+    "Adding to Photos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lägger till i Bilder"
+          }
+        }
+      }
+    },
+    "Album" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Album"
+          }
+        }
+      }
+    },
+    "All" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alla"
+          }
+        }
+      }
+    },
+    "All done" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allt klart"
+          }
+        }
+      }
+    },
+    "All ZIP files are downloaded" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alla ZIP-filer är nedladdade"
+          }
+        }
+      }
+    },
+    "Allow full access in Settings to go through your photos." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tillåt full åtkomst i Inställningar för att gå igenom dina bilder."
+          }
+        }
+      }
+    },
+    "Allow full access in Settings. It is needed to avoid saving the same photo twice." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tillåt full åtkomst i Inställningar. Det behövs för att samma foto inte ska sparas två gånger."
+          }
+        }
+      }
+    },
+    "Almost one colour" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nästan enfärgat"
+          }
+        }
+      }
+    },
+    "Already in Photos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finns redan i Bilder"
+          }
+        }
+      }
+    },
+    "Blurry or unclear" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suddigt eller otydligt"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avbryt"
+          }
+        }
+      }
+    },
+    "Check %lld photos" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Check %lld photo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Check %lld photos"
+                }
+              }
+            }
+          }
+        },
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Kolla %lld foto"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Kolla %lld foton"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Check that the app has full access to Photos and that there is free space." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrollera att appen har full åtkomst till Bilder och att det finns ledigt utrymme."
+          }
+        }
+      }
+    },
+    "Check that there is enough free space and try again." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrollera att det finns tillräckligt med ledigt utrymme och försök igen."
+          }
+        }
+      }
+    },
+    "Choose a folder and start" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj mapp och starta"
+          }
+        }
+      }
+    },
+    "Chosen place" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vald plats"
+          }
+        }
+      }
+    },
+    "Clean up Photos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rensa i Bilder"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stäng"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortsätt"
+          }
+        }
+      }
+    },
+    "Copying to ZIP files" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopierar till ZIP-filer"
+          }
+        }
+      }
+    },
+    "Could not delete" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det gick inte att ta bort"
+          }
+        }
+      }
+    },
+    "Could not rebuild" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det gick inte att återskapa"
+          }
+        }
+      }
+    },
+    "Could not save" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det gick inte att spara"
+          }
+        }
+      }
+    },
+    "Date" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radera"
+          }
+        }
+      }
+    },
+    "Delete %lld from Photos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radera %lld från Bilder"
+          }
+        }
+      }
+    },
+    "Delete %lld memories for good?" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete %lld memory for good?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete %lld memories for good?"
+                }
+              }
+            }
+          }
+        },
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Radera %lld minne för gott?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Radera %lld minnen för gott?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Delete %lld memories?" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete %lld memory?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete %lld memories?"
+                }
+              }
+            }
+          }
+        },
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Radera %lld minne?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Radera %lld minnen?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Delete from Files, keep in the app" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radera från Filer, behåll i appen"
+          }
+        }
+      }
+    },
+    "Delete the saved videos from the app?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radera de sparade videorna ur appen?"
+          }
+        }
+      }
+    },
+    "Delete the ZIP files from Files?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radera ZIP-filerna från Filer?"
+          }
+        }
+      }
+    },
+    "Delete the ZIP files you used?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vill du radera ZIP-filerna du använt?"
+          }
+        }
+      }
+    },
+    "Delete this ZIP file?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radera den här ZIP-filen?"
+          }
+        }
+      }
+    },
+    "Deleted from Photos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raderade från Bilder"
+          }
+        }
+      }
+    },
+    "Do you have more photos to clean up?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Har du fler foton du vill rensa?"
+          }
+        }
+      }
+    },
+    "Does the photo look good?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ser bilden bra ut?"
+          }
+        }
+      }
+    },
+    "Does the video look good?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ser videon bra ut?"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klar"
+          }
+        }
+      }
+    },
+    "Done!" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klart!"
+          }
+        }
+      }
+    },
+    "Download %lld again" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ladda ner %lld igen"
+          }
+        }
+      }
+    },
+    "Download all %lld" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ladda ner alla %lld"
+          }
+        }
+      }
+    },
+    "Download everything here" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ladda ner allt här"
+          }
+        }
+      }
+    },
+    "Download from Snapchat" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hämta från Snapchat"
+          }
+        }
+      }
+    },
+    "Download the next %lld" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ladda ner nästa %lld"
+          }
+        }
+      }
+    },
+    "Downloaded" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nedladdad"
+          }
+        }
+      }
+    },
+    "Drag the clips into the right order. The video above plays them as they are now." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dra klippen till rätt ordning. Videon ovanför spelar dem som de ligger nu."
+          }
+        }
+      }
+    },
+    "Each ZIP is deleted once its videos are safe." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varje ZIP raderas först när dess videor är säkrade."
+          }
+        }
+      }
+    },
+    "Empty" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Töm"
+          }
+        }
+      }
+    },
+    "Everything" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allt"
+          }
+        }
+      }
+    },
+    "Everything here has a date and is in the album." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allt här har ett datum och finns i albumet."
+          }
+        }
+      }
+    },
+    "Everything in Photos is copied, together with the Snapchat memories that are not there yet. Hidden photos are not included." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allt i Bilder kopieras, tillsammans med de Snapchat-minnen som inte finns där än. Gömda bilder tas inte med."
+          }
+        }
+      }
+    },
+    "Everything is saved. You can delete the ZIP files." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allt är sparat. Du kan radera ZIP-filerna."
+          }
+        }
+      }
+    },
+    "Export data from a specific date range?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vill du exportera data från ett specifikt datumintervall?"
+          }
+        }
+      }
+    },
+    "Export JSON files" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportera JSON-filer"
+          }
+        }
+      }
+    },
+    "Export your Memories" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportera dina Memories"
+          }
+        }
+      }
+    },
+    "Finds photos that are blurry, almost one colour, nearly the same or screenshots. You decide what to remove." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hittar foton som är suddiga, nästan enfärgade, nästan likadana eller skärmbilder. Du bestämmer vad som tas bort."
+          }
+        }
+      }
+    },
+    "Free up %@" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frigör %@"
+          }
+        }
+      }
+    },
+    "From" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Från"
+          }
+        }
+      }
+    },
+    "Get your files" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hämta dina filer"
+          }
+        }
+      }
+    },
+    "Go through %lld photos" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Go through %lld photo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Go through %lld photos"
+                }
+              }
+            }
+          }
+        },
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Gå igenom %lld foto"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Gå igenom %lld foton"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Hide text" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dölj text"
+          }
+        }
+      }
+    },
+    "How to get your files" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Så hämtar du dina filer"
+          }
+        }
+      }
+    },
+    "If you downloaded them somewhere else, save them in Files without unzipping them. Begin with the one without a number at the end if you take one at a time." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Har du laddat ner dem någon annanstans sparar du dem i Filer utan att packa upp dem. Börja med den utan nummer på slutet om du tar en i taget."
+          }
+        }
+      }
+    },
+    "Imported ZIP files" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importerade ZIP-filer"
+          }
+        }
+      }
+    },
+    "In Files" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I Filer"
+          }
+        }
+      }
+    },
+    "In the app" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I appen"
+          }
+        }
+      }
+    },
+    "Include %lld unsure" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta med %lld osäkra"
+          }
+        }
+      }
+    },
+    "Include every year" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta med alla år"
+          }
+        }
+      }
+    },
+    "iOS asks first. They stay in Recently Deleted for up to 30 days." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS frågar först. De ligger kvar i Senast raderade i upp till 30 dagar."
+          }
+        }
+      }
+    },
+    "It can take hours or days. You can follow it on the same page, under Your exports." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det kan ta timmar eller dagar. Du kan följa det på samma sida, under Dina exporter."
+          }
+        }
+      }
+    },
+    "It is on the page that opens when you have logged in. After that you can choose what to export." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den finns på sidan som öppnas när du har loggat in. Sedan kan du välja vad du vill exportera."
+          }
+        }
+      }
+    },
+    "It is only in the app, so what you have not saved from it is lost." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den finns bara i appen, så det du inte har sparat från den försvinner."
+          }
+        }
+      }
+    },
+    "It is the only one you need. Dates and places are included." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det är det enda du behöver. Datum och platser följer med."
+          }
+        }
+      }
+    },
+    "Its text or drawing is missing" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texten eller ritningen saknas"
+          }
+        }
+      }
+    },
+    "Join in this order" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slå ihop i den här ordningen"
+          }
+        }
+      }
+    },
+    "Joining split videos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slår ihop delade videor"
+          }
+        }
+      }
+    },
+    "Joining split videos first" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slår ihop delade videor först"
+          }
+        }
+      }
+    },
+    "Keep" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behåll"
+          }
+        }
+      }
+    },
+    "Keep as separate videos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behåll som separata videor"
+          }
+        }
+      }
+    },
+    "Keep the app open, preferably on a charger. Each file starts when the one before is done. If you leave, you get a notification when you are needed. Do not swipe the app away." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Håll appen öppen, helst på laddning. Varje fil startar när den förra är klar. Lämnar du appen får du en notis när du behövs. Svep inte bort appen."
+          }
+        }
+      }
+    },
+    "Keep the app open. If you leave, it continues when you come back." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ha appen öppen. Om du lämnar den fortsätter den när du kommer tillbaka."
+          }
+        }
+      }
+    },
+    "Language, notifications and Photos access" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Språk, notiser och åtkomst till Bilder"
+          }
+        }
+      }
+    },
+    "Leave the date range off, check your email address and submit." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Låt datumintervallet vara av, kontrollera din e-postadress och skicka in."
+          }
+        }
+      }
+    },
+    "Less to save" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mindre att spara"
+          }
+        }
+      }
+    },
+    "Log in to Snapchat" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logga in på Snapchat"
+          }
+        }
+      }
+    },
+    "Log in, open My Data and tap Download all." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logga in, öppna My Data och tryck på Ladda ner alla."
+          }
+        }
+      }
+    },
+    "Log out" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logga ut"
+          }
+        }
+      }
+    },
+    "Log out from Snapchat" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logga ut från Snapchat"
+          }
+        }
+      }
+    },
+    "Log out from Snapchat?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logga ut från Snapchat?"
+          }
+        }
+      }
+    },
+    "Looking for what you already have" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letar efter det du redan har"
+          }
+        }
+      }
+    },
+    "Looking through your photos. Keep the app open. You can go on swiping." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Går igenom dina foton. Håll appen öppen. Du kan svajpa under tiden."
+          }
+        }
+      }
+    },
+    "Looks good, add to the album" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ser bra ut, lägg i albumet"
+          }
+        }
+      }
+    },
+    "Lost the connection. Trying again." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tappade anslutningen. Försöker igen."
+          }
+        }
+      }
+    },
+    "Maybe" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kanske"
+          }
+        }
+      }
+    },
+    "Maybe (%lld)" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kanske (%lld)"
+          }
+        }
+      }
+    },
+    "More" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mer"
+          }
+        }
+      }
+    },
+    "Moving the ZIP files into the app" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flyttar ZIP-filerna till appen"
+          }
+        }
+      }
+    },
+    "Moving videos into the app" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flyttar videor till appen"
+          }
+        }
+      }
+    },
+    "My Data" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My Data"
+          }
+        }
+      }
+    },
+    "Nearly the same as another" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nästan likadant som ett annat"
+          }
+        }
+      }
+    },
+    "Needs about %@ of free space." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behöver ungefär %@ ledigt utrymme."
+          }
+        }
+      }
+    },
+    "Needs about as much free space as your photos take up." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behöver ungefär lika mycket ledigt utrymme som dina bilder tar upp."
+          }
+        }
+      }
+    },
+    "Newest first" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyast först"
+          }
+        }
+      }
+    },
+    "Next" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nästa"
+          }
+        }
+      }
+    },
+    "No access to Photos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen åtkomst till Bilder"
+          }
+        }
+      }
+    },
+    "No bad photos left" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga dåliga foton kvar"
+          }
+        }
+      }
+    },
+    "No photos here" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga foton här"
+          }
+        }
+      }
+    },
+    "No place chosen" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen plats vald"
+          }
+        }
+      }
+    },
+    "No ZIP files" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga ZIP-filer"
+          }
+        }
+      }
+    },
+    "No, keep them in Files" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nej, behåll i Filer"
+          }
+        }
+      }
+    },
+    "Not complete. Download it again." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inte komplett. Ladda ner den igen."
+          }
+        }
+      }
+    },
+    "Not now" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inte nu"
+          }
+        }
+      }
+    },
+    "Nothing is deleted." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inget raderas."
+          }
+        }
+      }
+    },
+    "Nothing removed" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inget borttaget"
+          }
+        }
+      }
+    },
+    "Nothing to check" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inget att kontrollera"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Oldest first" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Äldst först"
+          }
+        }
+      }
+    },
+    "Only photos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bara foton"
+          }
+        }
+      }
+    },
+    "Only Snapchat" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bara Snapchat"
+          }
+        }
+      }
+    },
+    "Only the day is known" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bara dagen är känd"
+          }
+        }
+      }
+    },
+    "Only videos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bara videor"
+          }
+        }
+      }
+    },
+    "Open %lld ZIP files" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Open %lld ZIP file"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Open %lld ZIP files"
+                }
+              }
+            }
+          }
+        },
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Öppna %lld ZIP-fil"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Öppna %lld ZIP-filer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Open accounts.snapchat.com" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna accounts.snapchat.com"
+          }
+        }
+      }
+    },
+    "Open accounts.snapchat.com and log in with your usual account." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna accounts.snapchat.com och logga in med ditt vanliga konto."
+          }
+        }
+      }
+    },
+    "Open Photos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna Bilder"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna Inställningar"
+          }
+        }
+      }
+    },
+    "Open the app to see your memories." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna appen för att se dina minnen."
+          }
+        }
+      }
+    },
+    "Open the app to start the next one." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna appen för att starta nästa."
+          }
+        }
+      }
+    },
+    "Open the app to try again." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna appen för att försöka igen."
+          }
+        }
+      }
+    },
+    "Open the first ZIP before the others, the one without a number at the end. It holds the dates and places." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna den första ZIP-filen före de andra, den utan nummer på slutet. I den finns datum och platser."
+          }
+        }
+      }
+    },
+    "Opening your Snapchat memories" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppnar dina Snapchat-minnen"
+          }
         }
       }
     },
-    "Removed (%lld)": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Borttagna (%lld)"
+    "Or add the ZIPs yourself" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eller lägg till ZIP-filerna själv"
           }
         }
       }
     },
-    "Save": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spara"
+    "Or go through everything" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eller gå igenom allt"
           }
         }
       }
     },
-    "Save and delete them to make room for the rest.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spara och radera dem för att få plats med resten."
+    "Pause" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa"
           }
         }
       }
     },
-    "Save these anyway": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spara dem ändå"
+    "Paused at %@ of %@" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausad vid %1$@ av %2$@"
           }
         }
       }
     },
-    "Save to Photos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spara till Bilder"
+    "Photos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foton"
           }
         }
       }
     },
-    "Saved": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sparat"
+    "Photos (%lld)" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foton (%lld)"
           }
         }
       }
     },
-    "Saved on this phone among your other photos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sparas på mobilen bland dina andra bilder"
+    "Photos removed" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borttagna foton"
           }
         }
       }
     },
-    "Select": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Välj"
+    "Place" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plats"
           }
         }
       }
     },
-    "Settings": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inställningar"
+    "Position in the video" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position i videon"
           }
         }
       }
     },
-    "Several memories have the same time but different places. Choose the right one if you know it.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Flera minnen har samma tid men olika platser. Välj rätt plats om du vet vilken det är."
+    "Reading your ZIP files" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läser dina ZIP-filer"
           }
         }
       }
     },
-    "Show": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Visa"
+    "Recommended photos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rekommenderade foton"
           }
         }
       }
     },
-    "Show my memories": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Visa mina minnen"
+    "Reload" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ladda om"
           }
         }
       }
     },
-    "Show on map": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Visa på karta"
+    "Remove" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta bort"
           }
         }
       }
     },
-    "Show text": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Visa text"
+    "Remove %lld older copies" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Remove %lld older copy"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Remove %lld older copies"
+                }
+              }
+            }
           }
+        },
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ta bort %lld äldre kopia"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ta bort %lld äldre kopior"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Remove place" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta bort plats"
+          }
+        }
+      }
+    },
+    "Removed" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borttagna"
+          }
+        }
+      }
+    },
+    "Removed (%lld)" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borttagna (%lld)"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spara"
+          }
+        }
+      }
+    },
+    "Save and delete them to make room for the rest." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spara och radera dem för att få plats med resten."
+          }
+        }
+      }
+    },
+    "Save these anyway" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spara dem ändå"
+          }
+        }
+      }
+    },
+    "Save to Photos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spara till Bilder"
+          }
+        }
+      }
+    },
+    "Saved" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sparat"
+          }
+        }
+      }
+    },
+    "Saved on this phone among your other photos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sparas på mobilen bland dina andra bilder"
+          }
+        }
+      }
+    },
+    "Screenshot or document" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skärmbild eller dokument"
+          }
+        }
+      }
+    },
+    "Select" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inställningar"
+          }
+        }
+      }
+    },
+    "Several memories have the same time but different places. Choose the right one if you know it." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flera minnen har samma tid men olika platser. Välj rätt plats om du vet vilken det är."
+          }
+        }
+      }
+    },
+    "Show" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa"
+          }
+        }
+      }
+    },
+    "Show my memories" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa mina minnen"
+          }
         }
       }
     },
-    "Size, about": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ungefärlig storlek"
+    "Show on map" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa på karta"
           }
         }
       }
     },
-    "Skip what I already have in Photos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hoppa över det jag redan har i Bilder"
+    "Show text" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa text"
           }
         }
       }
     },
-    "Snapchat": {
-      "shouldTranslate": false
+    "Size, about" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ungefärlig storlek"
+          }
+        }
+      }
     },
-    "Snapchat did not include the time and place, only the day. Fill them in if you know them.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Snapchat skickade inte med tid och plats, bara dagen. Fyll i om du vet."
+    "Skip what I already have in Photos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoppa över det jag redan har i Bilder"
           }
         }
       }
+    },
+    "Snapchat" : {
+      "shouldTranslate" : false
     },
-    "Some ZIP files are in iCloud Drive and are downloaded first.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Några ZIP-filer ligger i iCloud Drive och laddas ner först."
+    "Snapchat did not include the time and place, only the day. Fill them in if you know them." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snapchat skickade inte med tid och plats, bara dagen. Fyll i om du vet."
           }
         }
       }
     },
-    "Some ZIP files are still there and nothing in them is lost. Check that there is enough free space and try again.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Några ZIP-filer finns kvar och inget i dem har försvunnit. Kontrollera att det finns ledigt utrymme och försök igen."
+    "Some downloads stopped" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Några nedladdningar stannade"
           }
         }
       }
     },
-    "Some ZIP files could not be moved": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Några ZIP-filer kunde inte flyttas"
+    "Some ZIP files are in iCloud Drive and are downloaded first." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Några ZIP-filer ligger i iCloud Drive och laddas ner först."
           }
         }
       }
     },
-    "Some downloads stopped": {
-      "extractionState": "stale",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Några nedladdningar stannade"
+    "Some ZIP files are still there and nothing in them is lost. Check that there is enough free space and try again." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Några ZIP-filer finns kvar och inget i dem har försvunnit. Kontrollera att det finns ledigt utrymme och försök igen."
           }
         }
       }
     },
-    "Sorting": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sortering"
+    "Some ZIP files could not be moved" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Några ZIP-filer kunde inte flyttas"
           }
         }
       }
     },
-    "Split video": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delad video"
+    "Sorting" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sortering"
           }
         }
       }
     },
-    "Start": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Börja"
+    "Split video" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delad video"
           }
         }
       }
     },
-    "Start over with every year": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Börja om med alla år"
+    "Start" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Börja"
           }
         }
       }
     },
-    "Starting the downloads": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Startar nedladdningarna"
+    "Start over with every year" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Börja om med alla år"
           }
         }
       }
     },
-    "Step %lld of %lld": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Steg %1$lld av %2$lld"
+    "Starting" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startar"
           }
         }
       }
     },
-    "Stop": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stoppa"
+    "Step %lld of %lld" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steg %1$lld av %2$lld"
           }
         }
       }
     },
-    "Stop all downloads": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stoppa alla nedladdningar"
+    "Stop" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppa"
           }
         }
       }
     },
-    "Stop all downloads?": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stoppa alla nedladdningar?"
+    "Stop all downloads" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppa alla nedladdningar"
           }
         }
       }
     },
-    "Submit": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Skicka in"
+    "Stop all downloads?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppa alla nedladdningar?"
           }
         }
       }
     },
-    "Suggestion": {
-      "extractionState": "stale",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Förslag"
+    "Submit" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skicka in"
           }
         }
       }
     },
-    "Swipe": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Svajpa"
+    "Suggestion" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Förslag"
           }
         }
       }
     },
-    "Swipe again": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Svajpa igen"
+    "Swipe" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svajpa"
           }
         }
       }
     },
-    "Swipe left to remove a ZIP from the app. Those in Files stay there.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Svep åt vänster för att ta bort en ZIP-fil ur appen. De som ligger i Filer blir kvar där."
+    "Swipe again" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svajpa igen"
           }
         }
       }
     },
-    "Swipe right to keep, left to remove and up if you are not sure. Nothing is deleted until you say so under Removed.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Svajpa åt höger för att behålla, åt vänster för att ta bort och uppåt om du är osäker. Inget raderas förrän du väljer det under Borttagna."
+    "Swipe left to remove a ZIP from the app. Those in Files stay there." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svep åt vänster för att ta bort en ZIP-fil ur appen. De som ligger i Filer blir kvar där."
           }
         }
       }
     },
-    "Swipe right to keep, left to remove and up if you are not sure. Removed photos are not saved.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Svajpa åt höger för att behålla, åt vänster för att ta bort och uppåt om du är osäker. Borttagna foton sparas inte."
+    "Swipe right to keep, left to remove and up if you are not sure. Nothing is deleted until you say so under Removed." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svajpa åt höger för att behålla, åt vänster för att ta bort och uppåt om du är osäker. Inget raderas förrän du väljer det under Borttagna."
           }
         }
       }
     },
-    "Swipe through the rest of Photos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Svajpa igenom resten av Bilder"
+    "Swipe right to keep, left to remove and up if you are not sure. Removed photos are not saved." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svajpa åt höger för att behålla, åt vänster för att ta bort och uppåt om du är osäker. Borttagna foton sparas inte."
           }
         }
       }
     },
-    "Tap Download from Snapchat on the first page, log in, open My Data and tap Download all. You can leave the app meanwhile.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tryck på Hämta från Snapchat på första sidan, logga in, öppna My Data och tryck på Ladda ner alla. Du kan lämna appen under tiden."
+    "Swipe through the rest of Photos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svajpa igenom resten av Bilder"
           }
         }
       }
     },
-    "Tap My Data": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tryck på My Data"
+    "Tap Download from Snapchat on the first page, log in, open My Data and tap Download all. You can leave the app meanwhile." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck på Hämta från Snapchat på första sidan, logga in, öppna My Data och tryck på Ladda ner alla. Du kan lämna appen under tiden."
           }
         }
       }
     },
-    "Tap one of the suggestions or anywhere on the map, or leave it empty.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tryck på ett av förslagen eller var som helst på kartan, eller lämna tomt."
+    "Tap My Data" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck på My Data"
           }
         }
       }
     },
-    "Tap one to look again. Swipe right to put it back.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tryck på något för att titta igen. Svajpa åt höger för att lägga tillbaka det."
+    "Tap one of the suggestions or anywhere on the map, or leave it empty." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck på ett av förslagen eller var som helst på kartan, eller lämna tomt."
           }
         }
       }
     },
-    "Tap the map to choose a place, or leave it empty.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tryck på kartan för att välja en plats, eller lämna tomt."
+    "Tap one to look again. Swipe right to put it back." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck på något för att titta igen. Svajpa åt höger för att lägga tillbaka det."
           }
         }
       }
     },
-    "The Photos app": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Appen Bilder"
+    "Tap the map to choose a place, or leave it empty." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck på kartan för att välja en plats, eller lämna tomt."
           }
         }
       }
     },
-    "The ZIP files are not complete, probably because the download stopped. Download them again.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP-filerna är inte kompletta, troligen för att nedladdningen avbröts. Ladda ner dem igen."
+    "The download stopped. Try again." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nedladdningen stannade. Försök igen."
           }
         }
       }
     },
-    "The download stopped. Try again.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nedladdningen stannade. Försök igen."
+    "The finished ZIP files are fine. Move them away or free up space, then continue with the years that are left." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De färdiga ZIP-filerna är hela. Flytta undan dem eller frigör utrymme och fortsätt sedan med åren som är kvar."
           }
         }
       }
     },
-    "The finished ZIP files are fine. Move them away or free up space, then continue with the years that are left.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De färdiga ZIP-filerna är hela. Flytta undan dem eller frigör utrymme och fortsätt sedan med åren som är kvar."
+    "The link is too old. Download it again." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Länken är för gammal. Ladda ner den igen."
           }
         }
       }
     },
-    "The link is too old. Download it again.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Länken är för gammal. Ladda ner den igen."
+    "The order of the clips is unclear" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordningen på klippen är oklar"
           }
         }
       }
     },
-    "The order of the clips is unclear": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ordningen på klippen är oklar"
+    "The Photos app" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appen Bilder"
           }
         }
       }
     },
-    "The place is unclear": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Platsen är oklar"
+    "The place is unclear" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Platsen är oklar"
           }
         }
       }
     },
-    "The rest may be in a ZIP you have not added, or deleted from Snapchat.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Resten kan ligga i en ZIP-fil du inte har lagt till, eller vara raderade från Snapchat."
+    "The rest may be in a ZIP you have not added, or deleted from Snapchat." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resten kan ligga i en ZIP-fil du inte har lagt till, eller vara raderade från Snapchat."
           }
         }
       }
     },
-    "The rest stay in the app until you save or remove them.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Resten ligger kvar i appen tills du sparar eller tar bort dem."
+    "The rest stay in the app until you save or remove them." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resten ligger kvar i appen tills du sparar eller tar bort dem."
           }
         }
       }
     },
-    "The saved versions have more information. iOS asks before anything is removed.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De sparade versionerna har mer information. iOS frågar innan något tas bort."
+    "The saved versions have more information. iOS asks before anything is removed." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sparade versionerna har mer information. iOS frågar innan något tas bort."
           }
         }
       }
     },
-    "The saved videos are still in the app too": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De sparade videorna finns kvar i appen också"
+    "The saved videos are still in the app too" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sparade videorna finns kvar i appen också"
           }
         }
       }
     },
-    "The space is freed when you empty Recently Deleted in Photos, or after 30 days.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Platsen blir ledig när du tömmer Senast raderade i Bilder, eller efter 30 dagar."
+    "The space is freed when you empty Recently Deleted in Photos, or after 30 days." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Platsen blir ledig när du tömmer Senast raderade i Bilder, eller efter 30 dagar."
           }
         }
       }
     },
-    "The space ran out": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Utrymmet tog slut"
+    "The space ran out" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utrymmet tog slut"
           }
         }
       }
     },
-    "The text or drawing you added in Snapchat could not be opened. The rest is complete.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Texten eller ritningen du lade till i Snapchat gick inte att öppna. Resten är helt."
+    "The text or drawing you added in Snapchat could not be opened. The rest is complete." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texten eller ritningen du lade till i Snapchat gick inte att öppna. Resten är helt."
           }
         }
       }
     },
-    "The video could not be opened": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Videon gick inte att öppna"
+    "The video could not be opened" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videon gick inte att öppna"
           }
         }
       }
     },
-    "There are no memories in these files. Choose the ZIP files from Snapchat.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Det finns inga minnen i filerna. Välj ZIP-filerna från Snapchat."
+    "The ZIP files are not complete, probably because the download stopped. Download them again." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP-filerna är inte kompletta, troligen för att nedladdningen avbröts. Ladda ner dem igen."
           }
         }
       }
     },
-    "There may not be enough free space on this phone.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Det kanske inte finns tillräckligt med ledigt utrymme på mobilen."
+    "There are no memories in these files. Choose the ZIP files from Snapchat." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det finns inga minnen i filerna. Välj ZIP-filerna från Snapchat."
           }
         }
       }
     },
-    "They are copied into this app first, so nothing disappears here. They take up the same space until you have saved your memories. If you delete the app, they are gone.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De kopieras in i appen först, så inget försvinner här. De tar lika mycket plats tills du har sparat dina minnen. Raderar du appen försvinner de."
+    "There may not be enough free space on this phone." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det kanske inte finns tillräckligt med ledigt utrymme på mobilen."
           }
         }
       }
     },
-    "They are not saved. You can put them back from Removed under Swipe.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De sparas inte. Du kan lägga tillbaka dem från Borttagna under Svajpa."
+    "These may be worth removing. You do not have to go through the rest." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De här kan vara värda att ta bort. Du behöver inte gå igenom resten."
           }
         }
       }
     },
-    "They are still in Files and work as before. Check that there is enough free space and try again.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De ligger kvar i Filer och fungerar som förut. Kontrollera att det finns ledigt utrymme och försök igen."
+    "They are copied into this app first, so nothing disappears here. They take up the same space until you have saved your memories. If you delete the app, they are gone." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De kopieras in i appen först, så inget försvinner här. De tar lika mycket plats tills du har sparat dina minnen. Raderar du appen försvinner de."
           }
         }
       }
     },
-    "They disappear from the app and cannot be put back. Copies in Photos are not touched. The space they take in the ZIP files is freed when you delete the ZIP files.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De försvinner ur appen och går inte att lägga tillbaka. Kopior i Bilder rörs inte. Utrymmet de tar i ZIP-filerna frigörs när du raderar ZIP-filerna."
+    "They are not saved. You can put them back from Removed under Swipe." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sparas inte. Du kan lägga tillbaka dem från Borttagna under Svajpa."
           }
         }
       }
     },
-    "This can take hours. Photos that are only in iCloud are downloaded first.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Det kan ta flera timmar. Bilder som bara finns i iCloud laddas ner först."
+    "They are still in Files and work as before. Check that there is enough free space and try again." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De ligger kvar i Filer och fungerar som förut. Kontrollera att det finns ledigt utrymme och försök igen."
           }
         }
       }
     },
-    "This is what happens": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Det här händer"
+    "They disappear from the app and cannot be put back. Copies in Photos are not touched. The space they take in the ZIP files is freed when you delete the ZIP files." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De försvinner ur appen och går inte att lägga tillbaka. Kopior i Bilder rörs inte. Utrymmet de tar i ZIP-filerna frigörs när du raderar ZIP-filerna."
           }
         }
       }
     },
-    "Those that are finished are kept. The others start over next time.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De som är klara finns kvar. De andra börjar om från början nästa gång."
+    "This can take hours. Photos that are only in iCloud are downloaded first." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det kan ta flera timmar. Bilder som bara finns i iCloud laddas ner först."
           }
         }
       }
     },
-    "Timeline": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tidslinje"
+    "This is what happens" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det här händer"
           }
         }
       }
     },
-    "To": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Till"
+    "Those that are finished are kept. The others start over next time." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De som är klara finns kvar. De andra börjar om från början nästa gång."
           }
         }
       }
     },
-    "Turn on Memories": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Slå på Memories"
+    "Timeline" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidslinje"
           }
         }
       }
     },
-    "Undo": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ångra"
+    "To" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Till"
           }
         }
       }
     },
-    "Undo last": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ångra senaste"
+    "Turn on Memories" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slå på Memories"
           }
         }
       }
     },
-    "Unsure": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Osäkert"
+    "Undo" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ångra"
           }
         }
       }
     },
-    "Use your password. Tap the key above the keyboard to fill it in. Passkeys do not work here. This app never reads what you type.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Använd ditt lösenord. Tryck på nyckeln ovanför tangentbordet för att fylla i det. Inloggningsnycklar fungerar inte här. Appen läser aldrig det du skriver."
+    "Undo last" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ångra senaste"
           }
         }
       }
     },
-    "User information": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Användaruppgifter"
+    "Unsure" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osäkert"
           }
         }
       }
     },
-    "Version": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Version"
+    "Use your password. Tap the key above the keyboard to fill it in. Passkeys do not work here. This app never reads what you type." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Använd ditt lösenord. Tryck på nyckeln ovanför tangentbordet för att fylla i det. Inloggningsnycklar fungerar inte här. Appen läser aldrig det du skriver."
           }
         }
       }
     },
-    "Videos": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Videor"
+    "User information" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Användaruppgifter"
           }
         }
       }
     },
-    "Videos (%lld)": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Videor (%lld)"
+    "Version" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
           }
         }
       }
     },
-    "Videos appear here when the split ones are joined.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Videorna dyker upp här när de delade är ihopslagna."
+    "Videos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videor"
           }
         }
       }
     },
-    "Videos removed": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Borttagna videor"
+    "Videos (%lld)" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videor (%lld)"
           }
         }
       }
     },
-    "Wait for the email": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vänta på mejlet"
+    "Videos appear here when the split ones are joined." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videorna dyker upp här när de delade är ihopslagna."
           }
         }
       }
     },
-    "Waiting for its turn": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Väntar på sin tur"
+    "Videos removed" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borttagna videor"
           }
         }
       }
     },
-    "Waiting for space. Save and delete the first ones.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Väntar på plats. Spara och radera de första."
+    "Wait for the email" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vänta på mejlet"
           }
         }
       }
     },
-    "What should be included?": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vad ska tas med?"
+    "Waiting for its turn" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Väntar på sin tur"
           }
         }
       }
     },
-    "What you saved stays in Photos. Everything under Removed is lost. This cannot be undone.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Det du sparat finns kvar i Bilder. Allt under Borttagna försvinner. Det går inte att ångra."
+    "Waiting for space. Save and delete the first ones." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Väntar på plats. Spara och radera de första."
           }
         }
       }
     },
-    "Where do you want to save?": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Var vill du spara?"
+    "What should be included?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vad ska tas med?"
           }
         }
       }
     },
-    "With text, date and place. Your photos never leave this phone.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Med text, datum och plats. Dina foton lämnar aldrig mobilen."
+    "What you saved stays in Photos. Everything under Removed is lost. This cannot be undone." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det du sparat finns kvar i Bilder. Allt under Borttagna försvinner. Det går inte att ångra."
           }
         }
       }
     },
-    "Yes, delete from Files": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ja, radera från Filer"
+    "Where do you want to save?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Var vill du spara?"
           }
         }
       }
     },
-    "You can lock the phone and get a notification when it is done. Do not swipe the app away, since that stops the download.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du kan låsa mobilen och få en notis när det är klart. Svep inte bort appen, för då stannar nedladdningen."
+    "With text, date and place. Your photos never leave this phone." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Med text, datum och plats. Dina foton lämnar aldrig mobilen."
           }
         }
       }
     },
-    "You choose the folder. Each year gets one ZIP with photos and one with videos, split into parts if it is over 4 GB.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du väljer mapp. Varje år får en ZIP med foton och en med videor, uppdelad i delar om den är över 4 GB."
+    "Yes, delete from Files" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja, radera från Filer"
           }
         }
       }
     },
-    "Your Snapchat memories, back together": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dina Snapchat-minnen, hela igen"
+    "You choose the folder. Each year gets one ZIP with photos and one with videos, split into parts if it is over 4 GB." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du väljer mapp. Varje år får en ZIP med foton och en med videor, uppdelad i delar om den är över 4 GB."
           }
         }
       }
     },
-    "Your memories stay in the app. You log in again the next time you download.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dina minnen finns kvar i appen. Du loggar in igen nästa gång du laddar ner."
+    "Your memories stay in the app. You log in again the next time you download." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dina minnen finns kvar i appen. Du loggar in igen nästa gång du laddar ner."
           }
         }
       }
     },
-    "Your photos never leave this phone. This app is not made by Snapchat.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dina foton lämnar aldrig mobilen. Appen är inte gjord av Snapchat."
+    "Your photos never leave this phone. This app is not made by Snapchat." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dina foton lämnar aldrig mobilen. Appen är inte gjord av Snapchat."
           }
         }
       }
     },
-    "ZIP files": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP-filer"
+    "Your Snapchat memories, back together" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dina Snapchat-minnen, hela igen"
           }
         }
       }
     },
-    "ZIP files in the app": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP-filer i appen"
+    "ZIP files" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP-filer"
           }
         }
       }
     },
-    "ZIP files that are already done are skipped.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP-filer som redan är klara hoppas över."
+    "ZIP files in the app" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP-filer i appen"
           }
         }
       }
     },
-    "ZIP number %@ seems to be missing": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP nummer %@ verkar saknas"
+    "ZIP files that are already done are skipped." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP-filer som redan är klara hoppas över."
           }
         }
       }
     },
-    "iOS asks first. They stay in Recently Deleted for up to 30 days.": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS frågar först. De ligger kvar i Senast raderade i upp till 30 dagar."
+    "ZIP number %@ seems to be missing" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP nummer %@ verkar saknas"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

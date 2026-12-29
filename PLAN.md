@@ -126,13 +126,13 @@ Varje steg är klart först när dess kontroll går igenom.
 13. **Ta bort ZIP-filerna efter sparning (klart):** varnar för foton som inte är sparade. Osparade videor flyttas till appen först, en ZIP i taget. Allt under Borttagna försvinner.
 14. **Hoppa över foton och videor som redan finns i Bilder (klart):** jämför själva bildinnehållet, för videor längd och fem bildrutor. Har minnet mer info (plats, text, rätt datum, högre upplösning) sparas det, och den gamla kopian kan tas bort efteråt.
 15. **Rensa i Bilder (klart):** låses upp när alla Snapchat-minnen är sparade eller borttagna. Raderade foton hamnar i Senast borttagna.
-16. **Senare: förslag på foton att ta bort,** till exempel suddiga, nästan enfärgade och nästan likadana. Använder Apples inbyggda modeller i Vision: `CalculateImageAestheticsScoresRequest` (bra eller dålig bild), `GenerateImageFeaturePrintRequest` (nästan likadana) och `DetectFaceCaptureQualityRequest` (ansikten). Allt sker på mobilen, och appen tar aldrig bort något själv.
+16. **Rekommenderade foton att ta bort (klart):** suddiga, nästan enfärgade, nästan likadana (inom en minut) och skärmbilder. Ligger överst på Swipe-sidan, även i Rensa i Bilder. Använder Apples inbyggda modeller i Vision: `CalculateImageAestheticsScoresRequest` (bra eller dålig bild) och `GenerateImageFeaturePrintRequest` (nästan likadana). Bara foton, inte videor. Allt sker på mobilen, och appen tar aldrig bort något själv.
 
-17. **Hämta ZIP-filerna i appen (klart):** användaren loggar in på Snapchats riktiga sida i en webbvy. **Ladda ner alla** hittar filerna på sidan och hämtar dem en i taget, med den utan nummer först. Det som inte får plats väntar tills de första är sparade och raderade. Fortsätter i bakgrunden, med notis och sammanfattning. Appen läser eller sparar aldrig lösenordet. Inloggningsnycklar fungerar inte i en webbvy.
+17. **Hämta ZIP-filerna i appen (klart):** användaren loggar in på Snapchats riktiga sida i en webbvy. **Ladda ner alla** hittar filerna på sidan och hämtar dem en i taget med en ny länk till varje, med den utan nummer först. Det som inte får plats väntar tills de första är sparade och raderade. Filen som laddas fortsätter i bakgrunden, men nästa startar säkrast när appen är öppen. Notis och sammanfattning. Appen läser eller sparar aldrig lösenordet. Inloggningsnycklar fungerar inte i en webbvy.
 
 18. **Säkerhetskopia som ZIP (klart):** bara Snapchat eller allt i Bilder, en ZIP med foton och en med videor per år, uppdelad vid 4 GB. Färdiga ZIP-filer hoppas över nästa gång.
 19. **Senare: egen molntjänst** via WebDAV, med adress, användarnamn och applösenord i nyckelringen.
-20. **Allra sist: AltStore och GitHub,** med nytt namn på appen.
+20. **Nytt namn, sedan GitHub och AltStore Classic.** Release som i EventHorizon: skyddad main, PR och CI, signerad fil med egen nyckel, SBOM och CRA.md. Allra sist en Ko-fi-länk.
 
 ## Inte planerat
 Sparande i bakgrunden, chattmedia, iPad, App Store.

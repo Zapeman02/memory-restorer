@@ -1,13 +1,21 @@
+import UIKit
 import WebKit
 
 /// Finds the ZIPs on Snapchat's page and taps their download buttons, the same way the user would.
 @Observable
 @MainActor
 final class PageFiles {
+    /// Shared, so the page stays and the downloads go on when the view is closed.
+    static let shared = PageFiles()
+
     private(set) var names: [String] = []
-    private(set) var isTapping = false
-    private var isStopped = false
-    weak var view: WKWebView?
+    var host = ""
+    @ObservationIgnored private var isFetching = false
+    @ObservationIgnored private lazy var navigation = PageNavigation(files: self)
+    @ObservationIgnored private(set) lazy var view = navigation.makeView()
+    @ObservationIgnored private let downloader = SnapchatDownloader.shared
+
+    private init() {}
 
     /// Kept apart from the page's own scripts.
     private static let world = WKContentWorld.world(name: "PageFiles")
@@ -18,6 +26,7 @@ final class PageFiles {
         const fileName = /mydata~\\d+(?:-\\d+)?\\.zip/g;
         const labelOf = e => `${e.innerText || ''} ${e.getAttribute('aria-label') || ''} ${e.title || ''}`;
         const files = new Map();
+        if (globalThis.isOutdated) return null;
         for (const element of document.querySelectorAll('a, button, [role="button"], [role="link"]')) {
             if (/delete|remove|cancel|radera|ta bort|avbryt/i.test(labelOf(element))) continue;
             let name = null;
@@ -39,7 +48,7 @@ final class PageFiles {
     /// Pages change without being loaded again, so this is asked every now and then.
     func watch() async {
         while !Task.isCancelled {
-            if !isTapping { await look() }
+            await look()
             try? await Task.sleep(for: .seconds(2))
         }
     }
@@ -50,27 +59,40 @@ final class PageFiles {
 
     /// Old links stop working, so the page is loaded again to get new ones.
     private func reload() async {
-        view?.reload()
+        _ = await run("globalThis.isOutdated = true;")
+        view.reload()
         names = []
-        for _ in 1...30 where names.isEmpty && !isStopped {
+        for _ in 1...30 where names.isEmpty && downloader.nextQueued != nil {
             try? await Task.sleep(for: .seconds(1))
             await look()
         }
     }
 
-    /// `isStarted` tells when a tap has led to a download.
-    func tapAll(except skipped: Set<String>, reloads: Bool, isStarted: (String) -> Bool) async {
-        isTapping = true
-        isStopped = false
-        defer { isTapping = false }
-        if reloads { await reload() }
-        for name in newest where !skipped.contains(name) && !isStopped {
-            _ = await run("button(name)?.click();", ["name": name])
-            for _ in 1...20 where !isStarted(name) { try? await Task.sleep(for: .milliseconds(400)) }
+    /// Downloads one at a time and gets a new link before each, since the links only work for a while.
+    func download(_ names: [String]) async {
+        downloader.enqueue(names)
+        guard !isFetching else { return }
+        isFetching = true
+        defer { isFetching = false }
+        while downloader.nextQueued != nil {
+            await reload()
+            // It may have been stopped during the reload.
+            guard let next = downloader.nextQueued else { return }
+            _ = await run("button(name)?.click();", ["name": next.name])
+            for _ in 1...20 where downloader.nextQueued?.id == next.id { try? await Task.sleep(for: .milliseconds(400)) }
+            if downloader.nextQueued?.id == next.id { await giveUp(next.id) }
+            while let state = downloader.state(of: next.name), [.running, .waiting, .stopped].contains(state) {
+                try? await Task.sleep(for: .seconds(1))
+            }
         }
     }
 
-    func stopTapping() { isStopped = true }
+    /// The page may not work in the background, so then it is tried again when the app is opened.
+    private func giveUp(_ id: UUID) async {
+        guard UIApplication.shared.applicationState == .background else { return downloader.failToStart(id) }
+        downloader.notify()
+        while UIApplication.shared.applicationState == .background { try? await Task.sleep(for: .seconds(1)) }
+    }
 
     /// Only the newest export, when there are several. The ZIP without a number is first, since it holds the dates and places.
     var newest: [String] {
@@ -81,7 +103,6 @@ final class PageFiles {
     }
 
     private func run(_ script: String, _ arguments: [String: Any] = [:]) async -> Any? {
-        guard let view else { return nil }
-        return try? await view.callAsyncJavaScript(Self.finder + script, arguments: arguments, contentWorld: Self.world)
+        try? await view.callAsyncJavaScript(Self.finder + script, arguments: arguments, contentWorld: Self.world)
     }
 }

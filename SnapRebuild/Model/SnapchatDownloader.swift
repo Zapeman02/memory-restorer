@@ -4,7 +4,7 @@ import UIKit
 import UserNotifications
 
 struct Download: Identifiable {
-    enum State: Equatable { case running, waiting, stopped, failed(Failure), done(URL) }
+    enum State: Equatable { case queued, running, waiting, stopped, failed(Failure), done(URL) }
     enum Failure { case linkTooOld, notWhole, notSaved, noSpace, stoppedTooOften }
 
     let id = UUID()
@@ -14,6 +14,8 @@ struct Download: Identifiable {
     var total: Int64 = 0
     var resumeData: Data?
     var tries = 0
+    /// Set for those in the queue, which get a new link once if the first is too old.
+    var canGetNewLink = false
 }
 
 /// Downloads ZIPs straight into the app. Uses a background session, so it goes on when the app is left, and continues where it stopped after a failure.
@@ -25,13 +27,18 @@ final class SnapchatDownloader: NSObject {
 
     private static let maxTries = 5
 
-    private(set) var downloads: [Download] = []
+    private(set) var downloads: [Download] = [] {
+        didSet { rememberQueue() }
+    }
+    /// The names that wait for their turn, in case the app is closed meanwhile.
+    @ObservationIgnored private var queue = Stored<[String]>("downloadQueue", default: [])
     @ObservationIgnored private var tasks: [UUID: URLSessionDownloadTask] = [:]
     @ObservationIgnored private var backgroundEvents: CheckedContinuation<Void, Never>?
     @ObservationIgnored private var session: URLSession!
 
     private override init() {
         super.init()
+        downloads = queue.value.map { Download(name: $0, state: .failed(.stoppedTooOften)) }
         let configuration = URLSessionConfiguration.background(withIdentifier: Self.sessionID)
         configuration.sessionSendsLaunchEvents = true
         configuration.isDiscretionary = false
@@ -43,14 +50,44 @@ final class SnapchatDownloader: NSObject {
         Task { await reconnect() }
     }
 
-    var isDownloading: Bool { downloads.contains { $0.state == .running || $0.state == .waiting } }
+    var isDownloading: Bool { downloads.contains { [.queued, .running, .waiting].contains($0.state) } }
+
+    private func rememberQueue() {
+        let names = downloads.filter { $0.state == .queued }.map(\.name)
+        if names != queue.value { queue.value = names }
+    }
+
+    /// Gets a new id when it starts.
+    var nextQueued: Download? { downloads.first { $0.state == .queued } }
+
+    func state(of name: String) -> Download.State? { downloads.first { $0.name == name }?.state }
+
+    /// They start one at a time, when someone gets a link for `nextQueued` and calls `start`.
+    func enqueue(_ names: [String]) {
+        downloads.removeAll { names.contains($0.name) }
+        downloads += names.map { Download(name: $0, state: .queued, canGetNewLink: true) }
+        askToNotify()
+    }
+
+    func failToStart(_ id: UUID) {
+        change(id) { $0.state = .failed(.stoppedTooOften) }
+        notifyWhenDone()
+    }
+
+    private func askToNotify() {
+        Task { _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) }
+    }
 
     func start(_ request: URLRequest, name: String) {
-        Task { _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) }
+        askToNotify()
         guard !downloads.contains(where: { $0.name == name && ($0.state == .running || $0.state == .waiting) }) else { return }
-        downloads.removeAll { $0.name == name }
-        let download = Download(name: name)
-        downloads.append(download)
+        var download = Download(name: name)
+        if let index = downloads.firstIndex(where: { $0.name == name }) {
+            download.canGetNewLink = downloads[index].canGetNewLink
+            downloads[index] = download
+        } else {
+            downloads.append(download)
+        }
         run(session.downloadTask(with: request), for: download.id)
     }
 
@@ -101,6 +138,10 @@ final class SnapchatDownloader: NSObject {
 
     func finishBackgroundEvents() async {
         await withCheckedContinuation { backgroundEvents = $0 }
+        // iOS lets the app run for a moment, which may be enough to start the next one.
+        while nextQueued != nil, !downloads.contains(where: { $0.state == .running }), !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(500))
+        }
     }
 
     /// Finds the downloads that went on while the app was closed.
@@ -117,9 +158,16 @@ final class SnapchatDownloader: NSObject {
     /// iOS only shows it when the app is not open.
     private func notifyWhenDone() {
         guard !downloads.isEmpty, !isDownloading else { return }
+        notify()
+    }
+
+    func notify() {
         let isComplete = failed.isEmpty && finished.count == downloads.count
         let content = UNMutableNotificationContent()
-        if isComplete {
+        if isDownloading {
+            content.title = String(localized: "\(finished.count) of \(downloads.count) downloaded")
+            content.body = String(localized: "Open the app to start the next one.")
+        } else if isComplete {
             content.title = String(localized: "All ZIP files are downloaded")
             content.body = String(localized: "Open the app to see your memories.")
         } else if waitsForSpace {
@@ -155,10 +203,11 @@ final class SnapchatDownloader: NSObject {
     /// Those that have not started wait too, so the ZIPs come in order.
     private func waitForSpace(_ task: URLSessionTask) {
         let current = id(of: task)
-        for download in downloads where download.id == current || (download.state == .running && download.received == 0) {
+        for download in downloads where download.id == current || download.state == .queued || (download.state == .running && download.received == 0) {
             change(download.id) { $0.state = .failed(.noSpace) }
             tasks.removeValue(forKey: download.id)?.cancel()
         }
+        notifyWhenDone()
     }
 
     private func change(_ id: UUID?, _ change: (inout Download) -> Void) {
@@ -231,7 +280,11 @@ extension SnapchatDownloader: URLSessionDownloadDelegate {
     nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo file: URL) {
         MainActor.assumeIsolated {
             let state = keep(file, from: downloadTask)
-            change(id(of: downloadTask)) { $0.state = state }
+            change(id(of: downloadTask)) {
+                let getsNewLink = state == .failed(.linkTooOld) && $0.canGetNewLink
+                $0.state = getsNewLink ? .queued : state
+                if getsNewLink { $0.canGetNewLink = false }
+            }
         }
     }
 

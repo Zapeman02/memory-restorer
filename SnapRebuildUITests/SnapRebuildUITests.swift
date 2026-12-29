@@ -378,7 +378,12 @@ final class SnapRebuildUITests: XCTestCase {
         let count = try XCTUnwrap(Int(all.label.filter(\.isNumber)))
         all.tap()
         allowNotifications()
-        XCTAssertTrue(app.staticTexts["The link is too old. Download it again."].waitForExistence(timeout: 20))
+        // The queue goes on when the view is closed.
+        XCTAssertTrue(app.staticTexts["Waiting for its turn"].firstMatch.waitForExistence(timeout: 10))
+        app.buttons["Close"].tap()
+        sleep(3)
+        app.buttons["Download from Snapchat"].tap()
+        XCTAssertTrue(app.staticTexts["The link is too old. Download it again."].waitForExistence(timeout: 90))
         // Every ZIP is cut off once and continues by itself.
         let open = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Open \(count - 1) ZIP")).firstMatch
         XCTAssertTrue(open.waitForExistence(timeout: 90))
@@ -387,7 +392,7 @@ final class SnapRebuildUITests: XCTestCase {
         capture("downloaded")
         // Only the one that failed is fetched again.
         app.buttons["Download 1 again"].tap()
-        XCTAssertTrue(app.buttons["Starting the downloads"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Download 1 again"].waitForNonExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Download 1 again"].waitForExistence(timeout: 40))
         XCTAssertTrue(app.staticTexts["\(count - 1) of \(count) downloaded"].exists)
         open.tap()
@@ -420,6 +425,26 @@ final class SnapRebuildUITests: XCTestCase {
         XCTAssertTrue(next.waitForExistence(timeout: 20))
     }
 
+    func testFindingBadPhotos() throws {
+        let app = launch(export: "small")
+        app.buttons["Show my memories"].tap()
+        app.tabBars.buttons["Swipe"].tap()
+        app.buttons["find-suggestions"].tap()
+        let suggestions = app.buttons["open-suggestions"]
+        XCTAssertTrue(suggestions.waitForExistence(timeout: 60))
+        sleep(1)
+        capture("suggestions")
+        suggestions.tap()
+        let card = app.descendants(matching: .any)["card"].firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+        XCTAssertFalse((card.value as? String ?? "").isEmpty)
+        sleep(1)
+        capture("suggested")
+        card.swipeLeft()
+        app.buttons["Close"].tap()
+        XCTAssertTrue(app.buttons["open-removed"].waitForExistence(timeout: 5))
+    }
+
     func testSettings() throws {
         let app = launch(export: "small")
         app.buttons["Show my memories"].tap()
@@ -428,6 +453,8 @@ final class SnapRebuildUITests: XCTestCase {
         capture("settings")
         app.buttons["Imported ZIP files"].tap()
         XCTAssertTrue(app.buttons["Add ZIP files"].waitForExistence(timeout: 5))
+        sleep(1)
+        capture("imports")
         app.buttons["Close"].tap()
         app.buttons["Log out from Snapchat"].tap()
         app.alerts.buttons["Log out"].tap()

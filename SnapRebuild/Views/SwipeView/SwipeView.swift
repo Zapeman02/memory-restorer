@@ -3,6 +3,8 @@ import SwiftUI
 
 struct SwipeView<Source: SwipeSource>: View {
     let source: Source
+    /// Why each photo is suggested.
+    let flaws: [String: PhotoFlaw]
     /// Fixed when the view opens, so the deck does not change while swiping.
     @State private var items: [Source.Item]
     @Environment(\.dismiss) private var dismiss
@@ -14,8 +16,9 @@ struct SwipeView<Source: SwipeSource>: View {
 
     private let threshold = 110.0
 
-    init(source: Source, items: [Source.Item], first: Source.Item? = nil) {
+    init(source: Source, items: [Source.Item], first: Source.Item? = nil, flaws: [String: PhotoFlaw] = [:]) {
         self.source = source
+        self.flaws = flaws
         let start = items.firstIndex { $0.id == first?.id } ?? 0
         _items = State(initialValue: Array(items[start...] + items[..<start]))
     }
@@ -62,6 +65,7 @@ struct SwipeView<Source: SwipeSource>: View {
         .accessibilityElement()
         .accessibilityIdentifier("card")
         .accessibilityLabel(Text(items[index].date, format: .dateTime.day().month(.wide).year()))
+        .accessibilityValue(flaws[items[index].id].map { Text($0.title) } ?? Text(verbatim: ""))
         .accessibilityAction(named: "Keep") { choose(.keep) }
         .accessibilityAction(named: "Remove") { choose(.remove) }
         .accessibilityAction(named: "Maybe") { choose(.maybe) }
@@ -93,6 +97,16 @@ struct SwipeView<Source: SwipeSource>: View {
                     .padding(.vertical, 8)
                     .background(.regularMaterial, in: .capsule)
                     .padding(14)
+            }
+            .overlay(alignment: .topLeading) {
+                if let flaw = flaws[item.id] {
+                    Label(flaw.title, systemImage: "sparkles")
+                        .font(.subheadline.bold())
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .background(.regularMaterial, in: .capsule)
+                        .padding(14)
+                }
             }
             .clipShape(.rect(cornerRadius: 24))
     }

@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 import Observation
 import SnapCore
@@ -42,6 +43,8 @@ final class Library {
     private(set) var thumbnails: ThumbnailStore?
     var openError: OpenError?
     var newestFirst = true { didSet { arrange() } }
+
+    let suggestions = Suggestions("memoryReviews")
 
     private var memories: [Memory] = []
     private var splitVideos = Stored("splitVideos", default: SplitVideos())
@@ -186,6 +189,12 @@ final class Library {
             .filter { decision(on: $0) == nil && $0.date >= start && $0.date <= end }
             .sorted { ($0.date, $0.id) < ($1.date, $1.id) }
     }
+
+    var reviewable: [Memory] {
+        (album + unsure).filter { $0.kind == .photo }.sorted { ($0.date, $0.id) < ($1.date, $1.id) }
+    }
+
+    func picture(of memory: Memory) async -> CGImage? { try? await export?.preview(memory, maxPixels: 480) }
 
     /// Nil forgets the decision. Call `arrange` when done, since it is too slow for every swipe.
     func decide(_ memory: Memory, _ decision: Decision?) {

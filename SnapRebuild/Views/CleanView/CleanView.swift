@@ -19,7 +19,10 @@ struct CleanView: View {
             }
             .navigationTitle("Clean up Photos")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") {
+                cleaner.suggestions.stop()
+                dismiss()
+            } } }
         }
         .task { await cleaner.load() }
     }

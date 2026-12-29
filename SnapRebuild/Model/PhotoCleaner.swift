@@ -23,6 +23,8 @@ final class PhotoCleaner: SwipeSource {
     private(set) var timeline: Timeline?
     private var undecided: [PhotoItem] = []
 
+    let suggestions = Suggestions("photoReviews")
+
     /// Oldest first.
     @ObservationIgnored private var items: [PhotoItem] = []
     @ObservationIgnored private var decisions = Stored<[String: Decision]>("photoDecisions", default: [:])
@@ -70,6 +72,10 @@ final class PhotoCleaner: SwipeSource {
         arrange()
         return true
     }
+
+    var reviewable: [PhotoItem] { items.filter { $0.kind == .photo && decisions.value[$0.id] != .remove } }
+
+    func picture(of item: PhotoItem) async -> CGImage? { await PhotoPicture.small(item.asset, maxPixels: 480)?.cgImage }
 
     func card(_ item: PhotoItem, isActive: Bool) -> some View { PhotoCard(item: item, isActive: isActive) }
     func thumbnail(_ item: PhotoItem) -> some View { PhotoThumbnail(item: item) }

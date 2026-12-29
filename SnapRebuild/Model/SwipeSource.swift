@@ -3,7 +3,7 @@ import SwiftUI
 
 enum Decision: String, Codable { case keep, remove, maybe }
 
-protocol SwipeItem: Identifiable {
+protocol SwipeItem: Identifiable where ID == String {
     var date: Date { get }
     var kind: MediaKind { get }
     var size: Int64 { get }
@@ -29,8 +29,18 @@ protocol SwipeSource: AnyObject, Observable {
     func decide(_ item: Item, _ decision: Decision?)
     func arrange()
 
+    var suggestions: Suggestions { get }
+    /// The photos that are not removed, oldest first.
+    var reviewable: [Item] { get }
+    /// A small version, or nil when there is none.
+    func picture(of item: Item) async -> CGImage?
+
     func card(_ item: Item, isActive: Bool) -> Card
     func thumbnail(_ item: Item) -> Small
+}
+
+extension SwipeSource {
+    func updateSuggestions() { suggestions.update(for: reviewable.map(\.id)) }
 }
 
 /// The dates there is something to choose from.
