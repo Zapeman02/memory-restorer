@@ -60,6 +60,14 @@ CASES = [
     Memory("transparent overlay", "2025-01-10 07:45:30", overlay="transparent"),
     Memory("broken overlay", "2025-10-26 01:30:12", overlay="broken"),
 ]
+# The same photo saved twice, first without text and a while later with it.
+COPIES = [
+    Memory("copy A", "2024-05-01 12:00:00"),
+    Memory("copy A", "2024-05-01 12:09:00", overlay="webp"),
+    Memory("copy B", "2024-06-01 12:00:00"),
+    Memory("copy B", "2024-06-01 12:09:00", overlay="webp"),
+]
+
 ROW_WITHOUT_MEDIA = Memory("deleted memory", "2021-04-04 04:04:04")
 
 
@@ -218,10 +226,10 @@ def write_media(archive: zipfile.ZipFile, name: str, data: bytes, stamp: datetim
     archive.writestr(zipfile.ZipInfo(f"memories/{name}", stamp.timetuple()[:6]), data)
 
 
-def generate(folder: Path, bulk: int, parts: int, clock_offset: int, seed: int) -> None:
+def generate(folder: Path, bulk: int, parts: int, clock_offset: int, seed: int, cases: list[Memory]) -> None:
     rng = random.Random(seed)
     folder.mkdir(parents=True, exist_ok=True)
-    memories = CASES + bulk_memories(bulk, rng) if bulk else list(CASES)
+    memories = cases + bulk_memories(bulk, rng) if bulk else list(cases)
     bulk_media = BulkMedia(rng) if bulk else None
 
     rows = [json_row(memory) for memory in [*memories, ROW_WITHOUT_MEDIA] if memory.status != "no-row"]
@@ -244,7 +252,8 @@ def generate(folder: Path, bulk: int, parts: int, clock_offset: int, seed: int) 
                 if is_bulk:
                     data = bulk_media.main(memory, rng)
                 else:
-                    photo = draw_photo(memory, rng)
+                    is_copy = memory in COPIES
+                    photo = draw_photo(Memory(memory.name, "") if is_copy else memory, random.Random(memory.name) if is_copy else rng)
                     data = encode_video(memory, photo) if memory.video else encode(photo, "JPEG")
                 write_media(archive, main_name, data, stamp)
                 if memory.overlay:
@@ -265,6 +274,7 @@ if __name__ == "__main__":
     parser.add_argument("--clock-offset", type=int, default=0, help="whole hours the ZIP clock is off from UTC")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--split", action="store_true", help="make an export of videos cut into clips instead")
+    parser.add_argument("--copies", action="store_true", help="make an export of photos saved with and without text instead")
     parser.add_argument("--zip64", action="store_true", help="write the records that archives over 4 GB have")
     args = parser.parse_args()
     if args.zip64:
@@ -272,4 +282,4 @@ if __name__ == "__main__":
     if args.split:
         split_export(args.folder, args.seed)
         raise SystemExit
-    generate(args.folder, args.bulk, args.parts, args.clock_offset, args.seed)
+    generate(args.folder, args.bulk, args.parts, args.clock_offset, args.seed, COPIES if args.copies else CASES)

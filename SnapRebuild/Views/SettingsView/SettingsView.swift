@@ -22,6 +22,7 @@ struct SettingsView: View {
                     LabeledContent("Photos", value: count(.photo), format: .number)
                     LabeledContent("Videos", value: count(.video), format: .number)
                     LabeledContent("ZIP files in the app", value: zipSize, format: .byteCount(style: .file))
+                    if let free = FreeSpace.bytes { LabeledContent("Free on this iPhone", value: free, format: .byteCount(style: .file)) }
                 }
                 Section {
                     row("Language, notifications and Photos access", "gearshape") {

@@ -4,21 +4,30 @@ import SwiftUI
 struct SwipeView<Source: SwipeSource>: View {
     let source: Source
     /// Why each photo is suggested.
-    let flaws: [String: PhotoFlaw]
+    let suggestions: [String: PhotoSuggestion]
+    /// The photos that others are compared with.
+    let better: [String: Source.Item]
     /// Fixed when the view opens, so the deck does not change while swiping.
     @State private var items: [Source.Item]
     @Environment(\.dismiss) private var dismiss
     @State private var index = 0
     @State private var offset = CGSize.zero
-    @State private var choices: [Decision] = []
-    /// What each item had before, so that undo puts it back where it was.
-    @State private var earlier: [Decision?] = []
+    @State private var steps: [Step] = []
+    @State private var isLeaving = false
 
     private let threshold = 110.0
 
-    init(source: Source, items: [Source.Item], first: Source.Item? = nil, flaws: [String: PhotoFlaw] = [:]) {
+    /// What was decided, and what each item had before, so that undo puts it back where it was.
+    private struct Step {
+        let index: Int
+        let changes: [(item: Source.Item, decision: Decision, earlier: Decision?)]
+    }
+
+    init(source: Source, items: [Source.Item], first: Source.Item? = nil, suggestions: [String: PhotoSuggestion] = [:],
+         better: [String: Source.Item] = [:]) {
         self.source = source
-        self.flaws = flaws
+        self.suggestions = suggestions
+        self.better = better
         let start = items.firstIndex { $0.id == first?.id } ?? 0
         _items = State(initialValue: Array(items[start...] + items[..<start]))
     }
@@ -28,6 +37,12 @@ struct SwipeView<Source: SwipeSource>: View {
             VStack(spacing: 20) {
                 if index < items.count {
                     cards
+                    if other(than: items[index]) != nil {
+                        Text("Tap the one you want to keep. Swipe right to keep both.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                    }
                     controls
                 } else {
                     finished
@@ -38,7 +53,7 @@ struct SwipeView<Source: SwipeSource>: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
         }
-        .sensoryFeedback(.impact, trigger: choices.count)
+        .sensoryFeedback(.impact, trigger: steps.count)
         .sensoryFeedback(.selection, trigger: isDecided)
     }
 
@@ -65,7 +80,13 @@ struct SwipeView<Source: SwipeSource>: View {
         .accessibilityElement()
         .accessibilityIdentifier("card")
         .accessibilityLabel(Text(items[index].date, format: .dateTime.day().month(.wide).year()))
-        .accessibilityValue(flaws[items[index].id].map { Text($0.title) } ?? Text(verbatim: ""))
+        .accessibilityValue(suggestions[items[index].id].map { Text($0.flaw.title) } ?? Text(verbatim: ""))
+        .accessibilityActions {
+            if let other = other(than: items[index]) {
+                Button("Keep the left one") { keep(items[index], insteadOf: other) }
+                Button("Keep the right one") { keep(other, insteadOf: items[index]) }
+            }
+        }
         .accessibilityAction(named: "Keep") { choose(.keep) }
         .accessibilityAction(named: "Remove") { choose(.remove) }
         .accessibilityAction(named: "Maybe") { choose(.maybe) }
@@ -88,7 +109,7 @@ struct SwipeView<Source: SwipeSource>: View {
     private func card(_ item: Source.Item, isTop: Bool) -> some View {
         Color(.secondarySystemBackground)
             .overlay {
-                source.card(item, isActive: isTop)
+                if let other = other(than: item) { pair(item, other) } else { source.card(item, isActive: isTop) }
             }
             .overlay(alignment: .bottomLeading) {
                 Text(item.date, format: .dateTime.day().month(.wide).year())
@@ -99,8 +120,8 @@ struct SwipeView<Source: SwipeSource>: View {
                     .padding(14)
             }
             .overlay(alignment: .topLeading) {
-                if let flaw = flaws[item.id] {
-                    Label(flaw.title, systemImage: "sparkles")
+                if let suggestion = suggestions[item.id] {
+                    Label(suggestion.flaw.title, systemImage: "sparkles")
                         .font(.subheadline.bold())
                         .padding(.horizontal, 14)
                         .padding(.vertical, 8)
@@ -109,6 +130,28 @@ struct SwipeView<Source: SwipeSource>: View {
                 }
             }
             .clipShape(.rect(cornerRadius: 24))
+    }
+
+    /// The one it is compared with, unless that one has been removed.
+    private func other(than item: Source.Item) -> Source.Item? {
+        guard let id = suggestions[item.id]?.better, let other = better[id], source.decision(on: other) != .remove else { return nil }
+        return other
+    }
+
+    /// The one that is probably worse is to the left.
+    private func pair(_ item: Source.Item, _ other: Source.Item) -> some View {
+        HStack(spacing: 4) {
+            half(item) { keep(item, insteadOf: other) }
+            half(other) { keep(other, insteadOf: item) }
+        }
+    }
+
+    private func half(_ item: Source.Item, choose: @escaping () -> Void) -> some View {
+        Color.clear
+            .overlay { source.card(item, isActive: false).allowsHitTesting(false) }
+            .clipped()
+            .contentShape(.rect)
+            .onTapGesture(perform: choose)
     }
 
     /// How far the top card is towards a decision, between 0 and 1.
@@ -143,7 +186,7 @@ struct SwipeView<Source: SwipeSource>: View {
     private var controls: some View {
         HStack(spacing: 20) {
             control("Remove", Decision.remove) { choose(.remove) }
-            control("Undo", "arrow.uturn.backward", .secondary, action: undo).disabled(choices.isEmpty)
+            control("Undo", "arrow.uturn.backward", .secondary, action: undo).disabled(steps.isEmpty)
             control("Maybe", Decision.maybe) { choose(.maybe) }
             control("Keep", Decision.keep) { choose(.keep) }
         }
@@ -169,9 +212,10 @@ struct SwipeView<Source: SwipeSource>: View {
             Spacer()
             Image(systemName: "checkmark.circle.fill").font(.system(size: 72)).foregroundStyle(.black, Color.brand)
             Text("All done").font(.title.bold())
-            Text("\(choices.count { $0 == .keep }) kept, \(choices.count { $0 == .remove }) removed, \(choices.count { $0 == .maybe }) maybe")
+            let changes = steps.flatMap(\.changes)
+            Text("\(changes.count { $0.decision == .keep }) kept, \(changes.count { $0.decision == .remove }) removed, \(changes.count { $0.decision == .maybe }) maybe")
                 .foregroundStyle(.secondary)
-            RemovedStatistics(items: zip(items, choices).filter { $0.1 == .remove }.map(\.0))
+            RemovedStatistics(items: changes.filter { $0.decision == .remove }.map(\.item))
             Spacer()
             Button("Undo last") { undo() }.buttonStyle(SecondaryButtonStyle())
             Button("Done") { dismiss() }.buttonStyle(PrimaryButtonStyle())
@@ -179,27 +223,40 @@ struct SwipeView<Source: SwipeSource>: View {
     }
 
     private func choose(_ decision: Decision) {
-        guard index < items.count, choices.count == index else { return }
-        earlier.append(source.decision(on: items[index]))
-        source.decide(items[index], decision)
-        choices.append(decision)
+        guard index < items.count else { return }
+        decide([(items[index], decision)], leaving: decision)
+    }
+
+    private func keep(_ kept: Source.Item, insteadOf removed: Source.Item) {
+        decide([(kept, .keep), (removed, .remove)], leaving: kept.id == items[index].id ? .keep : .remove)
+    }
+
+    private func decide(_ changes: [(item: Source.Item, decision: Decision)], leaving direction: Decision) {
+        guard index < items.count, !isLeaving else { return }
+        isLeaving = true
+        steps.append(Step(index: index, changes: changes.map { ($0.item, $0.decision, source.decision(on: $0.item)) }))
         withAnimation(.easeIn(duration: 0.2)) {
-            offset = switch decision {
+            offset = switch direction {
             case .keep: CGSize(width: 700, height: offset.height)
             case .remove: CGSize(width: -700, height: offset.height)
             case .maybe: CGSize(width: offset.width, height: -1100)
             }
         } completion: {
+            // Not until the card is gone, since the pair on it depends on the decisions.
+            for change in changes { source.decide(change.item, change.decision) }
             index += 1
+            // The other one in a pair may come later, but it is already decided.
+            let decided = Set(steps.flatMap(\.changes).map(\.item.id))
+            while index < items.count, decided.contains(items[index].id) { index += 1 }
             offset = .zero
+            isLeaving = false
         }
     }
 
     private func undo() {
-        guard choices.count == index, index > 0 else { return }
-        index -= 1
-        choices.removeLast()
-        source.decide(items[index], earlier.removeLast())
+        guard !isLeaving, let step = steps.popLast() else { return }
+        index = step.index
+        for change in step.changes { source.decide(change.item, change.earlier) }
     }
 }
 

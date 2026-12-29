@@ -239,7 +239,7 @@ final class SnapRebuildUITests: XCTestCase {
         let left = try files.contentsOfDirectory(atPath: folder.path).filter { $0.hasSuffix(".zip") }
         XCTAssertEqual(left, [])
 
-        // Everything is done, so the rest of Photos can be cleaned.
+        // The rest of Photos can be cleaned too.
         let clean = app.buttons["clean-photos"]
         XCTAssertTrue(clean.waitForExistence(timeout: 5))
         capture("clean-prompt")
@@ -429,6 +429,14 @@ final class SnapRebuildUITests: XCTestCase {
         app.buttons["Download from Snapchat"].tap()
         let all = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Download all'")).firstMatch
         XCTAssertTrue(all.waitForExistence(timeout: 20))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Everything may not fit'")).firstMatch.exists)
+        capture("free-space")
+        app.buttons["Clean up Photos"].tap()
+        allowPhotoAccess()
+        XCTAssertTrue(app.navigationBars["Clean up Photos"].waitForExistence(timeout: 10))
+        sleep(2)
+        capture("clean-first")
+        app.navigationBars["Clean up Photos"].buttons["Close"].tap()
         all.tap()
         allowNotifications()
         XCTAssertTrue(app.buttons["Open 1 ZIP file"].waitForExistence(timeout: 60))
@@ -461,6 +469,33 @@ final class SnapRebuildUITests: XCTestCase {
         card.swipeLeft()
         app.buttons["Close"].tap()
         XCTAssertTrue(app.buttons["open-removed"].waitForExistence(timeout: 5))
+    }
+
+    func testChoosingBetweenTheSamePhotoWithAndWithoutText() throws {
+        let app = launch(export: "copies")
+        app.buttons["Show my memories"].tap()
+        app.tabBars.buttons["Swipe"].tap()
+        app.buttons["find-suggestions"].tap()
+        XCTAssertTrue(app.buttons["open-suggestions"].waitForExistence(timeout: 60))
+        app.buttons["open-suggestions"].tap()
+        let card = app.descendants(matching: .any)["card"].firstMatch
+        XCTAssertTrue(app.staticTexts["1 of 4"].waitForExistence(timeout: 5))
+        XCTAssertEqual(card.value as? String, "Also saved with text")
+        sleep(2)
+        capture("pair")
+        // The one with text is kept, so it is not shown again.
+        card.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: 0.5)).tap()
+        XCTAssertTrue(app.staticTexts["3 of 4"].waitForExistence(timeout: 5))
+        card.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.5)).tap()
+        XCTAssertTrue(app.staticTexts["2 kept, 2 removed, 0 maybe"].waitForExistence(timeout: 5))
+        app.buttons["Undo last"].tap()
+        XCTAssertTrue(app.staticTexts["3 of 4"].waitForExistence(timeout: 5))
+        // Both are kept, so the one with text is judged on its own.
+        card.swipeRight()
+        XCTAssertTrue(app.staticTexts["4 of 4"].waitForExistence(timeout: 5))
+        app.buttons["Close"].tap()
+        XCTAssertTrue(app.buttons["open-removed"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["1 left to swipe"].exists)
     }
 
     func testSettings() throws {

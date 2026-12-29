@@ -181,23 +181,13 @@ final class SnapchatDownloader: NSObject {
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "downloads", content: content, trigger: nil))
     }
 
-    private static var freeSpace: Int64 {
-        #if DEBUG
-        let pretended = Int64(UserDefaults.standard.integer(forKey: "freeSpace"))
-        if pretended > 0 { return pretended }
-        #endif
-        let values = try? URL.applicationSupportDirectory.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
-        guard let free = values?.volumeAvailableCapacityForImportantUsage, free > 0 else { return .max }
-        return free
-    }
-
     /// The memories are in both the ZIP and Photos until the ZIP is deleted, so there has to be room for them twice.
     /// The first ZIP may use all the space, since nothing can be done without it.
     private var hasRoom: Bool {
         let counted = downloads.filter { if case .failed = $0.state { false } else { $0.total > 0 } }
         let left = counted.reduce(0) { $0 + max($1.total - $1.received, 0) }
         let saving = counted.count > 1 ? counted.reduce(0) { $0 + $1.total } : 0
-        return left + saving <= Self.freeSpace
+        return left + saving <= FreeSpace.bytes ?? .max
     }
 
     /// Those that have not started wait too, so the ZIPs come in order.

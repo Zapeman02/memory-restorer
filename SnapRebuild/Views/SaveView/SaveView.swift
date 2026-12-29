@@ -248,7 +248,7 @@ struct SaveView: View {
                         progress(savedNames: savedNames)
                     }
                 }
-                CleanPrompt()
+                if library.isFinished { CleanPrompt() }
                 Button("Open Photos") { if let url = URL(string: "photos-redirect://") { openURL(url) } }
                     .buttonStyle(PrimaryButtonStyle())
             }

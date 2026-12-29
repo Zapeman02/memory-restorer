@@ -39,10 +39,13 @@ struct DownloadView: View {
         let title: LocalizedStringKey = if downloader.waitsForSpace { "Download the next \(missing.count)" }
             else if !downloader.failed.isEmpty { "Download \(missing.count) again" }
             else { "Download all \(missing.count)" }
-        return Button(title) {
-            Task { await files.download(missing) }
+        return VStack(spacing: 12) {
+            if downloader.downloads.isEmpty { FreeSpaceView(zips: missing.count) }
+            Button(title) {
+                Task { await files.download(missing) }
+            }
+            .buttonStyle(PrimaryButtonStyle())
         }
-        .buttonStyle(PrimaryButtonStyle())
         .padding(16)
     }
 
@@ -83,6 +86,7 @@ struct DownloadView: View {
             if !downloader.isDownloading {
                 Text("\(downloader.finished.count) of \(downloader.downloads.count) downloaded").font(.headline)
             }
+            FreeSpaceView(isFull: downloader.waitsForSpace)
             ScrollView {
                 let failed = downloader.failed, failedIDs = Set(failed.map(\.id))
                 VStack(spacing: 14) {

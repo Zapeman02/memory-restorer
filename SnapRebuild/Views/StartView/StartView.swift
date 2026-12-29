@@ -23,7 +23,7 @@ struct StartView: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             Spacer()
-            CleanPrompt()
+            cleanFirst
             Button("Add ZIP files") { isPicking = true }
                 .buttonStyle(PrimaryButtonStyle())
             Button("Download from Snapchat") { showsDownload = true }
@@ -36,5 +36,20 @@ struct StartView: View {
         .filePicker(isPresented: $isPicking) { await library.add($0) }
         .sheet(isPresented: $showsGuide) { GuideView() }
         .fullScreenCover(isPresented: $showsDownload) { DownloadView() }
+    }
+
+    private var cleanFirst: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if FreeSpace.isLow, let free = FreeSpace.bytes {
+                Label("Only \(free.formatted(.byteCount(style: .file))) free. Clean up first, or your memories may not fit.",
+                      systemImage: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.orange)
+            } else {
+                Text("Recommended first, but not required").foregroundStyle(.secondary)
+            }
+            CleanPrompt()
+        }
+        .font(.subheadline.bold())
+        .padding(.bottom, 8)
     }
 }

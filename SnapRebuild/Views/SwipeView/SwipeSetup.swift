@@ -16,14 +16,15 @@ struct SwipeSetup<Source: SwipeSource, Removed: View>: View {
     private struct Deck: Identifiable {
         let id = UUID()
         let items: [Source.Item]
-        var flaws: [String: PhotoFlaw] = [:]
+        var suggestions: [String: PhotoSuggestion] = [:]
+        var better: [String: Source.Item] = [:]
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                if source is Library { CleanPrompt() }
                 if let timeline = source.timeline { choices(timeline) }
+                if source is Library { CleanPrompt() }
             }
             .padding(24)
         }
@@ -31,7 +32,7 @@ struct SwipeSetup<Source: SwipeSource, Removed: View>: View {
         .overlay {
             if source.timeline == nil { ContentUnavailableView("No photos here", systemImage: "photo") }
         }
-        .fullScreenCover(item: $deck, onDismiss: arrange) { SwipeView(source: source, items: $0.items, flaws: $0.flaws) }
+        .fullScreenCover(item: $deck, onDismiss: arrange) { SwipeView(source: source, items: $0.items, suggestions: $0.suggestions, better: $0.better) }
         .onAppear {
             source.updateSuggestions()
             guard let bounds = source.timeline?.bounds, start > bounds.upperBound || end > bounds.upperBound else { return }
@@ -45,15 +46,22 @@ struct SwipeSetup<Source: SwipeSource, Removed: View>: View {
         source.updateSuggestions()
     }
 
+    private func open(_ suggested: [Source.Item]) {
+        let found = source.suggestions.found
+        let ids = Set(found.values.compactMap(\.better))
+        let better = source.reviewable.filter { ids.contains($0.id) }
+        deck = Deck(items: suggested, suggestions: found, better: Dictionary(uniqueKeysWithValues: better.map { ($0.id, $0) }))
+    }
+
     private var suggested: [Source.Item] {
-        let flaws = source.suggestions.flaws
-        return flaws.isEmpty ? [] : source.undecided(.photo, from: .distantPast, through: .distantFuture).filter { flaws[$0.id] != nil }
+        let found = source.suggestions.found
+        return found.isEmpty ? [] : source.undecided(.photo, from: .distantPast, through: .distantFuture).filter { found[$0.id] != nil }
     }
 
     @ViewBuilder
     private func choices(_ timeline: Timeline) -> some View {
         let suggested = suggested
-        SuggestionsSection(source: source, suggested: suggested) { deck = Deck(items: suggested, flaws: source.suggestions.flaws) }
+        SuggestionsSection(source: source, suggested: suggested) { open(suggested) }
         VStack(alignment: .leading, spacing: 4) {
             Text("Or go through everything").font(.title3.bold())
             Text(explanation).foregroundStyle(.secondary)

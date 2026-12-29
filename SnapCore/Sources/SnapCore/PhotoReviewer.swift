@@ -5,6 +5,12 @@ import Vision
 
 public enum PhotoFlaw: Sendable { case blank, poor, similar, lacksText, utility }
 
+public struct PhotoSuggestion: Sendable {
+    public let flaw: PhotoFlaw
+    /// Another photo that is the same or nearly the same, and probably the one to keep.
+    public let better: String?
+}
+
 public struct ReviewPicture: Sendable {
     let shown: CGImage
     /// Without the text, when there is one.
@@ -30,7 +36,7 @@ public struct PhotoReview: Codable, Sendable {
 
     /// `ids` are the photos that are left, oldest first. The best of several similar ones is not flawed for being similar.
     /// One with text is better than one without, since the text can be hidden but not added.
-    public static func flaws(of ids: [String], in reviews: [String: PhotoReview]) -> [String: PhotoFlaw] {
+    public static func suggestions(among ids: [String], in reviews: [String: PhotoReview]) -> [String: PhotoSuggestion] {
         var groups: [[(id: String, review: PhotoReview)]] = []
         var places: [String: Int] = [:]
         for id in ids {
@@ -43,15 +49,16 @@ public struct PhotoReview: Codable, Sendable {
                 groups.append([(id, review)])
             }
         }
-        var flaws: [String: PhotoFlaw] = [:]
+        var suggestions: [String: PhotoSuggestion] = [:]
         for group in groups {
-            let best = group.max { ($0.review.hasText ? 1 : 0, $0.review.score) < ($1.review.hasText ? 1 : 0, $1.review.score) }
-            for (id, review) in group where id != best?.id {
-                flaws[id] = best?.review.hasText == true && !review.hasText ? .lacksText : review.flaw ?? .similar
+            guard let best = group.max(by: { ($0.review.hasText ? 1 : 0, $0.review.score) < ($1.review.hasText ? 1 : 0, $1.review.score) }) else { continue }
+            for (id, review) in group where id != best.id {
+                let flaw = best.review.hasText && !review.hasText ? .lacksText : review.flaw ?? .similar
+                suggestions[id] = PhotoSuggestion(flaw: flaw, better: best.id)
             }
-            if let best { flaws[best.id] = best.review.flaw }
+            if let flaw = best.review.flaw { suggestions[best.id] = PhotoSuggestion(flaw: flaw, better: nil) }
         }
-        return flaws
+        return suggestions
     }
 
     private var flaw: PhotoFlaw? {

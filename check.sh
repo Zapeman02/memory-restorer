@@ -9,6 +9,7 @@ out=testdata/out
 [ -d $out/shifted ] || python3 testdata/generate.py $out/shifted --clock-offset -5 --parts 3 --zip64
 [ -d $out/large ] || python3 testdata/generate.py $out/large --bulk 2000 --parts 4
 [ -d $out/split ] || python3 testdata/generate.py $out/split --split
+[ -d $out/copies ] || python3 testdata/generate.py $out/copies --copies --parts 1
 for export in small shifted large; do python3 testdata/verify.py $out/$export; done
 
 swift test --quiet --package-path SnapCore

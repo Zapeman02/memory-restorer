@@ -396,6 +396,10 @@ private func recompressed(_ memory: Memory, from export: SnapExport, withOverlay
     #expect(match(metres: nil).issue != nil)
 }
 
+private func flaws(of ids: [String], in reviews: [String: PhotoReview]) -> [String: PhotoFlaw] {
+    PhotoReview.suggestions(among: ids, in: reviews).mapValues(\.flaw)
+}
+
 private func review(_ score: Float, twin: String? = nil, isUtility: Bool = false, isBlank: Bool = false, hasText: Bool = false) -> PhotoReview {
     PhotoReview(score: score, isUtility: isUtility, isBlank: isBlank, hasText: hasText, twin: twin)
 }
@@ -404,9 +408,9 @@ private func review(_ score: Float, twin: String? = nil, isUtility: Bool = false
     let reviews = ["a": review(0.2), "b": review(0.6, twin: "a"), "c": review(0.1, twin: "b"), "d": review(-0.2),
                    "e": review(-0.8), "f": review(0.5, isUtility: true), "g": review(0, isBlank: true)]
     let ids = ["a", "b", "c", "d", "e", "f", "g", "not reviewed"]
-    #expect(PhotoReview.flaws(of: ids, in: reviews) == ["a": .similar, "c": .similar, "e": .poor, "f": .utility, "g": .blank])
+    #expect(flaws(of: ids, in: reviews) == ["a": .similar, "c": .similar, "e": .poor, "f": .utility, "g": .blank])
     // When the others are gone, the last one is not similar to anything.
-    #expect(PhotoReview.flaws(of: ["c"], in: reviews).isEmpty)
+    #expect(flaws(of: ["c"], in: reviews).isEmpty)
 }
 
 @Test func findsBlurryAndSimilarPhotos() async throws {
@@ -425,11 +429,11 @@ private func review(_ score: Float, twin: String? = nil, isUtility: Bool = false
     for (id, photo, seconds) in photos {
         reviews[id] = try await reviewer.review(ReviewPicture(shown: photo), id: id, date: Date(timeIntervalSince1970: seconds))
     }
-    let flaws = PhotoReview.flaws(of: photos.map(\.0), in: reviews)
-    #expect(flaws["blurry"] == .poor)
-    #expect(flaws["blank"] == .blank)
-    #expect(flaws["later"] == nil)
-    #expect([flaws["sharp"], flaws["moved"]].count { $0 == .similar } == 1)
+    let found = flaws(of: photos.map(\.0), in: reviews)
+    #expect(found["blurry"] == .poor)
+    #expect(found["blank"] == .blank)
+    #expect(found["later"] == nil)
+    #expect([found["sharp"], found["moved"]].count { $0 == .similar } == 1)
 }
 
 @Test func suggestsTheCopyWithoutText() async throws {
@@ -448,10 +452,11 @@ private func review(_ score: Float, twin: String? = nil, isUtility: Bool = false
             let picture = id == "with" ? withText : id == "other" ? between : ReviewPicture(shown: bare)
             reviews[id] = try await reviewer.review(picture, id: id, date: Date(timeIntervalSince1970: Double(index) * 1800))
         }
-        let flaws = PhotoReview.flaws(of: order, in: reviews)
-        #expect(flaws["without"] == .lacksText)
-        #expect(flaws["with"] != .similar && flaws["with"] != .lacksText)
-        #expect(flaws["other"] != .similar && flaws["other"] != .lacksText)
-        #expect(PhotoReview.flaws(of: ["without", "other"], in: reviews)["without"] != .lacksText)
+        let found = flaws(of: order, in: reviews)
+        #expect(found["without"] == .lacksText)
+        #expect(PhotoReview.suggestions(among: order, in: reviews)["without"]?.better == "with")
+        #expect(found["with"] != .similar && found["with"] != .lacksText)
+        #expect(found["other"] != .similar && found["other"] != .lacksText)
+        #expect(flaws(of: ["without", "other"], in: reviews)["without"] != .lacksText)
     }
 }

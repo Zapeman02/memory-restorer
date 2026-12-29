@@ -7,7 +7,7 @@ import UIKit
 final class Suggestions {
     /// Between 0 and 1 while looking.
     private(set) var share: Double?
-    private(set) var flaws: [String: PhotoFlaw] = [:]
+    private(set) var found: [String: PhotoSuggestion] = [:]
     /// Photos that have not been looked at.
     private(set) var unchecked = 0
 
@@ -18,7 +18,7 @@ final class Suggestions {
 
     /// The photos that are left, oldest first.
     func update(for ids: [String]) {
-        flaws = PhotoReview.flaws(of: ids, in: reviews.value)
+        found = PhotoReview.suggestions(among: ids, in: reviews.value)
         unchecked = ids.count { reviews.value[$0] == nil }
     }
 

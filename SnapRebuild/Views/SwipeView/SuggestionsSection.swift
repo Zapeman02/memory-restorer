@@ -18,8 +18,8 @@ struct SuggestionsSection<Source: SwipeSource>: View {
                 Button("Stop", action: suggestions.stop)
             } else {
                 if !suggested.isEmpty {
-                    Text("These may be worth removing. You do not have to go through the rest.").foregroundStyle(.secondary)
-                    Button("Go through \(suggested.count) photos", action: open)
+                    Text("You see them one by one and swipe left to remove or right to keep. Nothing is removed by itself, and you do not have to go through the rest.").foregroundStyle(.secondary)
+                    Button("Look at \(suggested.count) photos", action: open)
                         .buttonStyle(PrimaryButtonStyle())
                         .accessibilityIdentifier("open-suggestions")
                 }

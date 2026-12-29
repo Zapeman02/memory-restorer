@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ free on this iPhone" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ledigt på mobilen"
+          }
+        }
+      }
+    },
     "%@ is not complete (%@). Download it again." : {
       "localizations" : {
         "sv" : {
@@ -961,16 +971,6 @@
         }
       }
     },
-    "Do you have more photos to clean up?" : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Har du fler foton du vill rensa?"
-          }
-        }
-      }
-    },
     "Does the photo look good?" : {
       "localizations" : {
         "sv" : {
@@ -1141,6 +1141,16 @@
         }
       }
     },
+    "Everything may not fit at once. The rest then waits until you have saved and deleted the first ones." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allt kanske inte får plats på en gång. Resten väntar då tills du har sparat och raderat de första."
+          }
+        }
+      }
+    },
     "Export data from a specific date range?" : {
       "localizations" : {
         "sv" : {
@@ -1181,12 +1191,32 @@
         }
       }
     },
+    "Free on this iPhone" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ledigt på mobilen"
+          }
+        }
+      }
+    },
     "Free up %@" : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Frigör %@"
+          }
+        }
+      }
+    },
+    "Make room on your phone" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frigör plats på mobilen"
           }
         }
       }
@@ -1207,46 +1237,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hämta dina filer"
-          }
-        }
-      }
-    },
-    "Go through %lld photos" : {
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Go through %lld photo"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Go through %lld photos"
-                }
-              }
-            }
-          }
-        },
-        "sv" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Gå igenom %lld foto"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Gå igenom %lld foton"
-                }
-              }
-            }
           }
         }
       }
@@ -1461,6 +1451,26 @@
         }
       }
     },
+    "Keep the left one" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behåll den vänstra"
+          }
+        }
+      }
+    },
+    "Keep the right one" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behåll den högra"
+          }
+        }
+      }
+    },
     "Language, notifications and Photos access" : {
       "localizations" : {
         "sv" : {
@@ -1537,6 +1547,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Logga ut från Snapchat?"
+          }
+        }
+      }
+    },
+    "Look at %lld photos" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Look at %lld photo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Look at %lld photos"
+                }
+              }
+            }
+          }
+        },
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Titta på %lld foto"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Titta på %lld foton"
+                }
+              }
+            }
           }
         }
       }
@@ -1821,6 +1871,16 @@
         }
       }
     },
+    "Only %@ free. Clean up first, or your memories may not fit." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bara %@ ledigt. Rensa först, annars kanske dina minnen inte får plats."
+          }
+        }
+      }
+    },
     "Only photos" : {
       "localizations" : {
         "sv" : {
@@ -2087,6 +2147,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Läser dina ZIP-filer"
+          }
+        }
+      }
+    },
+    "Recommended first, but not required" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rekommenderas först, men är inget krav"
           }
         }
       }
@@ -2565,16 +2635,6 @@
         }
       }
     },
-    "Swipe through the rest of Photos" : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Svajpa igenom resten av Bilder"
-          }
-        }
-      }
-    },
     "Tap Download from Snapchat on the first page, log in, open My Data and tap Download all. You can leave the app meanwhile." : {
       "localizations" : {
         "sv" : {
@@ -2621,6 +2681,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tryck på kartan för att välja en plats, eller lämna tomt."
+          }
+        }
+      }
+    },
+    "Tap the one you want to keep. Swipe right to keep both." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck på den du vill behålla. Svajpa höger för att behålla båda."
           }
         }
       }
@@ -2795,16 +2865,6 @@
         }
       }
     },
-    "These may be worth removing. You do not have to go through the rest." : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "De här kan vara värda att ta bort. Du behöver inte gå igenom resten."
-          }
-        }
-      }
-    },
     "They are copied into this app first, so nothing disappears here. They take up the same space until you have saved your memories. If you delete the app, they are gone." : {
       "localizations" : {
         "sv" : {
@@ -2931,6 +2991,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Osäkert"
+          }
+        }
+      }
+    },
+    "Up to %@ is needed to download and save everything at once." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upp till %@ behövs för att ladda ner och spara allt på en gång."
           }
         }
       }
@@ -3091,6 +3161,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Du väljer mapp. Varje år får en ZIP med foton och en med videor, uppdelad i delar om den är över 4 GB."
+          }
+        }
+      }
+    },
+    "You see them one by one and swipe left to remove or right to keep. Nothing is removed by itself, and you do not have to go through the rest." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du ser dem ett i taget och svajpar vänster för att ta bort eller höger för att behålla. Inget tas bort av sig självt, och du behöver inte gå igenom resten."
           }
         }
       }
