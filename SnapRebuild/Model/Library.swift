@@ -304,7 +304,7 @@ final class Library {
     }
 
     private func joinSplitVideos(in export: SnapExport) async {
-        let candidates = ClipJoiner.candidates(among: export.videos).filter { !splitVideos.value.isChecked($0) }
+        let candidates = ClipJoiner.candidates(among: export.videos).filter { !splitVideos.value.isChecked($0) } + outdatedSplitVideos(in: export)
         guard !candidates.isEmpty else { return joinedShare = nil }
         for (index, videos) in candidates.enumerated() {
             joinedShare = Double(index) / Double(candidates.count)
@@ -313,8 +313,20 @@ final class Library {
         }
         // When cancelled, a newer search may already be running.
         guard !Task.isCancelled else { return }
+        splitVideos.value.finishUpdate()
         joinedShare = nil
         arrange()
+    }
+
+    /// Removed ones are left alone, since their pieces would come back.
+    private func outdatedSplitVideos(in export: SnapExport) -> [[Memory]] {
+        let groups = splitVideos.value.outdated
+        guard !groups.isEmpty else { return [] }
+        let videos = Dictionary(uniqueKeysWithValues: export.videos.map { ($0.id, $0) })
+        return groups.compactMap { group in
+            let pieces = group.compactMap { videos[$0] }
+            return pieces.count == group.count && decisions.value[Memory.joining(pieces).id] == nil ? pieces : nil
+        }
     }
 
     func arrange() {

@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 import uuid
 import zipfile
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 from io import BytesIO
 from pathlib import Path
@@ -125,7 +125,8 @@ def bulk_memories(count: int, rng: random.Random) -> list[Memory]:
 
 
 def split_export(folder: Path, seed: int) -> None:
-    """Videos cut into ten second clips, in random order: one moving, one still, and two that only follow each other."""
+    """Videos cut into ten second clips, in random order: one moving, one still, two that only
+    follow each other, and two still ones where the times tell the order."""
     rng = random.Random(seed)
     folder.mkdir(parents=True, exist_ok=True)
     clips, expected = [], {"joined": [], "unclear": []}
@@ -135,25 +136,32 @@ def split_export(folder: Path, seed: int) -> None:
         clips.append((stem, memory, data))
         return stem
 
-    def cut(source: Memory, crop: str) -> list[str]:
+    def cut(source: Memory, crop: str, lengths: tuple[int, ...] = (10, 10, 4), has_times: bool = False) -> list[str]:
         wide = draw_photo(source, rng, (2400, 960))
         with tempfile.TemporaryDirectory() as temporary:
             still = Path(temporary) / "wide.png"
             wide.save(still)
             stems = []
-            for part, length in enumerate((10, 10, 4)):
+            for part, length in enumerate(lengths):
                 output = Path(temporary) / f"{part}.mp4"
                 moving = crop.replace("T", f"(t+{part * 10})")
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-r", "30", "-i", still, "-f", "lavfi",
                                 "-i", f"sine=frequency={300 + part * 200}", "-t", str(length), "-vf", f"crop=540:960:{moving}:y=0",
                                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", output], check=True)
-                stems.append(add(source, output.read_bytes()))
+                memory = source
+                if has_times:
+                    end = datetime.fromisoformat(source.date) + timedelta(seconds=sum(lengths[:part + 1]))
+                    memory = replace(source, date=str(end))
+                stems.append(add(memory, output.read_bytes()))
             return stems
 
     moving = Memory("cut and moving", "2019-05-04 18:30:45", PARIS, video=True, overlay="webp")
     expected["joined"].append(cut(moving, "x='T*70'"))
     clips.append((clips[0][0][:-1] + ("0" if clips[0][0][-1] != "0" else "1"), moving, clips[0][2]))
     expected["unclear"].append(cut(Memory("cut and still", "2019-06-01 12:00:00", video=True), "x='0*T'"))
+    # Right after each other in front of the same still view, so only the times and the short clips tell them apart.
+    still = cut(Memory("two still videos", "2019-07-01 19:53:53", video=True), "x='0*T'", (10, 10, 7, 10, 10, 5), True)
+    expected["joined"] += [still[:3], still[3:]]
     for number, date in enumerate(("2020-01-01 10:00:00", "2020-01-01 10:00:04")):
         memory = Memory(f"own video {number}", date, video=True)
         add(memory, encode_video(memory, draw_photo(memory, rng)))

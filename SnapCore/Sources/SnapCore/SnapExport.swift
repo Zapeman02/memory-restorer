@@ -278,7 +278,7 @@ extension SnapExport {
         var clips: [ClipJoiner.ClipInfo] = []
         for video in candidates {
             try Task.checkCancellation()
-            let info = try? await withFiles(of: video) { try await ClipJoiner.info(of: video.id, in: $0[0]) }
+            let info = try? await withFiles(of: video) { try await ClipJoiner.info(of: video, in: $0[0]) }
             if let info { clips.append(info) }
         }
         try Task.checkCancellation()

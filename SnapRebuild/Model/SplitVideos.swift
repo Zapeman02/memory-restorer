@@ -5,6 +5,15 @@ struct SplitVideos: Codable {
     private(set) var checked: Set<Memory.ID> = []
     private(set) var joined: [[Memory.ID]] = []
     private(set) var unclear: [[Memory.ID]] = []
+    /// Nil before the times were used.
+    private var rules: Int?
+
+    private static let currentRules = 1
+
+    /// Those that were unclear with older rules and may be clear now.
+    var outdated: [[Memory.ID]] { rules == Self.currentRules ? [] : unclear }
+
+    mutating func finishUpdate() { rules = Self.currentRules }
 
     func isChecked(_ videos: [Memory]) -> Bool {
         videos.allSatisfy { checked.contains($0.id) }

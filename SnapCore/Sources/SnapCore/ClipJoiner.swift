@@ -1,7 +1,8 @@
 import AVFoundation
 
 /// Snapchat cuts older videos into ten second clips without saying which belong together.
-/// Clips are joined when the last frame of one continues in the first frame of the next.
+/// Clips are joined when the last frame of one continues in the first frame of the next, in the order they were taken.
+/// When several clips look alike, the times decide, as long as they follow each other without a gap.
 public enum ClipJoiner {
     public enum Group: Equatable, Sendable {
         case joined([Memory.ID])
@@ -11,6 +12,7 @@ public enum ClipJoiner {
 
     public struct ClipInfo: Sendable {
         let id: Memory.ID
+        let date: Date
         let duration: Double
         let size: CGSize
         let created: Date
@@ -27,6 +29,7 @@ public enum ClipJoiner {
     private static let maxGap: TimeInterval = 12
     private static let fullClip = 9.4...10.7
     private static let maxDifference = 10.0
+    private static let maxTimeError: TimeInterval = 2
 
     /// Videos taken close enough in time to be worth opening.
     public static func candidates(among videos: [Memory]) -> [[Memory]] {
@@ -42,7 +45,7 @@ public enum ClipJoiner {
         return groups.filter { $0.count > 1 }
     }
 
-    public static func info(of id: Memory.ID, in file: URL) async throws -> ClipInfo {
+    public static func info(of video: Memory, in file: URL) async throws -> ClipInfo {
         let asset = AVURLAsset(url: file)
         guard let track = try await asset.loadTracks(withMediaType: .video).first else { throw VideoRenderer.Failure.noVideo }
         let (range, rate) = try await track.load(.timeRange, .nominalFrameRate)
@@ -57,7 +60,7 @@ public enum ClipJoiner {
         let created = try await asset.load(.creationDate)?.load(.dateValue)
         guard let firstPrint = Fingerprint(first, minContrast: 0), let lastPrint = Fingerprint(last, minContrast: 0)
         else { throw VideoRenderer.Failure.noVideo }
-        return ClipInfo(id: id, duration: range.duration.seconds, size: CGSize(width: first.width, height: first.height),
+        return ClipInfo(id: video.id, date: video.date, duration: range.duration.seconds, size: CGSize(width: first.width, height: first.height),
                         created: created ?? .distantPast, first: firstPrint, last: lastPrint)
     }
 
@@ -70,12 +73,36 @@ public enum ClipJoiner {
                 if difference <= maxDifference { seams.append(Seam(from: from, to: to, difference: difference)) }
             }
         }
-        return components(of: seams).map { members in
+        return components(of: seams).flatMap { members -> [Group] in
             let own = seams.filter { members.contains($0.from) }
-            if let order = order(members, own) { return .joined(order.map { clips[$0].id }) }
-            let guess = members.sorted { (clips[$0].created, clips[$0].id) < (clips[$1].created, clips[$1].id) }
-            return .unclear(guess.map { clips[$0].id })
+            let byTime = members.sorted {
+                (clips[$0].date, clips[$0].created, clips[$0].id) < (clips[$1].date, clips[$1].created, clips[$1].id)
+            }
+            if let order = order(members, own), zip(order, order.dropFirst()).allSatisfy({ clips[$0].date <= clips[$1].date }) {
+                return [.joined(order.map { clips[$0].id })]
+            }
+            guard let videos = videos(byTime, clips, own) else { return [.unclear(byTime.map { clips[$0].id })] }
+            return videos.filter { $0.count > 1 }.map { .joined($0.map { clips[$0].id }) }
         }
+    }
+
+    /// Clips that look alike, divided into videos by their times. Nil when the times do not settle it.
+    private static func videos(_ byTime: [Int], _ clips: [ClipInfo], _ seams: [Seam]) -> [[Int]]? {
+        var videos = [[byTime[0]]]
+        for (from, to) in zip(byTime, byTime.dropFirst()) {
+            let gap = clips[to].date.timeIntervalSince(clips[from].date)
+            guard gap > 0 else { return nil }
+            // Only the last clip of a video is shorter than the others.
+            guard fullClip.contains(clips[from].duration) else {
+                videos.append([to])
+                continue
+            }
+            // The time can be when a clip started or when it ended.
+            let isNext = [from, to].contains { abs(gap - clips[$0].duration) <= maxTimeError }
+            guard isNext, seams.contains(where: { $0.from == from && $0.to == to }) else { return nil }
+            videos[videos.count - 1].append(to)
+        }
+        return videos
     }
 
     /// The only order in which every seam is clearly the best one, or nil.

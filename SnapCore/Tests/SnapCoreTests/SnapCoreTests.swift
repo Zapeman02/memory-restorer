@@ -210,7 +210,7 @@ private func openSplitExport() async throws -> (SnapExport, ExpectedSplit) {
 @Test func joinsCutVideosOnlyWhenTheOrderIsClear() async throws {
     let (export, expected) = try await openSplitExport()
     let candidates = ClipJoiner.candidates(among: export.videos)
-    #expect(candidates.map(\.count) == [3, 3, 2])
+    #expect(candidates.map(\.count) == [3, 3, 6, 2])
     var joined: [[String]] = [], unclear: [Set<String>] = []
     for candidate in candidates {
         for group in try await export.findSplitVideos(among: candidate) {

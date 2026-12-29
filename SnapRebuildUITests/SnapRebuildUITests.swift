@@ -250,10 +250,10 @@ final class SnapRebuildUITests: XCTestCase {
         app.buttons["Show my memories"].tap()
         let memories = app.buttons.matching(identifier: "memory")
         XCTAssertTrue(app.staticTexts["Joining split videos"].waitForNonExistence(timeout: 60))
-        XCTAssertEqual(memories.count, 3, "One joined and two separate")
+        XCTAssertEqual(memories.count, 5, "Three joined and two separate")
         sleep(1)
         capture("split-album")
-        memories.element(boundBy: 2).tap()
+        memories.element(boundBy: 4).tap()
         let position = app.sliders.firstMatch
         XCTAssertTrue(position.waitForExistence(timeout: 20))
         sleep(2)
@@ -269,15 +269,15 @@ final class SnapRebuildUITests: XCTestCase {
         app.buttons["Join in this order"].tap()
         XCTAssertTrue(app.buttons["Videos (0)"].waitForExistence(timeout: 5))
         app.tabBars.buttons["Album"].tap()
-        XCTAssertEqual(memories.count, 4)
+        XCTAssertEqual(memories.count, 6)
 
         app.tabBars.buttons["Swipe"].tap()
         app.buttons["Only videos"].tap()
-        XCTAssertTrue(app.staticTexts["4 left to swipe"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["6 left to swipe"].waitForExistence(timeout: 5))
         app.buttons["Start"].tap()
         sleep(3)
         capture("split-swipe")
-        for _ in 1...4 {
+        for _ in 1...6 {
             app.buttons["Remove"].tap()
             usleep(700_000)
         }
