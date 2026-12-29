@@ -46,16 +46,24 @@ final class Suggestions {
             found = [:]
         }
         defer { save() }
+        let needed = needed(among: photos)
         for (index, photo) in photos.enumerated() {
             guard !Task.isCancelled else { return }
             share = Double(index) / Double(photos.count)
-            let isNew = reviews.value[photo.id] == nil
-            // The one before a new photo is needed for comparing them.
-            let isBeforeNew = index + 1 < photos.count && reviews.value[photos[index + 1].id] == nil
-            guard isNew || isBeforeNew, let picture = await source.picture(of: photo),
+            guard needed.contains(photo.id), let picture = await source.picture(of: photo),
                   let review = try? await reviewer.review(picture, id: photo.id, date: photo.date) else { continue }
-            if isNew { found[photo.id] = review }
+            if reviews.value[photo.id] == nil { found[photo.id] = review }
             if found.count >= 100 { save() }
         }
+    }
+
+    /// The new photos, and those before them that they are compared with.
+    private func needed(among photos: [some SwipeItem]) -> Set<String> {
+        var needed: Set<String> = [], nextNew: Date?
+        for photo in photos.reversed() {
+            if reviews.value[photo.id] == nil { nextNew = photo.date }
+            if let nextNew, nextNew.timeIntervalSince(photo.date) <= PhotoReviewer.maxSecondsForCopies { needed.insert(photo.id) }
+        }
+        return needed
     }
 }

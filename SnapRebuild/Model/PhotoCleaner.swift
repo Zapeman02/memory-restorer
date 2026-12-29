@@ -75,7 +75,9 @@ final class PhotoCleaner: SwipeSource {
 
     var reviewable: [PhotoItem] { items.filter { $0.kind == .photo && decisions.value[$0.id] != .remove } }
 
-    func picture(of item: PhotoItem) async -> CGImage? { await PhotoPicture.small(item.asset, maxPixels: 480)?.cgImage }
+    func picture(of item: PhotoItem) async -> ReviewPicture? {
+        await PhotoPicture.small(item.asset, maxPixels: 480)?.cgImage.map { ReviewPicture(shown: $0) }
+    }
 
     func card(_ item: PhotoItem, isActive: Bool) -> some View { PhotoCard(item: item, isActive: isActive) }
     func thumbnail(_ item: PhotoItem) -> some View { PhotoThumbnail(item: item) }

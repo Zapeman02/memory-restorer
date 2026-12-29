@@ -1,8 +1,10 @@
 """A pretend Snapchat page with the ZIPs in a folder. The first download of each is cut halfway,
-and one link never works. Every visit gives new links, which only work for the first ZIP they are used for."""
+and one link never works. Every visit gives new links, which only work for the first ZIP they are used for.
+On /slow every download takes so long that iOS stops the app meanwhile."""
 
 import socket
 import sys
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -20,13 +22,15 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         global visits
         name, _, key = self.path[1:].partition("?key=")
-        if not name:
+        if name in ("", "slow"):
             visits += 1
             links = "".join(f'<p style="font-size:30px">{zip}<br><button style="font-size:40px" '
-                            f'''onclick="location='/{zip}?key={visits}'">Download</button></p>''' for zip in [*ZIPS, OLD])
+                            f'''onclick="location='/{zip}?key={visits}{name}'">Download</button></p>''' for zip in [*ZIPS, OLD])
             return self.answer(200, links.encode(), {"Content-Type": "text/html", "Set-Cookie": "login=yes; Path=/"})
         if name not in ZIPS or used.setdefault(key, name) != name or "login=yes" not in self.headers.get("Cookie", ""):
             return self.answer(403, b"<title>403 Forbidden</title>", {"Content-Type": "text/html"})
+        if key.endswith("slow"):
+            time.sleep(20)
         data = ZIPS[name]
         start = int(self.headers.get("Range", "bytes=0-")[6:].split("-")[0])
         headers = {"Content-Type": "application/zip", "Accept-Ranges": "bytes", "ETag": '"1"'}

@@ -38,7 +38,7 @@ struct SuggestionsSection<Source: SwipeSource>: View {
         let button = Button("Check \(suggestions.unchecked) photos") { suggestions.find(in: source) }
             .accessibilityIdentifier("find-suggestions")
         if suggested.isEmpty {
-            Text("Finds photos that are blurry, almost one colour, nearly the same or screenshots. You decide what to remove.")
+            Text("Finds photos that are blurry, almost one colour, saved twice, nearly the same or screenshots. You decide what to remove.")
                 .foregroundStyle(.secondary)
             button.buttonStyle(PrimaryButtonStyle())
         } else {
@@ -53,6 +53,7 @@ extension PhotoFlaw {
         case .blank: "Almost one colour"
         case .poor: "Blurry or unclear"
         case .similar: "Nearly the same as another"
+        case .lacksText: "Also saved with text"
         case .utility: "Screenshot or document"
         }
     }

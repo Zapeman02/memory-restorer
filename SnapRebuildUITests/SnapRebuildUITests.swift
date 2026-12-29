@@ -402,6 +402,24 @@ final class SnapRebuildUITests: XCTestCase {
         XCTAssertTrue(app.buttons.matching(identifier: "memory").firstMatch.waitForExistence(timeout: 5))
     }
 
+    /// The app is stopped by iOS during each download and has to start the next one in the background.
+    func testDownloadsGoOnInTheBackground() throws {
+        let app = launch(export: nil, extra: ["-snapchat", "http://localhost:8765/slow"])
+        app.buttons["Download from Snapchat"].tap()
+        let all = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Download all'")).firstMatch
+        XCTAssertTrue(all.waitForExistence(timeout: 20))
+        all.tap()
+        allowNotifications()
+        XCTAssertTrue(app.staticTexts["Starting"].waitForExistence(timeout: 20))
+        XCUIDevice.shared.press(.home)
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let notification = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Some downloads stopped'")).firstMatch
+        XCTAssertTrue(notification.waitForExistence(timeout: 240))
+        capture("notification")
+        app.activate()
+        XCTAssertTrue(app.staticTexts["2 of 3 downloaded"].waitForExistence(timeout: 5))
+    }
+
     /// There is only room for the first ZIP, so the others wait until it is saved and deleted.
     func testDownloadsWaitForSpace() throws {
         let zips = try FileManager.default.contentsOfDirectory(at: Self.output.appending(path: "small"), includingPropertiesForKeys: [.fileSizeKey])

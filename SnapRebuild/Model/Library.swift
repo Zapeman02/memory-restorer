@@ -1,4 +1,3 @@
-import CoreGraphics
 import Foundation
 import Observation
 import SnapCore
@@ -194,7 +193,11 @@ final class Library {
         (album + unsure).filter { $0.kind == .photo }.sorted { ($0.date, $0.id) < ($1.date, $1.id) }
     }
 
-    func picture(of memory: Memory) async -> CGImage? { try? await export?.preview(memory, maxPixels: 480) }
+    func picture(of memory: Memory) async -> ReviewPicture? {
+        guard let export, let shown = try? await export.preview(memory, maxPixels: 480) else { return nil }
+        let bare = memory.hasOverlay ? try? await export.preview(memory, maxPixels: 480, withOverlay: false) : nil
+        return ReviewPicture(shown: shown, bare: bare)
+    }
 
     /// Nil forgets the decision. Call `arrange` when done, since it is too slow for every swipe.
     func decide(_ memory: Memory, _ decision: Decision?) {

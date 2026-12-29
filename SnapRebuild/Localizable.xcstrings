@@ -611,6 +611,16 @@
         }
       }
     },
+    "Also saved with text" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finns även med text"
+          }
+        }
+      }
+    },
     "Blurry or unclear" : {
       "localizations" : {
         "sv" : {
@@ -1161,12 +1171,12 @@
         }
       }
     },
-    "Finds photos that are blurry, almost one colour, nearly the same or screenshots. You decide what to remove." : {
+    "Finds photos that are blurry, almost one colour, saved twice, nearly the same or screenshots. You decide what to remove." : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hittar foton som är suddiga, nästan enfärgade, nästan likadana eller skärmbilder. Du bestämmer vad som tas bort."
+            "value" : "Hittar foton som är suddiga, nästan enfärgade, sparade två gånger, nästan likadana eller skärmbilder. Du bestämmer vad som tas bort."
           }
         }
       }

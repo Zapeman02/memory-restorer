@@ -396,8 +396,8 @@ private func recompressed(_ memory: Memory, from export: SnapExport, withOverlay
     #expect(match(metres: nil).issue != nil)
 }
 
-private func review(_ score: Float, twin: String? = nil, isUtility: Bool = false, isBlank: Bool = false) -> PhotoReview {
-    PhotoReview(score: score, isUtility: isUtility, isBlank: isBlank, twin: twin)
+private func review(_ score: Float, twin: String? = nil, isUtility: Bool = false, isBlank: Bool = false, hasText: Bool = false) -> PhotoReview {
+    PhotoReview(score: score, isUtility: isUtility, isBlank: isBlank, hasText: hasText, twin: twin)
 }
 
 @Test func suggestsBadPhotosButKeepsTheBestOfSimilarOnes() {
@@ -421,13 +421,37 @@ private func review(_ score: Float, twin: String? = nil, isUtility: Bool = false
 
     var reviewer = PhotoReviewer()
     var reviews: [String: PhotoReview] = [:]
-    let photos = [("sharp", sharp, 0.0), ("moved", moved, 5), ("blurry", blurry, 10), ("blank", blank, 15), ("later", sharp, 500), ("much later", moved, 900)]
+    let photos = [("sharp", sharp, 0.0), ("moved", moved, 5), ("blurry", blurry, 10), ("blank", blank, 15), ("later", moved, 100_000)]
     for (id, photo, seconds) in photos {
-        reviews[id] = try await reviewer.review(photo, id: id, date: Date(timeIntervalSince1970: seconds))
+        reviews[id] = try await reviewer.review(ReviewPicture(shown: photo), id: id, date: Date(timeIntervalSince1970: seconds))
     }
     let flaws = PhotoReview.flaws(of: photos.map(\.0), in: reviews)
     #expect(flaws["blurry"] == .poor)
     #expect(flaws["blank"] == .blank)
-    #expect(flaws["later"] == nil && flaws["much later"] == nil)
+    #expect(flaws["later"] == nil)
     #expect([flaws["sharp"], flaws["moved"]].count { $0 == .similar } == 1)
+}
+
+@Test func suggestsTheCopyWithoutText() async throws {
+    let export = try await SnapExport(zips: zips(in: smallExport))
+    let memory = try #require(export.memories.first { $0.kind == .photo && $0.hasOverlay && $0.issues.isEmpty })
+    let other = try #require(export.memories.first { $0.kind == .photo && !$0.hasOverlay })
+    let bare = try await export.preview(memory, maxPixels: 480, withOverlay: false)
+    let withText = try await ReviewPicture(shown: export.preview(memory, maxPixels: 480), bare: bare)
+    let between = try await ReviewPicture(shown: export.preview(other, maxPixels: 480))
+
+    // An hour and another photo lie between, and the one with text can be saved first as well.
+    for order in [["without", "other", "with"], ["with", "other", "without"]] {
+        var reviewer = PhotoReviewer()
+        var reviews: [String: PhotoReview] = [:]
+        for (index, id) in order.enumerated() {
+            let picture = id == "with" ? withText : id == "other" ? between : ReviewPicture(shown: bare)
+            reviews[id] = try await reviewer.review(picture, id: id, date: Date(timeIntervalSince1970: Double(index) * 1800))
+        }
+        let flaws = PhotoReview.flaws(of: order, in: reviews)
+        #expect(flaws["without"] == .lacksText)
+        #expect(flaws["with"] != .similar && flaws["with"] != .lacksText)
+        #expect(flaws["other"] != .similar && flaws["other"] != .lacksText)
+        #expect(PhotoReview.flaws(of: ["without", "other"], in: reviews)["without"] != .lacksText)
+    }
 }

@@ -33,7 +33,7 @@ protocol SwipeSource: AnyObject, Observable {
     /// The photos that are not removed, oldest first.
     var reviewable: [Item] { get }
     /// A small version, or nil when there is none.
-    func picture(of item: Item) async -> CGImage?
+    func picture(of item: Item) async -> ReviewPicture?
 
     func card(_ item: Item, isActive: Bool) -> Card
     func thumbnail(_ item: Item) -> Small
