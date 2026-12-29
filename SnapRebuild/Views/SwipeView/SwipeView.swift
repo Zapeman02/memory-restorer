@@ -14,6 +14,8 @@ struct SwipeView<Source: SwipeSource>: View {
     @State private var offset = CGSize.zero
     @State private var steps: [Step] = []
     @State private var isLeaving = false
+    /// The one to keep in a pair.
+    @State private var marked: Source.Item.ID?
 
     private let threshold = 110.0
 
@@ -38,7 +40,7 @@ struct SwipeView<Source: SwipeSource>: View {
                 if index < items.count {
                     cards
                     if other(than: items[index]) != nil {
-                        Text("Tap the one you want to keep. Swipe right to keep both or left to remove both.")
+                        Text(marked == nil ? "Tap a photo to mark it as the one to keep." : "The marked photo is kept.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
@@ -83,8 +85,8 @@ struct SwipeView<Source: SwipeSource>: View {
         .accessibilityValue(suggestions[items[index].id].map { Text($0.flaw.title) } ?? Text(verbatim: ""))
         .accessibilityActions {
             if let other = other(than: items[index]) {
-                Button("Keep the left one") { keep(items[index], insteadOf: other) }
-                Button("Keep the right one") { keep(other, insteadOf: items[index]) }
+                Button("Mark the left one") { mark(items[index]) }
+                Button("Mark the right one") { mark(other) }
             }
         }
         .accessibilityAction(named: "Keep") { choose(.keep) }
@@ -141,17 +143,40 @@ struct SwipeView<Source: SwipeSource>: View {
     /// The one that is probably worse is to the left.
     private func pair(_ item: Source.Item, _ other: Source.Item) -> some View {
         HStack(spacing: 4) {
-            half(item) { keep(item, insteadOf: other) }
-            half(other) { keep(other, insteadOf: item) }
+            half(item)
+            half(other)
         }
     }
 
-    private func half(_ item: Source.Item, choose: @escaping () -> Void) -> some View {
-        Color.clear
+    private func half(_ item: Source.Item) -> some View {
+        let isMarked = marked == item.id
+        return Color.clear
             .overlay { source.card(item, isActive: false).allowsHitTesting(false) }
             .clipped()
+            .opacity(marked == nil || isMarked ? 1 : 0.35)
+            .overlay {
+                if isMarked { Rectangle().strokeBorder(Decision.keep.color, lineWidth: 6) }
+            }
+            .overlay(alignment: .bottom) {
+                if isMarked {
+                    Image(systemName: "checkmark.circle.fill").font(.system(size: 44)).foregroundStyle(.white, Decision.keep.color).padding(18)
+                }
+            }
             .contentShape(.rect)
-            .onTapGesture(perform: choose)
+            .onTapGesture { mark(item) }
+    }
+
+    private func mark(_ item: Source.Item) {
+        withAnimation(.easeOut(duration: 0.15)) { marked = marked == item.id ? nil : item.id }
+    }
+
+    private func title(of decision: Decision) -> LocalizedStringKey {
+        let isPair = index < items.count && other(than: items[index]) != nil
+        return switch decision {
+        case .keep: isPair ? "Keep both" : "Keep"
+        case .remove: !isPair ? "Remove" : marked == nil ? "Remove both" : "Remove the other"
+        case .maybe: "Maybe"
+        }
     }
 
     /// How far the top card is towards a decision, between 0 and 1.
@@ -170,11 +195,21 @@ struct SwipeView<Source: SwipeSource>: View {
         let decision = decision(for: offset) ?? .maybe
         return ZStack {
             RoundedRectangle(cornerRadius: 24).fill(decision.color.opacity(pull * 0.35))
-            Image(systemName: decision.symbol)
-                .font(.system(size: 64, weight: .heavy))
-                .foregroundStyle(.white)
-                .frame(width: 128, height: 128)
-                .background(decision.color, in: .circle)
+            VStack(spacing: 12) {
+                Image(systemName: decision.symbol)
+                    .font(.system(size: 64, weight: .heavy))
+                    .foregroundStyle(.white)
+                    .frame(width: 128, height: 128)
+                    .background(decision.color, in: .circle)
+                if index < items.count, other(than: items[index]) != nil {
+                    Text(title(of: decision))
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 8)
+                        .background(decision.color, in: .capsule)
+                }
+            }
                 .scaleEffect(isDecided ? 1.15 : 0.5 + pull * 0.4)
                 .rotationEffect(.degrees(isDecided || decision == .maybe ? 0 : decision == .keep ? -25 : 25))
                 .opacity(pull)
@@ -184,27 +219,36 @@ struct SwipeView<Source: SwipeSource>: View {
     }
 
     private var controls: some View {
-        HStack(spacing: 20) {
-            control("Remove", Decision.remove) { choose(.remove) }
+        HStack(alignment: .top, spacing: 12) {
+            control(for: .remove)
             control("Undo", "arrow.uturn.backward", .secondary, action: undo).disabled(steps.isEmpty)
-            control("Maybe", Decision.maybe) { choose(.maybe) }
-            control("Keep", Decision.keep) { choose(.keep) }
+            control(for: .maybe)
+            control(for: .keep)
         }
     }
 
-    private func control(_ title: LocalizedStringKey, _ decision: Decision,
-                         action: @escaping () -> Void) -> some View {
-        control(title, decision.symbol, decision.color, action: action)
+    private func control(for decision: Decision) -> some View {
+        control(title(of: decision), decision.symbol, decision.color) { choose(decision) }
     }
 
+    /// The text says what will happen.
     private func control(_ title: LocalizedStringKey, _ symbol: String, _ color: Color,
                          action: @escaping () -> Void) -> some View {
-        Button(title, systemImage: symbol, action: action)
-            .labelStyle(.iconOnly)
-            .font(.title2.bold())
-            .foregroundStyle(color)
-            .frame(width: 68, height: 68)
-            .background(Color(.secondarySystemBackground), in: .circle)
+        VStack(spacing: 6) {
+            Button(title, systemImage: symbol, action: action)
+                .labelStyle(.iconOnly)
+                .font(.title2.bold())
+                .foregroundStyle(color)
+                .frame(width: 68, height: 68)
+                .background(Color(.secondarySystemBackground), in: .circle)
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .lineLimit(2, reservesSpace: true)
+                .accessibilityHidden(true)
+        }
+        .frame(maxWidth: .infinity)
     }
 
     private var finished: some View {
@@ -215,7 +259,7 @@ struct SwipeView<Source: SwipeSource>: View {
             let changes = steps.flatMap(\.changes)
             Text("\(changes.count { $0.decision == .keep }) kept, \(changes.count { $0.decision == .remove }) removed, \(changes.count { $0.decision == .maybe }) maybe")
                 .foregroundStyle(.secondary)
-            RemovedStatistics(items: changes.filter { $0.decision == .remove }.map(\.item))
+            RemovedStatistics(history: RemovalHistory(changes.filter { $0.decision == .remove }.map(\.item)), sizeTitle: Source.sizeTitle)
             Spacer()
             Button("Undo last") { undo() }.buttonStyle(SecondaryButtonStyle())
             Button("Done") { dismiss() }.buttonStyle(PrimaryButtonStyle())
@@ -225,13 +269,8 @@ struct SwipeView<Source: SwipeSource>: View {
     private func choose(_ decision: Decision) {
         guard index < items.count else { return }
         let item = items[index]
-        // Removing a pair removes both. Keeping it only decides on the one that was suggested.
-        let removed = decision == .remove ? other(than: item) : nil
-        decide([(item, decision)] + (removed.map { [($0, .remove)] } ?? []), leaving: decision)
-    }
-
-    private func keep(_ kept: Source.Item, insteadOf removed: Source.Item) {
-        decide([(kept, .keep), (removed, .remove)], leaving: kept.id == items[index].id ? .keep : .remove)
+        guard decision != .maybe, let other = other(than: item) else { return decide([(item, decision)], leaving: decision) }
+        decide([item, other].map { ($0, $0.id == marked ? .keep : decision) }, leaving: decision)
     }
 
     private func decide(_ changes: [(item: Source.Item, decision: Decision)], leaving direction: Decision) {
@@ -252,6 +291,7 @@ struct SwipeView<Source: SwipeSource>: View {
             let decided = Set(steps.flatMap(\.changes).map(\.item.id))
             while index < items.count, decided.contains(items[index].id) { index += 1 }
             offset = .zero
+            marked = nil
             isLeaving = false
         }
     }
@@ -259,6 +299,7 @@ struct SwipeView<Source: SwipeSource>: View {
     private func undo() {
         guard !isLeaving, let step = steps.popLast() else { return }
         index = step.index
+        marked = nil
         for change in step.changes { source.decide(change.item, change.earlier) }
     }
 }

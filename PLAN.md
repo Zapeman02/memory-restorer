@@ -69,7 +69,7 @@ Minnen där Snapchat själv saknar plats räknas inte som osäkra.
 Knapparnas namn är tagna från Snapchats svenska sida den 29 december 2026. Stegen ritas i appen.
 
 1. Öppna accounts.snapchat.com, logga in och välj Mina data.
-2. Slå på **Exportera dina Memories**. Låt resten vara av. JSON-reglaget behövs inte: Kaspers export gjordes utan det och datumfilen följde ändå med.
+2. Slå på **Exportera dina Memories**. Låt resten vara av. JSON-reglaget behövs inte: exporten kan göras utan det och datumfilen följer ändå med.
 3. Låt **Vill du exportera data från ett specifikt datumintervall?** vara av, så att allt kommer med.
 4. Bekräfta e-postadressen och tryck **Skicka in**.
 5. Vänta på mejlet. Det kan ta timmar eller dagar. Status syns under **Dina exporter**.
@@ -104,7 +104,7 @@ Varje steg är klart först när dess kontroll går igenom.
 2. **Läsa och matcha.** *Kontroll: alla testfall rätt, även med förskjuten klocka och 2 000 minnen.*
 3. **Rendering av foton.** *Kontroll: tester av datum, GPS, mått och textens position, plus att jag tittar på resultatet.*
 4. **App: start, rebuild, album, sidopanel, Osäkert, visning.** *Kontroll: skärmbilder i simulatorn.*
-5. **Första visning för Kasper.** Resten byggs medan du tittar.
+5. **Första visning.** Resten byggs under tiden.
 6. **Spara till Bilder och ZIP.** *Kontroll: datum, plats och antal läses tillbaka; avbrott mitt i ger inga dubbletter.*
 7. **Guide och översättning.**
 8. **Prestanda och `check.sh`.** *Kontroll: 2 000 minnen är redo att bläddra i på under 5 sekunder i simulatorn, och minnesanvändningen växer inte med antalet.*

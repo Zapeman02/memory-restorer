@@ -23,6 +23,12 @@ struct SettingsView: View {
                     LabeledContent("Videos", value: count(.video), format: .number)
                     LabeledContent("ZIP files in the app", value: zipSize, format: .byteCount(style: .file))
                     if let free = FreeSpace.bytes { LabeledContent("Free on this iPhone", value: free, format: .byteCount(style: .file)) }
+                    TotalRemoved()
+                }
+                Section {
+                    row("See what takes up space", "chart.bar.fill", action: openStorage)
+                } footer: {
+                    Text("If only Settings opens, go to General and iPhone Storage.")
                 }
                 Section {
                     row("Language, notifications and Photos access", "gearshape") {
@@ -45,6 +51,12 @@ struct SettingsView: View {
                 Text("Your memories stay in the app. You log in again the next time you download.")
             }
         }
+    }
+
+    /// Apple has no public link to the page, so it may stop at the start of Settings.
+    private func openStorage() {
+        guard let page = URL(string: "App-prefs:General&path=STORAGE_MGMT"), let settings = URL(string: UIApplication.openSettingsURLString) else { return }
+        openURL(page) { isOpened in if !isOpened { openURL(settings) } }
     }
 
     private func row(_ title: LocalizedStringKey, _ symbol: String, action: @escaping () -> Void) -> some View {

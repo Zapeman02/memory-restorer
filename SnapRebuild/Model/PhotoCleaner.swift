@@ -23,7 +23,10 @@ final class PhotoCleaner: SwipeSource {
     private(set) var timeline: Timeline?
     private var undecided: [PhotoItem] = []
 
+    static var sizeTitle: LocalizedStringKey { "Size, about" }
+
     let suggestions = Suggestions("photoReviews")
+    var removalHistory: RemovalHistory { PhotoRemovals.shared.history }
 
     /// Oldest first.
     @ObservationIgnored private var items: [PhotoItem] = []
@@ -65,7 +68,10 @@ final class PhotoCleaner: SwipeSource {
     /// iOS asks the user first. Returns false if the user said no.
     func deleteRemoved() async -> Bool {
         let ids = removed.map(\.id)
+        // The sizes are only known while the photos are there.
+        let updated = allRemoved
         guard (try? await LibrarySaver.delete(ids)) != nil else { return false }
+        PhotoRemovals.shared.history = updated
         let deleted = Set(ids)
         items.removeAll { deleted.contains($0.id) }
         decisions.value = decisions.value.filter { !deleted.contains($0.key) }

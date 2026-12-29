@@ -18,6 +18,8 @@ struct SwipeStartView: View {
 }
 
 extension Library: SwipeSource {
+    static var sizeTitle: LocalizedStringKey { "Less to save" }
+
     func card(_ memory: Memory, isActive: Bool) -> some View { MemoryCard(memory: memory, isActive: isActive) }
     func thumbnail(_ memory: Memory) -> some View { Thumbnail(memory: memory) }
 }

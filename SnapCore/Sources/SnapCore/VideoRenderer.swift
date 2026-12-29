@@ -6,6 +6,8 @@ public struct PreparedVideo: @unchecked Sendable {
     public let asset: AVAsset
     /// Nil when no clip has an overlay, and then nothing has to be re-encoded.
     public let videoComposition: AVVideoComposition?
+    /// When each clip ends, in seconds. The last one lasts to the end of the video.
+    public let clipEnds: [Double]
 }
 
 public enum VideoRenderer {
@@ -31,7 +33,7 @@ public enum VideoRenderer {
             (asset, ends) = try await join(sources.map(\.file))
         }
         guard sources.contains(where: { $0.overlay != nil }) else {
-            return PreparedVideo(asset: asset, videoComposition: nil)
+            return PreparedVideo(asset: asset, videoComposition: nil, clipEnds: ends.map(\.seconds))
         }
 
         let overlays = sources.map { $0.overlay.map { CIImage(cgImage: $0) } }
@@ -47,7 +49,7 @@ public enum VideoRenderer {
                                                    y: photo.extent.minY + target.minY))
             request.finish(with: placed.composited(over: photo).cropped(to: photo.extent), context: nil)
         }
-        return PreparedVideo(asset: asset, videoComposition: composition)
+        return PreparedVideo(asset: asset, videoComposition: composition, clipEnds: ends.map(\.seconds))
     }
 
     /// Writes an MP4 with date and place. The picture is copied as it is unless there is text to draw.

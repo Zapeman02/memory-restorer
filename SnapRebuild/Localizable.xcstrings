@@ -391,6 +391,16 @@
         }
       }
     },
+    "%lld removed in total, about %@" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld borttagna totalt, cirka %2$@"
+          }
+        }
+      }
+    },
     "%lld selected" : {
       "localizations" : {
         "sv" : {
@@ -741,6 +751,16 @@
         }
       }
     },
+    "Clip %lld of %lld" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klipp %1$lld av %2$lld"
+          }
+        }
+      }
+    },
     "Close" : {
       "localizations" : {
         "sv" : {
@@ -1071,16 +1091,6 @@
         }
       }
     },
-    "Drag the clips into the right order. The video above plays them as they are now." : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dra klippen till rätt ordning. Videon ovanför spelar dem som de ligger nu."
-          }
-        }
-      }
-    },
     "Each ZIP is deleted once its videos are safe." : {
       "localizations" : {
         "sv" : {
@@ -1211,16 +1221,6 @@
         }
       }
     },
-    "Make room on your phone" : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Frigör plats på mobilen"
-          }
-        }
-      }
-    },
     "From" : {
       "localizations" : {
         "sv" : {
@@ -1257,6 +1257,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Så hämtar du dina filer"
+          }
+        }
+      }
+    },
+    "If only Settings opens, go to General and iPhone Storage." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppnas bara Inställningar går du till Allmänt och iPhone-lagring."
           }
         }
       }
@@ -1381,12 +1391,32 @@
         }
       }
     },
+    "Join %lld, keep %lld separate" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slå ihop %1$lld, behåll %2$lld separat"
+          }
+        }
+      }
+    },
     "Join in this order" : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Slå ihop i den här ordningen"
+          }
+        }
+      }
+    },
+    "Join with the others" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slå ihop med de andra"
           }
         }
       }
@@ -1421,12 +1451,22 @@
         }
       }
     },
-    "Keep as separate videos" : {
+    "Keep all as separate videos" : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Behåll som separata videor"
+            "value" : "Behåll alla som separata videor"
+          }
+        }
+      }
+    },
+    "Keep both" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behåll båda"
           }
         }
       }
@@ -1451,22 +1491,12 @@
         }
       }
     },
-    "Keep the left one" : {
+    "Keep this one separate" : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Behåll den vänstra"
-          }
-        }
-      }
-    },
-    "Keep the right one" : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Behåll den högra"
+            "value" : "Behåll det här separat"
           }
         }
       }
@@ -1627,6 +1657,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tappade anslutningen. Försöker igen."
+          }
+        }
+      }
+    },
+    "Make room on your phone" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frigör plats på mobilen"
+          }
+        }
+      }
+    },
+    "Mark the left one" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markera det vänstra"
+          }
+        }
+      }
+    },
+    "Mark the right one" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markera det högra"
           }
         }
       }
@@ -1831,16 +1891,6 @@
         }
       }
     },
-    "Nothing removed" : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inget borttaget"
-          }
-        }
-      }
-    },
     "Nothing to check" : {
       "localizations" : {
         "sv" : {
@@ -1867,6 +1917,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Äldst först"
+          }
+        }
+      }
+    },
+    "One video" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En video"
           }
         }
       }
@@ -2131,6 +2191,16 @@
         }
       }
     },
+    "Playing" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spelas"
+          }
+        }
+      }
+    },
     "Position in the video" : {
       "localizations" : {
         "sv" : {
@@ -2231,12 +2301,32 @@
         }
       }
     },
+    "Remove both" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta bort båda"
+          }
+        }
+      }
+    },
     "Remove place" : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ta bort plats"
+          }
+        }
+      }
+    },
+    "Remove the other" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta bort den andra"
           }
         }
       }
@@ -2257,6 +2347,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Borttagna (%lld)"
+          }
+        }
+      }
+    },
+    "Removed is empty" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borttagna är tom"
           }
         }
       }
@@ -2331,12 +2431,32 @@
         }
       }
     },
+    "See what takes up space" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se vad som tar plats"
+          }
+        }
+      }
+    },
     "Select" : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Välj"
+          }
+        }
+      }
+    },
+    "Separate videos" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separata videor"
           }
         }
       }
@@ -2635,6 +2755,26 @@
         }
       }
     },
+    "Tap a clip to play it. Drag to change the order. Use the scissors for a clip that does not belong." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck på ett klipp för att spela det. Dra för att ändra ordningen. Använd saxen för ett klipp som inte hör dit."
+          }
+        }
+      }
+    },
+    "Tap a photo to mark it as the one to keep." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck på ett foto för att markera det du vill behålla."
+          }
+        }
+      }
+    },
     "Tap Download from Snapchat on the first page, log in, open My Data and tap Download all. You can leave the app meanwhile." : {
       "localizations" : {
         "sv" : {
@@ -2685,16 +2825,6 @@
         }
       }
     },
-    "Tap the one you want to keep. Swipe right to keep both or left to remove both." : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tryck på den du vill behålla. Svajpa höger för att behålla båda eller vänster för att ta bort båda."
-          }
-        }
-      }
-    },
     "The download stopped. Try again." : {
       "localizations" : {
         "sv" : {
@@ -2721,6 +2851,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Länken är för gammal. Ladda ner den igen."
+          }
+        }
+      }
+    },
+    "The marked photo is kept." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det markerade fotot behålls."
           }
         }
       }

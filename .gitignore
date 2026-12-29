@@ -4,3 +4,4 @@ DerivedData/
 xcuserdata/
 __pycache__/
 testdata/out/
+build/

@@ -44,6 +44,8 @@ final class Library {
     var newestFirst = true { didSet { arrange() } }
 
     let suggestions = Suggestions("memoryReviews")
+    var removalHistory: RemovalHistory { history.value }
+    private var history = Stored("memoryRemovals", default: RemovalHistory())
 
     private var memories: [Memory] = []
     private var splitVideos = Stored("splitVideos", default: SplitVideos())
@@ -201,6 +203,8 @@ final class Library {
 
     /// Nil forgets the decision. Call `arrange` when done, since it is too slow for every swipe.
     func decide(_ memory: Memory, _ decision: Decision?) {
+        // Only when a ZIP has been imported again after it was deleted.
+        if decision != .remove, history.value.contains(memory.id) { history.value.forget(memory.id) }
         decisions.value[memory.id] = switch decision {
         case .keep: true
         case .remove: false
@@ -220,6 +224,7 @@ final class Library {
 
     /// Forgets the removed memories for good. Those inside a ZIP take up space there until the ZIP is deleted.
     func emptyRemoved() {
+        history.value = allRemoved
         let ids = Set(removed.flatMap(\.clips).map(\.id))
         emptied.value.formUnion(ids)
         let stored = storedVideos.value.map(\.id).filter(ids.contains)
@@ -273,6 +278,8 @@ final class Library {
         joining?.cancel()
         await joining?.value
         guard let export else { return false }
+        // The removed ones disappear together with their ZIP.
+        history.value = allRemoved
         var left = zips
         let needed = neededVideos(savedNames: savedNames)
         let stored = Set(storedVideos.value.map(\.id))

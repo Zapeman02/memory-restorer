@@ -23,6 +23,7 @@ struct SwipeSetup<Source: SwipeSource, Removed: View>: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
+                TotalRemoved()
                 if let timeline = source.timeline { choices(timeline) }
                 if source is Library { CleanPrompt() }
             }
@@ -93,8 +94,9 @@ struct SwipeSetup<Source: SwipeSource, Removed: View>: View {
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("open-maybe")
         }
-        if !source.removed.isEmpty {
-            NavigationLink { removedView } label: { RemovedStatistics(items: source.removed, isLink: true) }
+        let history = source.allRemoved
+        if !history.isEmpty {
+            NavigationLink { removedView } label: { RemovedStatistics(history: history, sizeTitle: Source.sizeTitle, isLink: true) }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("open-removed")
         }

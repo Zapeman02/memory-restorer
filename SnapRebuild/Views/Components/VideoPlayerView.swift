@@ -2,6 +2,12 @@ import AVFoundation
 import SnapCore
 import SwiftUI
 
+/// Starts playing from the beginning of a clip.
+struct ClipJump: Equatable {
+    let id = UUID()
+    let clip: Int
+}
+
 /// Plays a video with its text while it is active, and shows a still picture otherwise. Tap to pause.
 struct VideoPlayerView: View {
     let memory: Memory
@@ -10,10 +16,14 @@ struct VideoPlayerView: View {
     var maxPixels = 2600
     /// Also plays with sound when the phone is on silent, like Photos does.
     var isFullScreen = true
+    var jump: ClipJump?
+    /// Called when another clip in the video starts playing.
+    var onClip: ((Int) -> Void)?
 
     @Environment(Library.self) private var library
     @State private var player: AVPlayer?
     @State private var composition: AVVideoComposition?
+    @State private var clipEnds: [Double] = []
     @State private var duration = 0.0
     @State private var time = 0.0
     @State private var isPlaying = false
@@ -66,6 +76,7 @@ struct VideoPlayerView: View {
             }
         }
         .onChange(of: showsOverlay) { player?.currentItem?.videoComposition = showsOverlay ? composition : nil }
+        .onChange(of: jump) { follow(jump) }
         .task(id: isActive) { if isActive { await play() } }
     }
 
@@ -91,12 +102,20 @@ struct VideoPlayerView: View {
                 player.actionAtItemEnd = .none
                 self.player = player
                 duration = length
+                clipEnds = video.clipEnds
+                follow(jump)
+                var clip: Int?
                 player.play()
                 isPlaying = true
                 while !Task.isCancelled {
                     try await Task.sleep(for: .milliseconds(100))
                     guard !isSeeking else { continue }
                     time = min(player.currentTime().seconds, length)
+                    let current = clipEnds.firstIndex { time < $0 } ?? 0
+                    if current != clip {
+                        clip = current
+                        onClip?(current)
+                    }
                     if time >= length - 0.05 { await player.seek(to: .zero) }
                 }
             }
@@ -107,6 +126,13 @@ struct VideoPlayerView: View {
 
     private func clock(_ seconds: Double) -> String {
         Duration.seconds(seconds.rounded(.down)).formatted(.time(pattern: .minuteSecond))
+    }
+
+    private func follow(_ jump: ClipJump?) {
+        guard let jump, clipEnds.indices.contains(jump.clip) else { return }
+        seek(to: jump.clip == 0 ? 0 : clipEnds[jump.clip - 1])
+        player?.play()
+        isPlaying = player != nil
     }
 
     private func seek(to seconds: Double) {

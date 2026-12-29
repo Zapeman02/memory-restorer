@@ -191,13 +191,18 @@ final class SnapRebuildUITests: XCTestCase {
 
         app.buttons["open-removed"].tap()
         XCTAssertTrue(app.buttons["removed"].firstMatch.waitForExistence(timeout: 5))
+        let statistics = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Photos removed' AND NOT label BEGINSWITH '0'")).firstMatch
+        XCTAssertTrue(statistics.exists)
         app.buttons["Empty"].tap()
         XCTAssertTrue(app.alerts.buttons["Delete"].waitForExistence(timeout: 5))
         capture("empty-removed")
         app.alerts.buttons["Delete"].tap()
-        XCTAssertTrue(app.staticTexts["Nothing removed"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Removed is empty"].waitForExistence(timeout: 5))
+        XCTAssertTrue(statistics.exists, "The statistics stay")
         app.navigationBars.buttons.firstMatch.tap()
-        XCTAssertTrue(app.buttons["open-removed"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["total-removed"].firstMatch.waitForExistence(timeout: 5))
+        sleep(1)
+        capture("emptied")
     }
 
     func testDeletingZipsAfterSaving() throws {
@@ -270,6 +275,7 @@ final class SnapRebuildUITests: XCTestCase {
         XCTAssertTrue(app.alerts.buttons["OK"].waitForExistence(timeout: 10))
         app.alerts.buttons["OK"].tap()
         XCTAssertTrue(app.buttons["removed"].firstMatch.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Size, about'")).firstMatch.exists, "The statistics stay")
     }
 
     func testMovingZipsIntoTheApp() throws {
@@ -318,18 +324,32 @@ final class SnapRebuildUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Join in this order"].waitForExistence(timeout: 5))
         sleep(3)
         capture("split-order")
-        app.buttons["Join in this order"].tap()
+        let playing = app.staticTexts["playing-clip"]
+        XCTAssertTrue(playing.waitForExistence(timeout: 10))
+        XCTAssertEqual(playing.label, "Clip 1 of 3")
+        app.buttons.matching(identifier: "clip").element(boundBy: 1).tap()
+        XCTAssertTrue(app.staticTexts["Clip 2 of 3"].waitForExistence(timeout: 5))
+        sleep(1)
+        capture("split-playing")
+        app.buttons["Keep this one separate"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Join 2, keep 1 separate"].waitForExistence(timeout: 5))
+        sleep(2)
+        capture("split-separate")
+        app.buttons["Join with the others"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Join in this order"].waitForExistence(timeout: 5))
+        app.buttons["Keep this one separate"].firstMatch.tap()
+        app.buttons["Join 2, keep 1 separate"].tap()
         XCTAssertTrue(app.buttons["Videos (0)"].waitForExistence(timeout: 5))
         app.tabBars.buttons["Album"].tap()
-        XCTAssertEqual(memories.count, 6)
+        XCTAssertEqual(memories.count, 7)
 
         app.tabBars.buttons["Swipe"].tap()
         app.buttons["Only videos"].tap()
-        XCTAssertTrue(app.staticTexts["6 left to swipe"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["7 left to swipe"].waitForExistence(timeout: 5))
         app.buttons["Start"].tap()
         sleep(3)
         capture("split-swipe")
-        for _ in 1...6 {
+        for _ in 1...7 {
             app.buttons["Remove"].tap()
             usleep(700_000)
         }
@@ -483,23 +503,27 @@ final class SnapRebuildUITests: XCTestCase {
         XCTAssertEqual(card.value as? String, "Also saved with text")
         sleep(2)
         capture("pair")
-        // The one with text is kept, so it is not shown again.
-        card.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: 0.5)).tap()
+        XCTAssertTrue(app.buttons["Remove both"].exists)
+        // The one with text is marked and kept, so it is not shown again.
+        let right = card.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: 0.5))
+        right.tap()
+        XCTAssertTrue(app.buttons["Remove the other"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Keep both"].exists)
+        sleep(1)
+        capture("pair-marked")
+        card.swipeLeft()
         XCTAssertTrue(app.staticTexts["3 of 4"].waitForExistence(timeout: 5))
-        card.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.5)).tap()
-        XCTAssertTrue(app.staticTexts["2 kept, 2 removed, 0 maybe"].waitForExistence(timeout: 5))
-        app.buttons["Undo last"].tap()
-        XCTAssertTrue(app.staticTexts["3 of 4"].waitForExistence(timeout: 5))
+        // Tapping again takes the mark away.
+        right.tap()
+        XCTAssertTrue(app.buttons["Remove the other"].waitForExistence(timeout: 5))
+        right.tap()
+        XCTAssertTrue(app.buttons["Remove both"].waitForExistence(timeout: 5))
         card.swipeLeft()
         XCTAssertTrue(app.staticTexts["1 kept, 3 removed, 0 maybe"].waitForExistence(timeout: 5))
         app.buttons["Undo last"].tap()
         XCTAssertTrue(app.staticTexts["3 of 4"].waitForExistence(timeout: 5))
-        // Both are kept, so the one with text is judged on its own.
         card.swipeRight()
-        XCTAssertTrue(app.staticTexts["4 of 4"].waitForExistence(timeout: 5))
-        app.buttons["Close"].tap()
-        XCTAssertTrue(app.buttons["open-removed"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["1 left to swipe"].exists)
+        XCTAssertTrue(app.staticTexts["3 kept, 1 removed, 0 maybe"].waitForExistence(timeout: 5))
     }
 
     func testSettings() throws {
@@ -508,6 +532,11 @@ final class SnapRebuildUITests: XCTestCase {
         app.tabBars.buttons["Settings"].tap()
         XCTAssertTrue(app.staticTexts["ZIP files in the app"].waitForExistence(timeout: 5))
         capture("settings")
+        app.swipeUp()
+        app.buttons["See what takes up space"].tap()
+        XCTAssertTrue(XCUIApplication(bundleIdentifier: "com.apple.Preferences").wait(for: .runningForeground, timeout: 10))
+        app.activate()
+        app.swipeDown()
         app.buttons["Imported ZIP files"].tap()
         XCTAssertTrue(app.buttons["Add ZIP files"].waitForExistence(timeout: 5))
         sleep(1)

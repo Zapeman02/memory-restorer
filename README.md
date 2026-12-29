@@ -57,6 +57,58 @@ Do not delete anything from Snapchat until you have checked that everything is s
 
 iPhone with iOS 18 or later. English and Swedish.
 
+## Install
+
+iOS only installs apps that are signed. This app is free and not in the App Store, so you sign it yourself with your own Apple ID. That is what the tools below do for you.
+
+The source address used in both options is:
+
+```
+https://github.com/Zapeman02/memory-restorer/releases/latest/download/apps.json
+```
+
+### Option 1: SideStore (computer needed once)
+
+Recommended. You need a computer (Mac, Windows or Linux) only for the first install. After that the phone refreshes the app by itself. SideStore needs iOS 15 or later, a passcode on the phone and Wi-Fi.
+
+1. On the computer, download iloader and follow [the SideStore install guide](https://docs.sidestore.io/docs/installation/prerequisites). On Windows, install iTunes first (Apple's own download, not the Microsoft Store version).
+2. Connect the iPhone with a cable. Unlock it and tap **Trust** if asked.
+3. Open iloader, sign in with your Apple ID and choose your device.
+4. Tap **Install SideStore (Stable)**.
+5. On the iPhone, open **Settings > General > VPN & Device Management**, tap your Apple ID under Developer App and trust it.
+6. On iOS 16 and later, open **Settings > Privacy & Security**, scroll to the bottom and turn on **Developer Mode**. The phone restarts.
+7. Install a VPN app that SideStore uses to talk to your own phone: LocalDevVPN or StosVPN. Turn it on. (SideStore also supports WireGuard, see its guide.)
+8. Open SideStore, allow local network access, and sign in with the same Apple ID. Then go to **My Apps** and tap the **7 DAYS** counter next to SideStore to refresh it once.
+9. In SideStore, open **Sources**, add the source address above, and install Memory Restorer. You can also open `sidestore://source?url=` followed by the address.
+
+If you already use SideStore for other apps, you can skip steps 1 to 8.
+
+### Option 2: AltStore Classic (computer needed every week)
+
+Use this if SideStore does not work for you. The computer must be on, with AltServer running, whenever the app is refreshed. This is the Mac guide; for Windows see [the AltStore guide](https://faq.altstore.io).
+
+1. On a Mac with macOS 11 or later, download AltServer from [the AltStore guide](https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos) and copy `AltServer.app` to **Applications**. Open it. An icon appears in the menu bar.
+2. Connect the iPhone with a cable. Keep it unlocked and tap **Trust** if asked.
+3. In Finder, select the iPhone and turn on **Show this iPhone when on WiFi**.
+4. Click the AltServer icon in the menu bar, choose **Install AltStore** and pick your iPhone. If asked, install the Mail plug-in by following AltStore's guide.
+5. Enter your Apple ID. AltStore says it is sent only to Apple.
+6. When AltServer says AltStore is installed, restart the iPhone if the icon does not show.
+7. On the iPhone, open **Settings > General > VPN & Device Management**, tap your Apple ID, tap **Trust** and then **Allow**.
+8. On iOS 16 and later, open **Settings > Privacy & Security** and turn on **Developer Mode**.
+9. In AltStore, open **Sources**, tap **+** and add the source address above.
+10. Install Memory Restorer. Updates show up in AltStore.
+
+### Every 7 days
+
+With a free Apple ID, an app stops opening after 7 days unless it is refreshed. A free Apple ID also allows only 3 active apps at a time (SideStore counts as one) and 10 new app IDs per week.
+
+- **SideStore:** refreshes in the background. Keep the VPN app on and the phone on Wi-Fi. If it does not work, open SideStore, go to **My Apps** and tap the counter next to the app.
+- **AltStore:** refreshes when the phone is on the same Wi-Fi as a computer that runs AltServer. Open AltStore, go to **My Apps** and tap **Refresh All** if you want to do it by hand.
+
+**Do not delete the app if it stops opening.** Everything in it would be lost. Refresh it instead, and everything in it is still there.
+
+Security practices, the SBOM and how to report a vulnerability are described in [CRA.md](CRA.md).
+
 ## Build from source
 
 Requires Xcode 26. Open `SnapRebuild.xcodeproj`, choose your own team under Signing & Capabilities and run.
@@ -70,6 +122,8 @@ The checks also need Python with Pillow, and ffmpeg:
 
 The only dependency is [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) (MIT).
 
----
+## License
+
+[MIT](LICENSE) © Kasper Back. Free to use, modify and share. Just keep the copyright notice.
 
 Memory Restorer is not made by, connected to or approved by Snap Inc. Snapchat is a trademark of Snap Inc.

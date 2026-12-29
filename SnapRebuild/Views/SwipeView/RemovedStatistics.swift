@@ -1,9 +1,9 @@
-import SnapCore
 import SwiftUI
 
 /// How much was removed.
-struct RemovedStatistics<Item: SwipeItem>: View {
-    let items: [Item]
+struct RemovedStatistics: View {
+    let history: RemovalHistory
+    let sizeTitle: LocalizedStringKey
     /// Shows a title and an arrow, for when a tap opens the removed items.
     var isLink = false
 
@@ -25,10 +25,9 @@ struct RemovedStatistics<Item: SwipeItem>: View {
 
     private var numbers: some View {
         HStack {
-            value(Text(items.count { $0.kind == .photo }, format: .number), "Photos removed")
-            value(Text(items.count { $0.kind == .video }, format: .number), "Videos removed")
-            value(Text(items.reduce(Int64(0)) { $0 + $1.size }, format: .byteCount(style: .file)),
-                  Item.self == Memory.self ? "Less to save" : "Size, about")
+            value(Text(history.photos, format: .number), "Photos removed")
+            value(Text(history.videos, format: .number), "Videos removed")
+            value(Text(history.size, format: .byteCount(style: .file)), sizeTitle)
         }
     }
 

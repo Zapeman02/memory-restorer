@@ -19,6 +19,9 @@ protocol SwipeSource: AnyObject, Observable {
     associatedtype Small: View
 
     var removed: [Item] { get }
+    /// What has been deleted for good.
+    var removalHistory: RemovalHistory { get }
+    static var sizeTitle: LocalizedStringKey { get }
     var maybe: [Item] { get }
     var timeline: Timeline? { get }
 
@@ -40,6 +43,8 @@ protocol SwipeSource: AnyObject, Observable {
 }
 
 extension SwipeSource {
+    var allRemoved: RemovalHistory { removalHistory.adding(removed) }
+
     func updateSuggestions() { suggestions.update(for: reviewable.map(\.id)) }
 }
 
