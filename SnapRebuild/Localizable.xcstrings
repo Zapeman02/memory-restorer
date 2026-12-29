@@ -541,6 +541,16 @@
         }
       }
     },
+    "Allow full access in Settings to go through your photos.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tillåt full åtkomst i Inställningar för att gå igenom dina bilder."
+          }
+        }
+      }
+    },
     "Allow full access in Settings. It is needed to avoid saving the same photo twice.": {
       "localizations": {
         "sv": {
@@ -621,6 +631,16 @@
         }
       }
     },
+    "Clean up Photos": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rensa i Bilder"
+          }
+        }
+      }
+    },
     "Close": {
       "localizations": {
         "sv": {
@@ -697,6 +717,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Radera"
+          }
+        }
+      }
+    },
+    "Delete %lld from Photos": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radera %lld från Bilder"
           }
         }
       }
@@ -827,6 +857,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Radera den här ZIP-filen?"
+          }
+        }
+      }
+    },
+    "Deleted from Photos": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raderade från Bilder"
+          }
+        }
+      }
+    },
+    "Do you have more photos to clean up?": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har du fler foton du vill rensa?"
           }
         }
       }
@@ -1091,6 +1141,16 @@
         }
       }
     },
+    "It is on the page that opens when you have logged in. After that you can choose what to export.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den finns på sidan som öppnas när du har loggat in. Sedan kan du välja vad du vill exportera."
+          }
+        }
+      }
+    },
     "It is only in the app, so what you have not saved from it is lost.": {
       "localizations": {
         "sv": {
@@ -1281,6 +1341,16 @@
         }
       }
     },
+    "My Data": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My Data"
+          }
+        }
+      }
+    },
     "Needs about %@ of free space.": {
       "localizations": {
         "sv": {
@@ -1421,6 +1491,16 @@
         }
       }
     },
+    "OK": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
     "Oldest first": {
       "localizations": {
         "sv": {
@@ -1501,12 +1581,12 @@
         }
       }
     },
-    "Open accounts.snapchat.com, log in and choose My Data.": {
+    "Open accounts.snapchat.com and log in with your usual account.": {
       "localizations": {
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öppna accounts.snapchat.com, logga in och välj Mina data."
+            "value": "Öppna accounts.snapchat.com och logga in med ditt vanliga konto."
           }
         }
       }
@@ -1812,6 +1892,16 @@
         }
       }
     },
+    "Size, about": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ungefärlig storlek"
+          }
+        }
+      }
+    },
     "Skip what I already have in Photos": {
       "localizations": {
         "sv": {
@@ -1963,12 +2053,42 @@
         }
       }
     },
+    "Swipe right to keep, left to remove and up if you are not sure. Nothing is deleted until you say so under Removed.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svajpa åt höger för att behålla, åt vänster för att ta bort och uppåt om du är osäker. Inget raderas förrän du väljer det under Borttagna."
+          }
+        }
+      }
+    },
     "Swipe right to keep, left to remove and up if you are not sure. Removed photos are not saved.": {
       "localizations": {
         "sv": {
           "stringUnit": {
             "state": "translated",
             "value": "Svajpa åt höger för att behålla, åt vänster för att ta bort och uppåt om du är osäker. Borttagna foton sparas inte."
+          }
+        }
+      }
+    },
+    "Swipe through the rest of Photos": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svajpa igenom resten av Bilder"
+          }
+        }
+      }
+    },
+    "Tap My Data": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryck på My Data"
           }
         }
       }
@@ -2089,6 +2209,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "De sparade videorna finns kvar i appen också"
+          }
+        }
+      }
+    },
+    "The space is freed when you empty Recently Deleted in Photos, or after 30 days.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platsen blir ledig när du tömmer Senast raderade i Bilder, eller efter 30 dagar."
           }
         }
       }
@@ -2409,6 +2539,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ZIP nummer %@ verkar saknas"
+          }
+        }
+      }
+    },
+    "iOS asks first. They stay in Recently Deleted for up to 30 days.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS frågar först. De ligger kvar i Senast raderade i upp till 30 dagar."
           }
         }
       }

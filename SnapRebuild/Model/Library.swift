@@ -34,6 +34,7 @@ final class Library {
     private(set) var removed: [Memory] = []
     /// Still in the album, but the user wants to decide later. Oldest first.
     private(set) var maybe: [Memory] = []
+    private(set) var timeline: Timeline?
     /// Set while looking for videos that were cut into pieces, between 0 and 1.
     private(set) var joinedShare: Double?
     /// Set while videos are moved into the app, between 0 and 1.
@@ -46,13 +47,13 @@ final class Library {
     private var splitVideos = Stored("splitVideos", default: SplitVideos())
     private var joining: Task<Void, Never>?
     private var edits = Stored<[String: Edit]>("edits", default: [:])
-    enum Decision { case keep, remove, maybe }
-
     /// True for kept and false for removed. Memories not decided yet are missing.
     private var decisions = Stored<[String: Bool]>("decisions", default: [:])
     private var postponed = Stored<Set<Memory.ID>>("postponed", default: [])
     /// Removed for good, so they stay away even if their ZIP is imported again.
     private var emptied = Stored<Set<Memory.ID>>("emptied", default: [])
+    private var savedNames = Stored<Set<String>>("savedNames", default: [])
+    private var finished = Stored("finished", default: false)
     private var savedHistory = Stored<Data?>("history", default: nil)
     /// Videos kept in the app because their ZIP is deleted.
     private var storedVideos = Stored<[VideoItem]>("videos", default: [])
@@ -236,6 +237,14 @@ final class Library {
 
     var count: Int { album.count + unsure.count }
 
+    /// True once every memory has been saved or removed. Stays true when the ZIPs are deleted.
+    var isFinished: Bool { finished.value }
+
+    func noteSaved(_ names: Set<String>) {
+        savedNames.value.formUnion(names)
+        arrange()
+    }
+
     func unsaved(savedNames: Set<String>) -> Int {
         (album + unsure).count { !$0.isSaved(in: savedNames) }
     }
@@ -337,6 +346,9 @@ final class Library {
         unsure = current.filter { !$0.issues.isEmpty }.sorted { ($0.date, $0.id) < ($1.date, $1.id) }
         let ascending = current.filter(\.issues.isEmpty).sorted { ($0.date, $0.id) < ($1.date, $1.id) }
         album = newestFirst ? ascending.reversed() : ascending
+
+        timeline = Timeline(sortedDates: edited.map(\.date).sorted())
+        if !edited.isEmpty, !finished.value, unsaved(savedNames: savedNames.value) == 0 { finished.value = true }
 
         let calendar = Calendar.current
         let months = Dictionary(grouping: album) { calendar.dateInterval(of: .month, for: $0.date)?.start ?? $0.date }

@@ -1,9 +1,47 @@
 import SnapCore
 import SwiftUI
 
-/// Choose which dates to go through.
 struct SwipeStartView: View {
     @Environment(Library.self) private var library
+
+    var body: some View {
+        NavigationStack {
+            SwipeSetup(source: library,
+                       explanation: "Swipe right to keep, left to remove and up if you are not sure. Removed photos are not saved.",
+                       isJoiningVideos: library.joinedShare != nil) {
+                RemovedView()
+            }
+            .navigationTitle("Swipe")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+}
+
+extension Library: SwipeSource {
+    func card(_ memory: Memory, isActive: Bool) -> some View { MemoryCard(memory: memory, isActive: isActive) }
+    func thumbnail(_ memory: Memory) -> some View { Thumbnail(memory: memory) }
+}
+
+private struct MemoryCard: View {
+    let memory: Memory
+    let isActive: Bool
+
+    var body: some View {
+        if memory.kind == .video {
+            VideoPlayerView(memory: memory, isActive: isActive, maxPixels: 1600, isFullScreen: false)
+        } else {
+            StillPicture(memory: memory, maxPixels: 1600)
+        }
+    }
+}
+
+/// Choose which dates to go through.
+struct SwipeSetup<Source: SwipeSource, Removed: View>: View {
+    let source: Source
+    let explanation: LocalizedStringKey
+    var isJoiningVideos = false
+    @ViewBuilder let removedView: Removed
+
     @State private var start = Date.now
     @State private var end = Date.now
     @State private var deck: Deck?
@@ -11,75 +49,85 @@ struct SwipeStartView: View {
 
     private struct Deck: Identifiable {
         let id = UUID()
-        let memories: [Memory]
+        let items: [Source.Item]
     }
 
     var body: some View {
-        NavigationStack {
+        ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                Text("Swipe right to keep, left to remove and up if you are not sure. Removed photos are not saved.")
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                Picker("Show", selection: $kind) {
-                    Text("Everything").tag(MediaKind?.none)
-                    Text("Only photos").tag(MediaKind?.some(.photo))
-                    Text("Only videos").tag(MediaKind?.some(.video))
-                }
-                .pickerStyle(.segmented)
-                ScrollView(.horizontal) {
-                    HStack {
-                        chip(Text("All"), from: bounds.lowerBound, to: bounds.upperBound)
-                        ForEach(years, id: \.start) { year in
-                            chip(Text(year.start, format: .dateTime.year()), from: year.start, to: year.end - 1)
-                        }
-                    }
-                }
-                .scrollIndicators(.hidden)
-                VStack(spacing: 12) {
-                    DatePicker("From", selection: $start, in: bounds, displayedComponents: .date)
-                    DatePicker("To", selection: $end, in: bounds, displayedComponents: .date)
-                }
-                .padding(16)
-                .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 16))
-                if !library.maybe.isEmpty {
-                    Button { deck = Deck(memories: library.maybe) } label: { maybeRow }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("open-maybe")
-                }
-                if !library.removed.isEmpty {
-                    NavigationLink { RemovedView() } label: { RemovedStatistics(memories: library.removed, isLink: true) }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("open-removed")
-                }
-                Spacer()
-                let memories = chosen
-                Text("\(memories.count) left to swipe").font(.title2.bold())
-                Button("Start") { deck = Deck(memories: memories) }
-                    .buttonStyle(PrimaryButtonStyle())
-                    .disabled(memories.isEmpty)
-                if library.joinedShare != nil, kind != .photo {
-                    Text("Videos appear here when the split ones are joined.").font(.footnote).foregroundStyle(.secondary)
-                }
+                if source is Library { CleanPrompt() }
+                if let timeline = source.timeline { choices(timeline) }
             }
             .padding(24)
-            .opacity(hasPhotos ? 1 : 0)
-            .overlay {
-                if !hasPhotos { ContentUnavailableView("No photos here", systemImage: "photo") }
-            }
-            .navigationTitle("Swipe")
-            .navigationBarTitleDisplayMode(.inline)
-            .fullScreenCover(item: $deck, onDismiss: library.arrange) { SwipeView(memories: $0.memories) }
         }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom) { if source.timeline != nil { startButton } }
+        .overlay {
+            if source.timeline == nil { ContentUnavailableView("No photos here", systemImage: "photo") }
+        }
+        .fullScreenCover(item: $deck, onDismiss: source.arrange) { SwipeView(source: source, items: $0.items) }
         .onAppear {
-            guard start > bounds.upperBound || end > bounds.upperBound else { return }
+            guard let bounds = source.timeline?.bounds, start > bounds.upperBound || end > bounds.upperBound else { return }
             start = bounds.lowerBound
             end = bounds.upperBound
         }
     }
 
+    @ViewBuilder
+    private func choices(_ timeline: Timeline) -> some View {
+        Text(explanation).foregroundStyle(.secondary)
+        Picker("Show", selection: $kind) {
+            Text("Everything").tag(MediaKind?.none)
+            Text("Only photos").tag(MediaKind?.some(.photo))
+            Text("Only videos").tag(MediaKind?.some(.video))
+        }
+        .pickerStyle(.segmented)
+        ScrollView(.horizontal) {
+            HStack {
+                chip(Text("All"), from: timeline.bounds.lowerBound, to: timeline.bounds.upperBound, in: timeline.bounds)
+                ForEach(timeline.years, id: \.start) { year in
+                    chip(Text(year.start, format: .dateTime.year()), from: year.start, to: year.end - 1, in: timeline.bounds)
+                }
+            }
+        }
+        .scrollIndicators(.hidden)
+        VStack(spacing: 12) {
+            DatePicker("From", selection: $start, in: timeline.bounds, displayedComponents: .date)
+            DatePicker("To", selection: $end, in: timeline.bounds, displayedComponents: .date)
+        }
+        .padding(16)
+        .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 16))
+        if !source.maybe.isEmpty {
+            Button { deck = Deck(items: source.maybe) } label: { maybeRow }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("open-maybe")
+        }
+        if !source.removed.isEmpty {
+            NavigationLink { removedView } label: { RemovedStatistics(items: source.removed, isLink: true) }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("open-removed")
+        }
+    }
+
+    private var startButton: some View {
+        let items = chosen
+        return VStack(alignment: .leading, spacing: 12) {
+            Text("\(items.count) left to swipe").font(.title2.bold())
+            Button("Start") { deck = Deck(items: items) }
+                .buttonStyle(PrimaryButtonStyle())
+                .disabled(items.isEmpty)
+            if isJoiningVideos, kind != .photo {
+                Text("Videos appear here when the split ones are joined.").font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.horizontal, 24)
+        .padding(.vertical, 12)
+        .background(Color(.systemBackground))
+    }
+
     private var maybeRow: some View {
         HStack {
-            Label("Maybe (\(library.maybe.count))", systemImage: "questionmark").font(.headline)
+            Label("Maybe (\(source.maybe.count))", systemImage: "questionmark").font(.headline)
             Spacer()
             Text("Swipe again").foregroundStyle(.secondary)
             Image(systemName: "chevron.right").font(.footnote.bold()).foregroundStyle(.secondary)
@@ -89,27 +137,13 @@ struct SwipeStartView: View {
         .contentShape(.rect)
     }
 
-    private var hasPhotos: Bool { !(library.album + library.unsure + library.removed).isEmpty }
-
-    private var chosen: [Memory] {
+    private var chosen: [Source.Item] {
         let calendar = Calendar.current
         let lastDay = calendar.dateInterval(of: .day, for: end)?.end ?? end
-        return library.undecided(kind, from: calendar.startOfDay(for: start), through: lastDay - 1)
+        return source.undecided(kind, from: calendar.startOfDay(for: start), through: lastDay - 1)
     }
 
-    private var bounds: ClosedRange<Date> {
-        let dates = (library.album + library.unsure + library.removed).map(\.date)
-        guard let first = dates.min(), let last = dates.max() else { return Date.distantPast...Date.distantPast }
-        return first...last
-    }
-
-    private var years: [DateInterval] {
-        let calendar = Calendar.current
-        let years = Set((library.album + library.unsure).compactMap { calendar.dateInterval(of: .year, for: $0.date) })
-        return years.sorted { $0.start > $1.start }
-    }
-
-    private func chip(_ title: Text, from first: Date, to last: Date) -> some View {
+    private func chip(_ title: Text, from first: Date, to last: Date, in bounds: ClosedRange<Date>) -> some View {
         let from = max(first, bounds.lowerBound), to = min(last, bounds.upperBound)
         let isChosen = start == from && end == to
         return Button {
@@ -128,28 +162,29 @@ struct SwipeStartView: View {
     }
 }
 
-struct SwipeView: View {
+struct SwipeView<Source: SwipeSource>: View {
+    let source: Source
     /// Fixed when the view opens, so the deck does not change while swiping.
-    @State private var memories: [Memory]
-    @Environment(Library.self) private var library
+    @State private var items: [Source.Item]
     @Environment(\.dismiss) private var dismiss
     @State private var index = 0
     @State private var offset = CGSize.zero
-    @State private var choices: [Library.Decision] = []
-    /// What each memory had before, so that undo puts it back where it was.
-    @State private var earlier: [Library.Decision?] = []
+    @State private var choices: [Decision] = []
+    /// What each item had before, so that undo puts it back where it was.
+    @State private var earlier: [Decision?] = []
 
-    private static let threshold = 110.0
+    private let threshold = 110.0
 
-    init(memories: [Memory], first: Memory? = nil) {
-        let start = memories.firstIndex { $0.id == first?.id } ?? 0
-        _memories = State(initialValue: Array(memories[start...] + memories[..<start]))
+    init(source: Source, items: [Source.Item], first: Source.Item? = nil) {
+        self.source = source
+        let start = items.firstIndex { $0.id == first?.id } ?? 0
+        _items = State(initialValue: Array(items[start...] + items[..<start]))
     }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 20) {
-                if index < memories.count {
+                if index < items.count {
                     cards
                     controls
                 } else {
@@ -157,7 +192,7 @@ struct SwipeView: View {
                 }
             }
             .padding(20)
-            .navigationTitle(index < memories.count ? Text("\(index + 1) of \(memories.count)") : Text("Swipe"))
+            .navigationTitle(index < items.count ? Text("\(index + 1) of \(items.count)") : Text("Swipe"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
         }
@@ -168,8 +203,8 @@ struct SwipeView: View {
     private var cards: some View {
         ZStack {
             // The next photos lie underneath, so they are loaded before they are needed.
-            ForEach(memories[index..<min(index + 3, memories.count)].reversed()) { memory in
-                stacked(memory)
+            ForEach(items[index..<min(index + 3, items.count)].reversed()) { item in
+                stacked(item)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -178,7 +213,7 @@ struct SwipeView: View {
                 .onChanged { offset = $0.translation }
                 .onEnded { value in
                     if let decision = decision(for: value.translation),
-                       distance(of: value.translation) > Self.threshold || distance(of: value.predictedEndTranslation) > 300 {
+                       distance(of: value.translation) > threshold || distance(of: value.predictedEndTranslation) > 300 {
                         choose(decision)
                     } else {
                         withAnimation(.spring) { offset = .zero }
@@ -187,18 +222,18 @@ struct SwipeView: View {
         )
         .accessibilityElement()
         .accessibilityIdentifier("card")
-        .accessibilityLabel(Text(memories[index].date, format: .dateTime.day().month(.wide).year()))
+        .accessibilityLabel(Text(items[index].date, format: .dateTime.day().month(.wide).year()))
         .accessibilityAction(named: "Keep") { choose(.keep) }
         .accessibilityAction(named: "Remove") { choose(.remove) }
         .accessibilityAction(named: "Maybe") { choose(.maybe) }
     }
 
-    private func stacked(_ memory: Memory) -> some View {
-        let isTop = memory.id == memories[index].id
-        let place = memories[index...].prefix(3).firstIndex { $0.id == memory.id } ?? index
+    private func stacked(_ item: Source.Item) -> some View {
+        let isTop = item.id == items[index].id
+        let place = items[index...].prefix(3).firstIndex { $0.id == item.id } ?? index
         // The cards behind move up as the top one is pulled away.
         let depth = max(Double(place - index) - pull, 0)
-        return card(memory, isTop: isTop)
+        return card(item, isTop: isTop)
             .overlay { if isTop { stamp } }
             .scaleEffect(1 - depth * 0.05)
             .offset(y: depth * 14)
@@ -207,17 +242,13 @@ struct SwipeView: View {
             .allowsHitTesting(isTop)
     }
 
-    private func card(_ memory: Memory, isTop: Bool) -> some View {
+    private func card(_ item: Source.Item, isTop: Bool) -> some View {
         Color(.secondarySystemBackground)
             .overlay {
-                if memory.kind == .video {
-                    VideoPlayerView(memory: memory, isActive: isTop, maxPixels: 1600, isFullScreen: false)
-                } else {
-                    StillPicture(memory: memory, maxPixels: 1600)
-                }
+                source.card(item, isActive: isTop)
             }
             .overlay(alignment: .bottomLeading) {
-                Text(memory.date, format: .dateTime.day().month(.wide).year())
+                Text(item.date, format: .dateTime.day().month(.wide).year())
                     .font(.headline)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 8)
@@ -228,11 +259,11 @@ struct SwipeView: View {
     }
 
     /// How far the top card is towards a decision, between 0 and 1.
-    private var pull: Double { decision(for: offset) == nil ? 0 : min(distance(of: offset) / Self.threshold, 1) }
+    private var pull: Double { decision(for: offset) == nil ? 0 : min(distance(of: offset) / threshold, 1) }
     private var isDecided: Bool { pull == 1 }
 
     /// Up means maybe, and only when the drag is more up than sideways. Down means nothing.
-    private func decision(for drag: CGSize) -> Library.Decision? {
+    private func decision(for drag: CGSize) -> Decision? {
         if abs(drag.width) >= abs(drag.height) { return drag.width > 0 ? .keep : .remove }
         return drag.height < 0 ? .maybe : nil
     }
@@ -258,14 +289,14 @@ struct SwipeView: View {
 
     private var controls: some View {
         HStack(spacing: 20) {
-            control("Remove", Library.Decision.remove) { choose(.remove) }
+            control("Remove", Decision.remove) { choose(.remove) }
             control("Undo", "arrow.uturn.backward", .secondary, action: undo).disabled(choices.isEmpty)
-            control("Maybe", Library.Decision.maybe) { choose(.maybe) }
-            control("Keep", Library.Decision.keep) { choose(.keep) }
+            control("Maybe", Decision.maybe) { choose(.maybe) }
+            control("Keep", Decision.keep) { choose(.keep) }
         }
     }
 
-    private func control(_ title: LocalizedStringKey, _ decision: Library.Decision,
+    private func control(_ title: LocalizedStringKey, _ decision: Decision,
                          action: @escaping () -> Void) -> some View {
         control(title, decision.symbol, decision.color, action: action)
     }
@@ -287,17 +318,17 @@ struct SwipeView: View {
             Text("All done").font(.title.bold())
             Text("\(choices.count { $0 == .keep }) kept, \(choices.count { $0 == .remove }) removed, \(choices.count { $0 == .maybe }) maybe")
                 .foregroundStyle(.secondary)
-            RemovedStatistics(memories: zip(memories, choices).filter { $0.1 == .remove }.map(\.0))
+            RemovedStatistics(items: zip(items, choices).filter { $0.1 == .remove }.map(\.0))
             Spacer()
             Button("Undo last") { undo() }.buttonStyle(SecondaryButtonStyle())
             Button("Done") { dismiss() }.buttonStyle(PrimaryButtonStyle())
         }
     }
 
-    private func choose(_ decision: Library.Decision) {
-        guard index < memories.count, choices.count == index else { return }
-        earlier.append(library.decision(on: memories[index]))
-        library.decide(memories[index], decision)
+    private func choose(_ decision: Decision) {
+        guard index < items.count, choices.count == index else { return }
+        earlier.append(source.decision(on: items[index]))
+        source.decide(items[index], decision)
         choices.append(decision)
         withAnimation(.easeIn(duration: 0.2)) {
             offset = switch decision {
@@ -315,11 +346,11 @@ struct SwipeView: View {
         guard choices.count == index, index > 0 else { return }
         index -= 1
         choices.removeLast()
-        library.decide(memories[index], earlier.removeLast())
+        source.decide(items[index], earlier.removeLast())
     }
 }
 
-private extension Library.Decision {
+private extension Decision {
     var symbol: String {
         switch self {
         case .keep: "checkmark"
@@ -337,22 +368,21 @@ private extension Library.Decision {
     }
 }
 
-/// The removed photos. Opening one lets the user swipe through them again.
-struct RemovedView: View {
-    @Environment(Library.self) private var library
-    @State private var opened: Memory?
-    @State private var asksToEmpty = false
+/// The removed items. Opening one lets the user swipe through them again.
+struct RemovedGrid<Source: SwipeSource>: View {
+    let source: Source
+    @State private var opened: Source.Item?
 
     var body: some View {
         ScrollView {
-            if !library.removed.isEmpty { RemovedStatistics(memories: library.removed).padding(16) }
+            if !source.removed.isEmpty { RemovedStatistics(items: source.removed).padding(16) }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 2), count: 3), spacing: 2) {
-                ForEach(library.removed) { memory in
-                    Button { opened = memory } label: {
-                        Thumbnail(memory: memory).aspectRatio(3 / 4, contentMode: .fit)
+                ForEach(source.removed) { item in
+                    Button { opened = item } label: {
+                        source.thumbnail(item).aspectRatio(3 / 4, contentMode: .fit)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(Text(memory.date, format: .dateTime.day().month(.wide).year()))
+                    .accessibilityLabel(Text(item.date, format: .dateTime.day().month(.wide).year()))
                     .accessibilityIdentifier("removed")
                 }
             }
@@ -363,18 +393,29 @@ struct RemovedView: View {
                 .padding(24)
         }
         .overlay {
-            if library.removed.isEmpty { ContentUnavailableView("Nothing removed", systemImage: "trash") }
+            if source.removed.isEmpty { ContentUnavailableView("Nothing removed", systemImage: "trash") }
         }
         .navigationTitle("Removed")
-        .toolbar {
-            Button("Empty") { asksToEmpty = true }.disabled(library.removed.isEmpty)
+        .fullScreenCover(item: $opened, onDismiss: source.arrange) {
+            SwipeView(source: source, items: source.removed, first: $0)
         }
-        .alert("Delete \(library.removed.count) memories for good?", isPresented: $asksToEmpty) {
-            Button("Delete", role: .destructive, action: library.emptyRemoved)
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("They disappear from the app and cannot be put back. Copies in Photos are not touched. The space they take in the ZIP files is freed when you delete the ZIP files.")
-        }
-        .fullScreenCover(item: $opened, onDismiss: library.arrange) { SwipeView(memories: library.removed, first: $0) }
+    }
+}
+
+struct RemovedView: View {
+    @Environment(Library.self) private var library
+    @State private var asksToEmpty = false
+
+    var body: some View {
+        RemovedGrid(source: library)
+            .toolbar {
+                Button("Empty") { asksToEmpty = true }.disabled(library.removed.isEmpty)
+            }
+            .alert("Delete \(library.removed.count) memories for good?", isPresented: $asksToEmpty) {
+                Button("Delete", role: .destructive, action: library.emptyRemoved)
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("They disappear from the app and cannot be put back. Copies in Photos are not touched. The space they take in the ZIP files is freed when you delete the ZIP files.")
+            }
     }
 }

@@ -4,24 +4,33 @@ struct GuideView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var step = 0
 
-    private static let lastStep = 5
+    private static let lastStep = 6
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 16) {
                 TabView(selection: $step) {
-                    page(0, "Log in to Snapchat", "Open accounts.snapchat.com, log in and choose My Data.") {
+                    page(0, "Log in to Snapchat", "Open accounts.snapchat.com and log in with your usual account.") {
                         symbol("person.crop.circle")
                         if let url = URL(string: "https://accounts.snapchat.com") {
                             Link("Open accounts.snapchat.com", destination: url).buttonStyle(SecondaryButtonStyle())
                         }
                     }
-                    page(1, "Turn on Memories", "It is the only one you need. Dates and places are included.") {
+                    page(1, "Tap My Data", "It is on the page that opens when you have logged in. After that you can choose what to export.") {
+                        HStack {
+                            Text("My Data").font(.headline)
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                        }
+                        .padding(16)
+                        .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 14))
+                    }
+                    page(2, "Turn on Memories", "It is the only one you need. Dates and places are included.") {
                         switchRow("Export your Memories", isOn: true)
                         switchRow("Export JSON files", isOn: false)
                         switchRow("User information", isOn: false)
                     }
-                    page(2, "Include every year", "Leave the date range off, check your email address and submit.") {
+                    page(3, "Include every year", "Leave the date range off, check your email address and submit.") {
                         switchRow("Export data from a specific date range?", isOn: false)
                         Text("Submit")
                             .font(.headline)
@@ -31,15 +40,15 @@ struct GuideView: View {
                             .background(.blue, in: .capsule)
                             .frame(maxWidth: .infinity, alignment: .trailing)
                     }
-                    page(3, "Wait for the email", "It can take hours or days. You can follow it on the same page, under Your exports.") {
+                    page(4, "Wait for the email", "It can take hours or days. You can follow it on the same page, under Your exports.") {
                         symbol("envelope.badge")
                     }
-                    page(4, "Download every ZIP", "Save all of them in Files. Do not unzip them, since that can destroy the dates.") {
+                    page(5, "Download every ZIP", "Save all of them in Files. Do not unzip them, since that can destroy the dates.") {
                         file("mydata.zip")
                         file("mydata-2.zip")
                         file("mydata-3.zip")
                     }
-                    page(5, "Choose the ZIPs here", "Select all of them, or add more later. Begin with the one without a number at the end if you take one at a time.") {
+                    page(6, "Choose the ZIPs here", "Select all of them, or add more later. Begin with the one without a number at the end if you take one at a time.") {
                         symbol("checkmark.circle")
                     }
                 }

@@ -83,6 +83,20 @@ final class SnapRebuildUITests: XCTestCase {
         }
     }
 
+    /// iOS shows its own question in front of the app.
+    private func allowDeletion(in app: XCUIApplication) {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let labels = NSPredicate(format: "label IN %@", ["Delete", "Radera"])
+        for _ in 1...10 {
+            for owner in [app, springboard] {
+                let button = owner.alerts.buttons.matching(labels).firstMatch
+                if button.exists { return button.tap() }
+            }
+            sleep(1)
+        }
+        XCTFail("iOS did not ask before deleting")
+    }
+
     private func allowPhotoAccess() {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let labels = ["Allow Full Access", "Tillåt full åtkomst"]
@@ -218,6 +232,38 @@ final class SnapRebuildUITests: XCTestCase {
         XCTAssertTrue(app.tabBars.firstMatch.waitForNonExistence(timeout: 10))
         let left = try files.contentsOfDirectory(atPath: folder.path).filter { $0.hasSuffix(".zip") }
         XCTAssertEqual(left, [])
+
+        // Everything is done, so the rest of Photos can be cleaned.
+        let clean = app.buttons["clean-photos"]
+        XCTAssertTrue(clean.waitForExistence(timeout: 5))
+        capture("clean-prompt")
+        clean.tap()
+        XCTAssertTrue(app.buttons["Start"].waitForExistence(timeout: 20))
+        let count = app.staticTexts.matching(NSPredicate(format: "label ENDSWITH 'left to swipe'")).firstMatch
+        let before = try XCTUnwrap(Int(count.label.filter(\.isNumber)))
+        app.buttons["Start"].tap()
+        let card = app.descendants(matching: .any)["card"].firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+        sleep(2)
+        capture("clean-swipe")
+        card.swipeLeft()
+        sleep(1)
+        card.swipeRight()
+        sleep(1)
+        app.buttons["Close"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["\(before - 2) left to swipe"].waitForExistence(timeout: 5))
+        sleep(1)
+        capture("clean-start")
+        app.buttons["open-removed"].tap()
+        let deletePhoto = app.buttons["Delete 1 from Photos"]
+        XCTAssertTrue(deletePhoto.waitForExistence(timeout: 5))
+        sleep(1)
+        capture("clean-removed")
+        deletePhoto.tap()
+        allowDeletion(in: app)
+        XCTAssertTrue(app.alerts.buttons["OK"].waitForExistence(timeout: 10))
+        app.alerts.buttons["OK"].tap()
+        XCTAssertTrue(app.buttons["removed"].firstMatch.waitForNonExistence(timeout: 5))
     }
 
     func testMovingZipsIntoTheApp() throws {
@@ -320,11 +366,11 @@ final class SnapRebuildUITests: XCTestCase {
         let app = launch(export: nil)
         capture("start")
         app.buttons["How to get your files"].tap()
-        for step in 1...6 {
-            XCTAssertTrue(app.staticTexts["Step \(step) of 6"].waitForExistence(timeout: 5))
+        for step in 1...7 {
+            XCTAssertTrue(app.staticTexts["Step \(step) of 7"].waitForExistence(timeout: 5))
             sleep(1)
             capture("guide-\(step)")
-            app.buttons[step == 6 ? "Done" : "Next"].tap()
+            app.buttons[step == 7 ? "Done" : "Next"].tap()
         }
         XCTAssertTrue(app.buttons["Add ZIP files"].waitForExistence(timeout: 5))
     }

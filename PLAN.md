@@ -125,7 +125,7 @@ Varje steg är klart först när dess kontroll går igenom.
 12. **Svajpa (klart):** höger behåller, vänster tar bort, uppåt lägger i Kanske (ligger kvar i albumet), med valfritt datumspann och ångra.
 13. **Ta bort ZIP-filerna efter sparning (klart):** varnar för foton som inte är sparade. Osparade videor flyttas till appen först, en ZIP i taget. Allt under Borttagna försvinner.
 14. **Hoppa över foton och videor som redan finns i Bilder (klart):** jämför själva bildinnehållet, för videor längd och fem bildrutor. Har minnet mer info (plats, text, rätt datum, högre upplösning) sparas det, och den gamla kopian kan tas bort efteråt.
-15. **Senare: svajpa i hela Bilder.** Raderade foton hamnar i Senast borttagna.
+15. **Rensa i Bilder (klart):** låses upp när alla Snapchat-minnen är sparade eller borttagna. Raderade foton hamnar i Senast borttagna.
 16. **Senare: förslag på foton att ta bort,** till exempel suddiga, nästan enfärgade och nästan likadana. Använder Apples inbyggda modeller i Vision: `CalculateImageAestheticsScoresRequest` (bra eller dålig bild), `GenerateImageFeaturePrintRequest` (nästan likadana) och `DetectFaceCaptureQualityRequest` (ansikten). Allt sker på mobilen, och appen tar aldrig bort något själv.
 
 17. **Senare: hämta ZIP-filerna i appen.** Användaren loggar in själv på Snapchats riktiga sida i en inbyggd webbvy, och appen hämtar en ZIP i taget: ladda ner, återskapa, spara, radera, nästa. Appen läser eller sparar aldrig lösenordet. Behöver undersökas först: om Snapchat tillåter inloggning i en webbvy, om länkarna går att ladda ner i bakgrunden, och vad Snapchats villkor säger.

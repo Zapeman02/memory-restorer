@@ -115,7 +115,7 @@ struct VideoPlayerView: View {
     }
 }
 
-private struct PlayerLayer: UIViewRepresentable {
+struct PlayerLayer: UIViewRepresentable {
     let player: AVPlayer
 
     final class LayerView: UIView {

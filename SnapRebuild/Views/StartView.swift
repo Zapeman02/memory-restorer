@@ -23,6 +23,7 @@ struct StartView: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             Spacer()
+            CleanPrompt()
             Button("Add ZIP files") { isPicking = true }
                 .buttonStyle(PrimaryButtonStyle())
             Button("How to get your files") { showsGuide = true }

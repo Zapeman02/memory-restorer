@@ -27,7 +27,8 @@ struct SaveView: View {
                     case .idle: options
                     case .comparing, .running: running
                     case .finished: finished
-                    case .noAccess: noAccess
+                    case .noAccess:
+                        NoPhotoAccess(reason: "Allow full access in Settings. It is needed to avoid saving the same photo twice.")
                     case .noSpace: noSpace
                     case .failed: failure
                     }
@@ -45,6 +46,7 @@ struct SaveView: View {
         .interactiveDismissDisabled(isWorking)
         .onChange(of: scenePhase) { job.isInBackground = scenePhase == .background }
         .onChange(of: job.state) {
+            if job.state == .finished, let names = job.savedNames { library.noteSaved(names) }
             // Duplicates and older copies need a look first, since deleting the ZIPs closes this view.
             asksToDelete = job.state == .finished && job.savedNames.map(canFreeUp) == true && job.duplicates.isEmpty && job.olderCopies.isEmpty
         }
@@ -246,6 +248,7 @@ struct SaveView: View {
                         progress(savedNames: savedNames)
                     }
                 }
+                CleanPrompt()
                 Button("Open Photos") { if let url = URL(string: "photos-redirect://") { openURL(url) } }
                     .buttonStyle(PrimaryButtonStyle())
             }
@@ -301,15 +304,6 @@ struct SaveView: View {
             Button("Not now", role: .cancel) {}
         } message: {
             Text("What you saved stays in Photos. Everything under Removed is lost. This cannot be undone.")
-        }
-    }
-
-    private var noAccess: some View {
-        VStack(spacing: 16) {
-            ContentUnavailableView("No access to Photos", systemImage: "lock.fill",
-                                   description: Text("Allow full access in Settings. It is needed to avoid saving the same photo twice."))
-            Button("Open Settings") { if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) } }
-                .buttonStyle(PrimaryButtonStyle())
         }
     }
 

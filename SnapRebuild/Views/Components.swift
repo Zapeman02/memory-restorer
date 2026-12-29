@@ -43,16 +43,34 @@ struct Thumbnail: View {
             }
             .clipped()
             .overlay(alignment: .bottomLeading) {
-                if memory.kind == .video {
-                    Image(systemName: "play.fill")
-                        .font(.caption)
-                        .foregroundStyle(.white)
-                        .shadow(radius: 2)
-                        .padding(7)
-                }
+                if memory.kind == .video { VideoMark() }
             }
             .contentShape(.rect)
             .task(id: memory.id) { image = await library.thumbnails?.load(memory) }
+    }
+}
+
+struct VideoMark: View {
+    var body: some View {
+        Image(systemName: "play.fill")
+            .font(.caption)
+            .foregroundStyle(.white)
+            .shadow(radius: 2)
+            .padding(7)
+    }
+}
+
+struct NoPhotoAccess: View {
+    let reason: LocalizedStringKey
+
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        VStack(spacing: 16) {
+            ContentUnavailableView("No access to Photos", systemImage: "lock.fill", description: Text(reason))
+            Button("Open Settings") { if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) } }
+                .buttonStyle(PrimaryButtonStyle())
+        }
     }
 }
 
@@ -66,9 +84,9 @@ extension View {
 }
 
 /// How much was removed.
-struct RemovedStatistics: View {
-    let memories: [Memory]
-    /// Shows a title and an arrow, for when a tap opens the removed memories.
+struct RemovedStatistics<Item: SwipeItem>: View {
+    let items: [Item]
+    /// Shows a title and an arrow, for when a tap opens the removed items.
     var isLink = false
 
     var body: some View {
@@ -89,9 +107,10 @@ struct RemovedStatistics: View {
 
     private var numbers: some View {
         HStack {
-            value(Text(memories.count { $0.kind == .photo }, format: .number), "Photos removed")
-            value(Text(memories.count { $0.kind == .video }, format: .number), "Videos removed")
-            value(Text(memories.reduce(Int64(0)) { $0 + $1.size }, format: .byteCount(style: .file)), "Less to save")
+            value(Text(items.count { $0.kind == .photo }, format: .number), "Photos removed")
+            value(Text(items.count { $0.kind == .video }, format: .number), "Videos removed")
+            value(Text(items.reduce(Int64(0)) { $0 + $1.size }, format: .byteCount(style: .file)),
+                  Item.self == Memory.self ? "Less to save" : "Size, about")
         }
     }
 

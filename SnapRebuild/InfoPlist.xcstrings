@@ -19,13 +19,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saves your memories to an album in Photos and checks which ones are already there."
+            "value" : "Saves your memories to an album in Photos, checks which ones are already there and lets you clean up the rest."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sparar dina minnen i ett album i Bilder och kontrollerar vilka som redan finns där."
+            "value" : "Sparar dina minnen i ett album i Bilder, kontrollerar vilka som redan finns där och låter dig rensa bland resten."
           }
         }
       }
