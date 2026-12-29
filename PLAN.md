@@ -128,7 +128,7 @@ Varje steg är klart först när dess kontroll går igenom.
 15. **Rensa i Bilder (klart):** låses upp när alla Snapchat-minnen är sparade eller borttagna. Raderade foton hamnar i Senast borttagna.
 16. **Senare: förslag på foton att ta bort,** till exempel suddiga, nästan enfärgade och nästan likadana. Använder Apples inbyggda modeller i Vision: `CalculateImageAestheticsScoresRequest` (bra eller dålig bild), `GenerateImageFeaturePrintRequest` (nästan likadana) och `DetectFaceCaptureQualityRequest` (ansikten). Allt sker på mobilen, och appen tar aldrig bort något själv.
 
-17. **Hämta ZIP-filerna i appen (klart):** användaren loggar in på Snapchats riktiga sida i en webbvy. **Ladda ner alla** hittar filerna på sidan och hämtar dem samtidigt, för länkarna slutar gälla efter en stund. Fortsätter i bakgrunden, med notis och sammanfattning. Appen läser eller sparar aldrig lösenordet. Inloggningsnycklar fungerar inte i en webbvy.
+17. **Hämta ZIP-filerna i appen (klart):** användaren loggar in på Snapchats riktiga sida i en webbvy. **Ladda ner alla** hittar filerna på sidan och hämtar dem en i taget, med den utan nummer först. Det som inte får plats väntar tills de första är sparade och raderade. Fortsätter i bakgrunden, med notis och sammanfattning. Appen läser eller sparar aldrig lösenordet. Inloggningsnycklar fungerar inte i en webbvy.
 
 18. **Säkerhetskopia som ZIP (klart):** bara Snapchat eller allt i Bilder, en ZIP med foton och en med videor per år, uppdelad vid 4 GB. Färdiga ZIP-filer hoppas över nästa gång.
 19. **Senare: egen molntjänst** via WebDAV, med adress, användarnamn och applösenord i nyckelringen.

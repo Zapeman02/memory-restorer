@@ -397,6 +397,29 @@ final class SnapRebuildUITests: XCTestCase {
         XCTAssertTrue(app.buttons.matching(identifier: "memory").firstMatch.waitForExistence(timeout: 5))
     }
 
+    /// There is only room for the first ZIP, so the others wait until it is saved and deleted.
+    func testDownloadsWaitForSpace() throws {
+        let zips = try FileManager.default.contentsOfDirectory(at: Self.output.appending(path: "small"), includingPropertiesForKeys: [.fileSizeKey])
+            .filter { $0.pathExtension == "zip" }
+        let first = try XCTUnwrap(zips.first { !$0.lastPathComponent.contains("-") }?.resourceValues(forKeys: [.fileSizeKey]).fileSize)
+        let app = launch(export: nil, extra: ["-snapchat", "http://localhost:8765/", "-freeSpace", "\(first + 1000)"])
+        app.buttons["Download from Snapchat"].tap()
+        let all = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Download all'")).firstMatch
+        XCTAssertTrue(all.waitForExistence(timeout: 20))
+        all.tap()
+        allowNotifications()
+        XCTAssertTrue(app.buttons["Open 1 ZIP file"].waitForExistence(timeout: 60))
+        XCTAssertTrue(app.staticTexts["Waiting for space. Save and delete the first ones."].firstMatch.waitForExistence(timeout: 20))
+        let next = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Download the next'")).firstMatch
+        XCTAssertFalse(next.exists)
+        capture("waiting-for-space")
+        app.buttons["Open 1 ZIP file"].tap()
+        app.buttons["Show my memories"].tap()
+        app.tabBars.buttons["Settings"].tap()
+        app.buttons["Download from Snapchat"].tap()
+        XCTAssertTrue(next.waitForExistence(timeout: 20))
+    }
+
     func testSettings() throws {
         let app = launch(export: "small")
         app.buttons["Show my memories"].tap()

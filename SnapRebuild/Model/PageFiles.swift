@@ -58,7 +58,7 @@ final class PageFiles {
         }
     }
 
-    /// Only the newest export, when there are several. `isStarted` tells when a tap has led to a download.
+    /// `isStarted` tells when a tap has led to a download.
     func tapAll(except skipped: Set<String>, reloads: Bool, isStarted: (String) -> Bool) async {
         isTapping = true
         isStopped = false
@@ -72,10 +72,12 @@ final class PageFiles {
 
     func stopTapping() { isStopped = true }
 
+    /// Only the newest export, when there are several. The ZIP without a number is first, since it holds the dates and places.
     var newest: [String] {
         func number(_ name: String) -> Int { name.firstMatch(of: /~(\d+)/).flatMap { Int($0.1) } ?? 0 }
+        func part(_ name: String) -> Int { name.firstMatch(of: /-(\d+)\.zip$/).flatMap { Int($0.1) } ?? 0 }
         let newest = names.map(number).max()
-        return names.filter { number($0) == newest }
+        return names.filter { number($0) == newest }.sorted { part($0) < part($1) }
     }
 
     private func run(_ script: String, _ arguments: [String: Any] = [:]) async -> Any? {

@@ -35,6 +35,7 @@ struct DownloadRow: View {
         let received = download.received.formatted(.byteCount(style: .file))
         let total = download.total.formatted(.byteCount(style: .file))
         return switch download.state {
+        case .running where download.received == 0: Text("Waiting for its turn")
         case .running: download.total > 0 ? Text("\(received) of \(total)") : Text(verbatim: received)
         case .waiting: Text("Lost the connection. Trying again.")
         case .stopped: Text("Paused at \(received) of \(total)")
@@ -42,7 +43,7 @@ struct DownloadRow: View {
         case .failed(.linkTooOld): Text("The link is too old. Download it again.")
         case .failed(.notWhole): Text("Not complete. Download it again.")
         case .failed(.notSaved): Text("Could not save")
-        case .failed(.noSpace): Text("Not enough free space. Save and delete the first ones, then try again.")
+        case .failed(.noSpace): Text("Waiting for space. Save and delete the first ones.")
         case .failed(.stoppedTooOften): Text("The download stopped. Try again.")
         }
     }

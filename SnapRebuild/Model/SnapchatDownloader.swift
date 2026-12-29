@@ -35,8 +35,8 @@ final class SnapchatDownloader: NSObject {
         let configuration = URLSessionConfiguration.background(withIdentifier: Self.sessionID)
         configuration.sessionSendsLaunchEvents = true
         configuration.isDiscretionary = false
-        // The links only work for a while, so every download has to start right away.
-        configuration.httpMaximumConnectionsPerHost = 20
+        // One at a time, so there are whole files even if the rest never finish.
+        configuration.httpMaximumConnectionsPerHost = 1
         // Cookies are given per request and never stored here.
         configuration.httpCookieStorage = nil
         session = URLSession(configuration: configuration, delegate: self, delegateQueue: .main)
@@ -82,6 +82,8 @@ final class SnapchatDownloader: NSObject {
         downloads.filter { if case .failed = $0.state { true } else { false } }
     }
 
+    var waitsForSpace: Bool { failed.contains { $0.state == .failed(.noSpace) } }
+
     /// Removes everything that is not finished.
     func stopAll() {
         for download in downloads { if case .done = download.state { continue } else { remove(download.id) } }
@@ -115,29 +117,48 @@ final class SnapchatDownloader: NSObject {
     /// iOS only shows it when the app is not open.
     private func notifyWhenDone() {
         guard !downloads.isEmpty, !isDownloading else { return }
-        let isComplete = finished.count == downloads.count
+        let isComplete = failed.isEmpty && finished.count == downloads.count
         let content = UNMutableNotificationContent()
-        content.title = String(localized: isComplete ? "All ZIP files are downloaded" : "Some downloads stopped")
-        content.body = String(localized: isComplete ? "Open the app to see your memories." : "Open the app to try again.")
+        if isComplete {
+            content.title = String(localized: "All ZIP files are downloaded")
+            content.body = String(localized: "Open the app to see your memories.")
+        } else if waitsForSpace {
+            content.title = String(localized: "\(finished.count) of \(downloads.count) downloaded")
+            content.body = String(localized: "Save and delete them to make room for the rest.")
+        } else {
+            content.title = String(localized: "Some downloads stopped")
+            content.body = String(localized: "Open the app to try again.")
+        }
         content.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "downloads", content: content, trigger: nil))
     }
 
     private static var freeSpace: Int64 {
+        #if DEBUG
+        let pretended = Int64(UserDefaults.standard.integer(forKey: "freeSpace"))
+        if pretended > 0 { return pretended }
+        #endif
         let values = try? URL.applicationSupportDirectory.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
         guard let free = values?.volumeAvailableCapacityForImportantUsage, free > 0 else { return .max }
         return free
     }
 
-    /// What is left of every download that is going on.
-    private var needed: Int64 {
-        downloads.filter { $0.state == .running }.reduce(0) { $0 + max($1.total - $1.received, 0) }
+    /// The memories are in both the ZIP and Photos until the ZIP is deleted, so there has to be room for them twice.
+    /// The first ZIP may use all the space, since nothing can be done without it.
+    private var hasRoom: Bool {
+        let counted = downloads.filter { if case .failed = $0.state { false } else { $0.total > 0 } }
+        let left = counted.reduce(0) { $0 + max($1.total - $1.received, 0) }
+        let saving = counted.count > 1 ? counted.reduce(0) { $0 + $1.total } : 0
+        return left + saving <= Self.freeSpace
     }
 
-    private func fail(_ task: URLSessionTask, _ failure: Download.Failure) {
-        guard let id = id(of: task) else { return }
-        change(id) { $0.state = .failed(failure) }
-        tasks.removeValue(forKey: id)?.cancel()
+    /// Those that have not started wait too, so the ZIPs come in order.
+    private func waitForSpace(_ task: URLSessionTask) {
+        let current = id(of: task)
+        for download in downloads where download.id == current || (download.state == .running && download.received == 0) {
+            change(download.id) { $0.state = .failed(.noSpace) }
+            tasks.removeValue(forKey: download.id)?.cancel()
+        }
     }
 
     private func change(_ id: UUID?, _ change: (inout Download) -> Void) {
@@ -202,7 +223,7 @@ extension SnapchatDownloader: URLSessionDownloadDelegate {
                 $0.received = received
                 $0.total = total
             }
-            if isSizeNew, needed > Self.freeSpace { fail(downloadTask, .noSpace) }
+            if isSizeNew, !hasRoom { waitForSpace(downloadTask) }
         }
     }
 

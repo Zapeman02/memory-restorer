@@ -16,7 +16,7 @@ struct DownloadView: View {
             VStack(spacing: 0) {
                 if downloader.downloads.isEmpty { hint }
                 SnapchatBrowser(start: Self.start, host: $host, files: files).id(visit)
-                if !missing.isEmpty { downloadAll }
+                if !missing.isEmpty, !downloader.waitsForSpace || downloader.finished.isEmpty { downloadAll }
                 if !downloader.downloads.isEmpty { downloads }
             }
             .navigationTitle(host)
@@ -36,7 +36,11 @@ struct DownloadView: View {
 
     private var downloadAll: some View {
         let hasFailed = !downloader.failed.isEmpty
-        return Button(files.isTapping ? "Starting the downloads" : hasFailed ? "Download \(missing.count) again" : "Download all \(missing.count)") {
+        let title: LocalizedStringKey = if files.isTapping { "Starting the downloads" }
+            else if downloader.waitsForSpace { "Download the next \(missing.count)" }
+            else if hasFailed { "Download \(missing.count) again" }
+            else { "Download all \(missing.count)" }
+        return Button(title) {
             Task { await files.tapAll(except: here, reloads: hasFailed) { here.contains($0) } }
         }
         .buttonStyle(PrimaryButtonStyle())
