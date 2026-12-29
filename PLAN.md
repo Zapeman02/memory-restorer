@@ -122,7 +122,7 @@ Varje steg är klart först när dess kontroll går igenom.
 
 **Tillagt efter första testet**
 
-12. **Svajpa (klart):** höger behåller, vänster tar bort, med valfritt datumspann och ångra.
+12. **Svajpa (klart):** höger behåller, vänster tar bort, uppåt lägger i Kanske (ligger kvar i albumet), med valfritt datumspann och ångra.
 13. **Ta bort ZIP-filerna efter sparning (klart):** varnar för foton som inte är sparade. Osparade videor flyttas till appen först, en ZIP i taget. Allt under Borttagna försvinner.
 14. **Hoppa över foton och videor som redan finns i Bilder (klart):** jämför själva bildinnehållet, för videor längd och fem bildrutor. Har minnet mer info (plats, text, rätt datum, högre upplösning) sparas det, och den gamla kopian kan tas bort efteråt.
 15. **Senare: svajpa i hela Bilder.** Raderade foton hamnar i Senast borttagna.

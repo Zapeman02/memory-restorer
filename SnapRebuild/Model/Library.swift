@@ -32,6 +32,8 @@ final class Library {
     private(set) var sections: [MonthSection] = []
     private(set) var unsure: [Memory] = []
     private(set) var removed: [Memory] = []
+    /// Still in the album, but the user wants to decide later. Oldest first.
+    private(set) var maybe: [Memory] = []
     /// Set while looking for videos that were cut into pieces, between 0 and 1.
     private(set) var joinedShare: Double?
     /// Set while videos are moved into the app, between 0 and 1.
@@ -44,8 +46,11 @@ final class Library {
     private var splitVideos = Stored("splitVideos", default: SplitVideos())
     private var joining: Task<Void, Never>?
     private var edits = Stored<[String: Edit]>("edits", default: [:])
-    /// True for kept and false for removed. Memories not swiped yet are missing.
+    enum Decision { case keep, remove, maybe }
+
+    /// True for kept and false for removed. Memories not decided yet are missing.
     private var decisions = Stored<[String: Bool]>("decisions", default: [:])
+    private var postponed = Stored<Set<Memory.ID>>("postponed", default: [])
     /// Removed for good, so they stay away even if their ZIP is imported again.
     private var emptied = Stored<Set<Memory.ID>>("emptied", default: [])
     private var savedHistory = Stored<Data?>("history", default: nil)
@@ -177,13 +182,27 @@ final class Library {
             .filter { kind == nil || $0.kind == kind }
             // Pieces of the same video should not be swiped one by one.
             .filter { joinedShare == nil || $0.kind == .photo }
-            .filter { decisions.value[$0.id] == nil && $0.date >= start && $0.date <= end }
+            .filter { decision(on: $0) == nil && $0.date >= start && $0.date <= end }
             .sorted { ($0.date, $0.id) < ($1.date, $1.id) }
     }
 
     /// Nil forgets the decision. Call `arrange` when done, since it is too slow for every swipe.
-    func decide(_ memory: Memory, keep: Bool?) {
-        decisions.value[memory.id] = keep
+    func decide(_ memory: Memory, _ decision: Decision?) {
+        decisions.value[memory.id] = switch decision {
+        case .keep: true
+        case .remove: false
+        case .maybe, nil: nil
+        }
+        if decision == .maybe {
+            postponed.value.insert(memory.id)
+        } else if postponed.value.contains(memory.id) {
+            postponed.value.remove(memory.id)
+        }
+    }
+
+    func decision(on memory: Memory) -> Decision? {
+        if let isKept = decisions.value[memory.id] { return isKept ? .keep : .remove }
+        return postponed.value.contains(memory.id) ? .maybe : nil
     }
 
     /// Forgets the removed memories for good. Those inside a ZIP take up space there until the ZIP is deleted.
@@ -300,6 +319,7 @@ final class Library {
         let edited = splitVideos.value.apply(to: memories.filter { !emptied.value.contains($0.id) }).map(applyEdit)
         removed = edited.filter { decisions.value[$0.id] == false }.sorted { ($0.date, $0.id) > ($1.date, $1.id) }
         let current = edited.filter { decisions.value[$0.id] != false }
+        maybe = current.filter { decision(on: $0) == .maybe }.sorted { ($0.date, $0.id) < ($1.date, $1.id) }
         unsure = current.filter { !$0.issues.isEmpty }.sorted { ($0.date, $0.id) < ($1.date, $1.id) }
         let ascending = current.filter(\.issues.isEmpty).sorted { ($0.date, $0.id) < ($1.date, $1.id) }
         album = newestFirst ? ascending.reversed() : ascending

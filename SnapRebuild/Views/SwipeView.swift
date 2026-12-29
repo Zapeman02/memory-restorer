@@ -17,8 +17,9 @@ struct SwipeStartView: View {
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 20) {
-                Text("Swipe right to keep and left to remove. Removed photos are not saved.")
+                Text("Swipe right to keep, left to remove and up if you are not sure. Removed photos are not saved.")
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
                 Picker("Show", selection: $kind) {
                     Text("Everything").tag(MediaKind?.none)
                     Text("Only photos").tag(MediaKind?.some(.photo))
@@ -40,6 +41,11 @@ struct SwipeStartView: View {
                 }
                 .padding(16)
                 .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 16))
+                if !library.maybe.isEmpty {
+                    Button { deck = Deck(memories: library.maybe) } label: { maybeRow }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("open-maybe")
+                }
                 if !library.removed.isEmpty {
                     NavigationLink { RemovedView() } label: { RemovedStatistics(memories: library.removed, isLink: true) }
                         .buttonStyle(.plain)
@@ -69,6 +75,18 @@ struct SwipeStartView: View {
             start = bounds.lowerBound
             end = bounds.upperBound
         }
+    }
+
+    private var maybeRow: some View {
+        HStack {
+            Label("Maybe (\(library.maybe.count))", systemImage: "questionmark").font(.headline)
+            Spacer()
+            Text("Swipe again").foregroundStyle(.secondary)
+            Image(systemName: "chevron.right").font(.footnote.bold()).foregroundStyle(.secondary)
+        }
+        .padding(16)
+        .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 16))
+        .contentShape(.rect)
     }
 
     private var hasPhotos: Bool { !(library.album + library.unsure + library.removed).isEmpty }
@@ -117,7 +135,9 @@ struct SwipeView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var index = 0
     @State private var offset = CGSize.zero
-    @State private var choices: [Bool] = []
+    @State private var choices: [Library.Decision] = []
+    /// What each memory had before, so that undo puts it back where it was.
+    @State private var earlier: [Library.Decision?] = []
 
     private static let threshold = 110.0
 
@@ -157,8 +177,9 @@ struct SwipeView: View {
             DragGesture()
                 .onChanged { offset = $0.translation }
                 .onEnded { value in
-                    if abs(value.translation.width) > Self.threshold || abs(value.predictedEndTranslation.width) > 300 {
-                        choose(keep: value.translation.width > 0)
+                    if let decision = decision(for: value.translation),
+                       distance(of: value.translation) > Self.threshold || distance(of: value.predictedEndTranslation) > 300 {
+                        choose(decision)
                     } else {
                         withAnimation(.spring) { offset = .zero }
                     }
@@ -167,8 +188,9 @@ struct SwipeView: View {
         .accessibilityElement()
         .accessibilityIdentifier("card")
         .accessibilityLabel(Text(memories[index].date, format: .dateTime.day().month(.wide).year()))
-        .accessibilityAction(named: "Keep") { choose(keep: true) }
-        .accessibilityAction(named: "Remove") { choose(keep: false) }
+        .accessibilityAction(named: "Keep") { choose(.keep) }
+        .accessibilityAction(named: "Remove") { choose(.remove) }
+        .accessibilityAction(named: "Maybe") { choose(.maybe) }
     }
 
     private func stacked(_ memory: Memory) -> some View {
@@ -206,20 +228,28 @@ struct SwipeView: View {
     }
 
     /// How far the top card is towards a decision, between 0 and 1.
-    private var pull: Double { min(abs(offset.width) / Self.threshold, 1) }
+    private var pull: Double { decision(for: offset) == nil ? 0 : min(distance(of: offset) / Self.threshold, 1) }
     private var isDecided: Bool { pull == 1 }
 
+    /// Up means maybe, and only when the drag is more up than sideways. Down means nothing.
+    private func decision(for drag: CGSize) -> Library.Decision? {
+        if abs(drag.width) >= abs(drag.height) { return drag.width > 0 ? .keep : .remove }
+        return drag.height < 0 ? .maybe : nil
+    }
+
+    private func distance(of drag: CGSize) -> Double { max(abs(drag.width), abs(drag.height)) }
+
     private var stamp: some View {
-        let keep = offset.width > 0
+        let decision = decision(for: offset) ?? .maybe
         return ZStack {
-            RoundedRectangle(cornerRadius: 24).fill((keep ? Color.green : .red).opacity(pull * 0.35))
-            Image(systemName: keep ? "checkmark" : "xmark")
+            RoundedRectangle(cornerRadius: 24).fill(decision.color.opacity(pull * 0.35))
+            Image(systemName: decision.symbol)
                 .font(.system(size: 64, weight: .heavy))
                 .foregroundStyle(.white)
                 .frame(width: 128, height: 128)
-                .background(keep ? .green : .red, in: .circle)
+                .background(decision.color, in: .circle)
                 .scaleEffect(isDecided ? 1.15 : 0.5 + pull * 0.4)
-                .rotationEffect(.degrees(isDecided ? 0 : keep ? -25 : 25))
+                .rotationEffect(.degrees(isDecided || decision == .maybe ? 0 : decision == .keep ? -25 : 25))
                 .opacity(pull)
                 .animation(.spring(duration: 0.3, bounce: 0.55), value: isDecided)
         }
@@ -227,11 +257,17 @@ struct SwipeView: View {
     }
 
     private var controls: some View {
-        HStack(spacing: 36) {
-            control("Remove", "xmark", .red) { choose(keep: false) }
+        HStack(spacing: 20) {
+            control("Remove", Library.Decision.remove) { choose(.remove) }
             control("Undo", "arrow.uturn.backward", .secondary, action: undo).disabled(choices.isEmpty)
-            control("Keep", "checkmark", .green) { choose(keep: true) }
+            control("Maybe", Library.Decision.maybe) { choose(.maybe) }
+            control("Keep", Library.Decision.keep) { choose(.keep) }
         }
+    }
+
+    private func control(_ title: LocalizedStringKey, _ decision: Library.Decision,
+                         action: @escaping () -> Void) -> some View {
+        control(title, decision.symbol, decision.color, action: action)
     }
 
     private func control(_ title: LocalizedStringKey, _ symbol: String, _ color: Color,
@@ -249,20 +285,26 @@ struct SwipeView: View {
             Spacer()
             Image(systemName: "checkmark.circle.fill").font(.system(size: 72)).foregroundStyle(.black, Color.brand)
             Text("All done").font(.title.bold())
-            Text("\(choices.count { $0 }) kept, \(choices.count { !$0 }) removed").foregroundStyle(.secondary)
-            RemovedStatistics(memories: zip(memories, choices).filter { !$0.1 }.map(\.0))
+            Text("\(choices.count { $0 == .keep }) kept, \(choices.count { $0 == .remove }) removed, \(choices.count { $0 == .maybe }) maybe")
+                .foregroundStyle(.secondary)
+            RemovedStatistics(memories: zip(memories, choices).filter { $0.1 == .remove }.map(\.0))
             Spacer()
             Button("Undo last") { undo() }.buttonStyle(SecondaryButtonStyle())
             Button("Done") { dismiss() }.buttonStyle(PrimaryButtonStyle())
         }
     }
 
-    private func choose(keep: Bool) {
+    private func choose(_ decision: Library.Decision) {
         guard index < memories.count, choices.count == index else { return }
-        library.decide(memories[index], keep: keep)
-        choices.append(keep)
+        earlier.append(library.decision(on: memories[index]))
+        library.decide(memories[index], decision)
+        choices.append(decision)
         withAnimation(.easeIn(duration: 0.2)) {
-            offset = CGSize(width: keep ? 700 : -700, height: offset.height)
+            offset = switch decision {
+            case .keep: CGSize(width: 700, height: offset.height)
+            case .remove: CGSize(width: -700, height: offset.height)
+            case .maybe: CGSize(width: offset.width, height: -1100)
+            }
         } completion: {
             index += 1
             offset = .zero
@@ -273,7 +315,25 @@ struct SwipeView: View {
         guard choices.count == index, index > 0 else { return }
         index -= 1
         choices.removeLast()
-        library.decide(memories[index], keep: nil)
+        library.decide(memories[index], earlier.removeLast())
+    }
+}
+
+private extension Library.Decision {
+    var symbol: String {
+        switch self {
+        case .keep: "checkmark"
+        case .remove: "xmark"
+        case .maybe: "questionmark"
+        }
+    }
+
+    var color: Color {
+        switch self {
+        case .keep: .green
+        case .remove: .red
+        case .maybe: .orange
+        }
     }
 }
 

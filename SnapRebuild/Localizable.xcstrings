@@ -111,12 +111,12 @@
         }
       }
     },
-    "%lld kept, %lld removed": {
+    "%lld kept, %lld removed, %lld maybe": {
       "localizations": {
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld behållna, %2$lld borttagna"
+            "value": "%1$lld behållna, %2$lld borttagna, %3$lld kanske"
           }
         }
       }
@@ -1291,6 +1291,26 @@
         }
       }
     },
+    "Maybe": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanske"
+          }
+        }
+      }
+    },
+    "Maybe (%lld)": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanske (%lld)"
+          }
+        }
+      }
+    },
     "More": {
       "localizations": {
         "sv": {
@@ -1983,6 +2003,16 @@
         }
       }
     },
+    "Swipe again": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svajpa igen"
+          }
+        }
+      }
+    },
     "Swipe left to remove a ZIP from the app. Those in Files stay there.": {
       "localizations": {
         "sv": {
@@ -1993,12 +2023,12 @@
         }
       }
     },
-    "Swipe right to keep and left to remove. Removed photos are not saved.": {
+    "Swipe right to keep, left to remove and up if you are not sure. Removed photos are not saved.": {
       "localizations": {
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Svajpa åt höger för att behålla och åt vänster för att ta bort. Borttagna foton sparas inte."
+            "value": "Svajpa åt höger för att behålla, åt vänster för att ta bort och uppåt om du är osäker. Borttagna foton sparas inte."
           }
         }
       }
