@@ -1,0 +1,332 @@
+import XCTest
+
+@MainActor
+final class SnapRebuildUITests: XCTestCase {
+    private static let output = URL(filePath: #filePath).deletingLastPathComponent()
+        .appending(path: "../testdata/out").standardizedFileURL
+
+    override func setUp() async throws {
+        continueAfterFailure = false
+    }
+
+    func testRebuildBrowseFillInAndSave() throws {
+        let app = launch(export: "small")
+        capture("summary")
+        app.buttons["Show my memories"].tap()
+
+        let memories = app.buttons.matching(identifier: "memory")
+        XCTAssertTrue(memories.firstMatch.waitForExistence(timeout: 5))
+        sleep(1)
+        capture("album")
+
+        memories.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout: 5))
+        sleep(1)
+        capture("viewer")
+        app.swipeLeft()
+        XCTAssertTrue(app.staticTexts["October 10, 2024"].waitForExistence(timeout: 5))
+        app.buttons["Save"].firstMatch.tap()
+        allowPhotoAccess()
+        XCTAssertTrue(app.buttons["Saved"].waitForExistence(timeout: 10))
+        app.buttons["Delete"].firstMatch.tap()
+        // A video from the same second comes next, and it is not saved.
+        XCTAssertTrue(app.buttons["Saved"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["October 10, 2024"].exists)
+        app.swipeDown(velocity: .fast)
+        XCTAssertTrue(app.buttons["Close"].waitForNonExistence(timeout: 5))
+
+        app.tabBars.buttons["Unsure"].tap()
+        let unsure = app.buttons.matching(identifier: "unsure")
+        XCTAssertTrue(unsure.firstMatch.waitForExistence(timeout: 5))
+        let count = unsure.count
+        XCTAssertEqual(count, 6)
+        sleep(1)
+        capture("unsure")
+        unsure.firstMatch.tap()
+        XCTAssertTrue(app.buttons["Looks good, add to the album"].waitForExistence(timeout: 5))
+        sleep(2)
+        capture("fill-in")
+        app.buttons["Looks good, add to the album"].tap()
+        XCTAssertTrue(app.buttons["Looks good, add to the album"].waitForNonExistence(timeout: 5))
+        XCTAssertEqual(unsure.count, count - 1)
+
+        app.tabBars.buttons["Album"].tap()
+        app.buttons["Save"].tap()
+        sleep(1)
+        capture("save")
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'ZIP files'")).firstMatch.tap()
+        app.buttons["Everything"].tap()
+        sleep(1)
+        capture("save-everything")
+        app.buttons["Only Snapchat"].tap()
+        app.buttons["Choose a folder and start"].tap()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label ENDSWITH 'ready'")).firstMatch.waitForExistence(timeout: 20))
+        capture("saved")
+    }
+
+    /// Also grants photo access, which the saver tests in SnapRebuildTests rely on.
+    func testSavingToPhotosTwiceSkipsEverything() throws {
+        let app = launch(export: "small")
+        app.buttons["Show my memories"].tap()
+        for round in 1...2 {
+            app.buttons["Save"].tap()
+            app.buttons["Save to Photos"].tap()
+            if round == 1 { allowPhotoAccess() }
+            XCTAssertTrue(app.buttons["Open Photos"].waitForExistence(timeout: 30))
+            let notNow = app.alerts.buttons["Not now"]
+            if notNow.waitForExistence(timeout: 2) { notNow.tap() }
+            if round == 2 {
+                XCTAssertTrue(app.staticTexts["0 memories added to Photos"].exists)
+                capture("saved-again")
+            }
+            app.buttons["Close"].tap()
+        }
+    }
+
+    private func allowPhotoAccess() {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let labels = ["Allow Full Access", "Tillåt full åtkomst"]
+        let button = springboard.buttons.matching(NSPredicate(format: "label IN %@", labels)).firstMatch
+        if button.waitForExistence(timeout: 5) { button.tap() }
+    }
+
+    func testSwipingRemovesPhotosFromTheAlbum() throws {
+        let app = launch(export: "small")
+        app.buttons["Show my memories"].tap()
+        app.tabBars.buttons["Swipe"].tap()
+        XCTAssertTrue(app.staticTexts["19 left to swipe"].waitForExistence(timeout: 5))
+        sleep(1)
+        capture("swipe-start")
+        app.buttons["Start"].tap()
+
+        let card = app.descendants(matching: .any)["card"].firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+        sleep(1)
+        capture("swipe")
+        card.swipeLeft()
+        XCTAssertTrue(app.staticTexts["2 of 19"].waitForExistence(timeout: 5))
+        card.swipeRight()
+        XCTAssertTrue(app.staticTexts["3 of 19"].waitForExistence(timeout: 5))
+        app.buttons["Remove"].tap()
+        XCTAssertTrue(app.staticTexts["4 of 19"].waitForExistence(timeout: 5))
+        app.buttons["Undo"].tap()
+        XCTAssertTrue(app.staticTexts["3 of 19"].waitForExistence(timeout: 5))
+        app.buttons["Close"].tap()
+
+        XCTAssertTrue(app.staticTexts["17 left to swipe"].waitForExistence(timeout: 5))
+        app.buttons["open-removed"].tap()
+        app.buttons["removed"].firstMatch.tap()
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+        card.swipeRight()
+        app.buttons["Done"].tap()
+        XCTAssertTrue(app.buttons["removed"].firstMatch.waitForNonExistence(timeout: 5))
+    }
+
+    func testDraggingSelectsAndDeletes() throws {
+        let app = launch(export: "large")
+        app.buttons["Show my memories"].tap()
+        app.buttons["Select"].tap()
+        let memories = app.buttons.matching(identifier: "memory")
+        // The first month has one photo, so photos 1 to 3 form the next row and 4 to 6 the one below.
+        let start = memories.element(boundBy: 1).coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5))
+        let end = memories.element(boundBy: 5).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        let corner = memories.element(boundBy: 2).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        start.press(forDuration: 0.05, thenDragTo: corner)
+        XCTAssertTrue(app.staticTexts["2 selected"].waitForExistence(timeout: 5))
+        corner.press(forDuration: 0.05, thenDragTo: memories.element(boundBy: 3).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)))
+        XCTAssertTrue(app.staticTexts["3 selected"].waitForExistence(timeout: 5))
+        memories.element(boundBy: 4).coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).press(forDuration: 0.05, thenDragTo: end)
+        XCTAssertTrue(app.staticTexts["5 selected"].waitForExistence(timeout: 5))
+        capture("selecting")
+
+        app.buttons["Delete"].firstMatch.tap()
+        sleep(1)
+        capture("delete-photos")
+        app.alerts.buttons["Delete"].tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Select"].waitForExistence(timeout: 5))
+        app.tabBars.buttons["Swipe"].tap()
+        XCTAssertTrue(app.buttons["open-removed"].waitForExistence(timeout: 5))
+
+        app.buttons["open-removed"].tap()
+        XCTAssertTrue(app.buttons["removed"].firstMatch.waitForExistence(timeout: 5))
+        app.buttons["Empty"].tap()
+        XCTAssertTrue(app.alerts.buttons["Delete"].waitForExistence(timeout: 5))
+        capture("empty-removed")
+        app.alerts.buttons["Delete"].tap()
+        XCTAssertTrue(app.staticTexts["Nothing removed"].waitForExistence(timeout: 5))
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.buttons["open-removed"].waitForNonExistence(timeout: 5))
+    }
+
+    func testDeletingZipsAfterSaving() throws {
+        let files = FileManager.default
+        let folder = Self.output.appending(path: "deletable")
+        try? files.removeItem(at: folder)
+        try files.copyItem(at: Self.output.appending(path: "fresh"), to: folder)
+
+        let app = launch(export: "deletable")
+        app.buttons["Show my memories"].tap()
+        // Only one photo is saved, so every video has to be moved.
+        app.buttons["Select"].tap()
+        app.buttons.matching(identifier: "memory").element(boundBy: 0)
+            .coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        XCTAssertTrue(app.staticTexts["1 selected"].waitForExistence(timeout: 5))
+        app.buttons["Save"].tap()
+        app.buttons["Save to Photos"].tap()
+        allowPhotoAccess()
+        let delete = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Free up'")).firstMatch
+        XCTAssertTrue(delete.waitForExistence(timeout: 30))
+        sleep(1)
+        capture("delete-zips")
+        if !app.alerts.firstMatch.exists { delete.tap() }
+        app.alerts.buttons["Delete"].tap()
+        XCTAssertTrue(app.tabBars.buttons["Unsure"].waitForExistence(timeout: 10))
+        let left = try files.contentsOfDirectory(atPath: folder.path).filter { $0.hasSuffix(".zip") }
+        XCTAssertEqual(left, [])
+
+        XCTAssertTrue(app.tabBars.buttons["Album"].exists)
+        let memories = app.buttons.matching(identifier: "memory")
+        XCTAssertTrue(memories.firstMatch.waitForExistence(timeout: 5))
+        sleep(1)
+        capture("after-deleting")
+        memories.firstMatch.tap()
+        XCTAssertTrue(app.sliders.firstMatch.waitForExistence(timeout: 10), "The moved video plays")
+        sleep(1)
+        capture("moved-video")
+    }
+
+    func testMovingZipsIntoTheApp() throws {
+        let files = FileManager.default
+        let folder = Self.output.appending(path: "movable")
+        try? files.removeItem(at: folder)
+        try files.copyItem(at: Self.output.appending(path: "small"), to: folder)
+
+        let app = launch(export: "movable", keepsZips: false)
+        capture("move-zips")
+        app.alerts.buttons["Yes, delete from Files"].tap()
+        let memories = app.buttons.matching(identifier: "memory")
+        XCTAssertTrue(memories.firstMatch.waitForExistence(timeout: 20))
+        XCTAssertEqual(try files.contentsOfDirectory(atPath: folder.path).filter { $0.hasSuffix(".zip") }, [])
+        XCTAssertFalse(app.alerts.firstMatch.exists)
+
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        XCTAssertTrue(memories.firstMatch.waitForExistence(timeout: 20), "The ZIPs are found again after a restart")
+        app.buttons["More"].tap()
+        app.buttons["Imported ZIP files"].tap()
+        XCTAssertTrue(app.staticTexts["In the app"].firstMatch.waitForExistence(timeout: 5))
+        sleep(1)
+        capture("moved-zips")
+    }
+
+    func testSplitVideos() throws {
+        let app = launch(export: "split")
+        app.buttons["Show my memories"].tap()
+        let memories = app.buttons.matching(identifier: "memory")
+        XCTAssertTrue(app.staticTexts["Joining split videos"].waitForNonExistence(timeout: 60))
+        XCTAssertEqual(memories.count, 3, "One joined and two separate")
+        sleep(1)
+        capture("split-album")
+        memories.element(boundBy: 2).tap()
+        let position = app.sliders.firstMatch
+        XCTAssertTrue(position.waitForExistence(timeout: 20))
+        sleep(2)
+        capture("split-viewer")
+        app.buttons["Close"].tap()
+
+        app.tabBars.buttons["Unsure"].tap()
+        app.buttons["Videos (1)"].tap()
+        app.buttons["unsure"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Join in this order"].waitForExistence(timeout: 5))
+        sleep(3)
+        capture("split-order")
+        app.buttons["Join in this order"].tap()
+        XCTAssertTrue(app.buttons["Videos (0)"].waitForExistence(timeout: 5))
+        app.tabBars.buttons["Album"].tap()
+        XCTAssertEqual(memories.count, 4)
+
+        app.tabBars.buttons["Swipe"].tap()
+        app.buttons["Only videos"].tap()
+        XCTAssertTrue(app.staticTexts["4 left to swipe"].waitForExistence(timeout: 5))
+        app.buttons["Start"].tap()
+        sleep(3)
+        capture("split-swipe")
+        for _ in 1...4 {
+            app.buttons["Remove"].tap()
+            usleep(700_000)
+        }
+        capture("split-statistics")
+        app.buttons["Done"].tap()
+        app.tabBars.buttons["Album"].tap()
+        XCTAssertEqual(memories.count, 0)
+    }
+
+    func testTimelineReachesTheOldestPhoto() throws {
+        let app = launch(export: "large")
+        app.buttons["Show my memories"].tap()
+        let timeline = app.descendants(matching: .any)["timeline"].firstMatch
+        XCTAssertTrue(timeline.waitForExistence(timeout: 5))
+        sleep(1)
+        capture("large-top")
+        let start = timeline.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.5))
+        start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: 300)),
+                    withVelocity: .slow, thenHoldForDuration: 2)
+        sleep(1)
+        capture("large-middle")
+        timeline.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.5))
+            .press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: 900)))
+        sleep(2)
+        capture("large-bottom")
+        XCTAssertTrue((timeline.value as? String)?.contains("2016") == true, "\(timeline.value ?? "")")
+    }
+
+    func testSavingLargeExportAsZip() throws {
+        let app = launch(export: "large")
+        app.buttons["Show my memories"].tap()
+        app.buttons["Save"].tap()
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'ZIP files'")).firstMatch.tap()
+        app.buttons["Choose a folder and start"].tap()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label ENDSWITH 'ready'")).firstMatch.waitForExistence(timeout: 300))
+        capture("large-saved")
+    }
+
+    func testGuide() throws {
+        let app = launch(export: nil)
+        capture("start")
+        app.buttons["How to get your files"].tap()
+        for step in 1...6 {
+            XCTAssertTrue(app.staticTexts["Step \(step) of 6"].waitForExistence(timeout: 5))
+            sleep(1)
+            capture("guide-\(step)")
+            app.buttons[step == 6 ? "Done" : "Next"].tap()
+        }
+        XCTAssertTrue(app.buttons["Add ZIP files"].waitForExistence(timeout: 5))
+    }
+
+    private func launch(export: String?, keepsZips: Bool = true) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-resetStorage", "YES",
+                               "-backupFolder", Self.output.appending(path: "backup").path]
+        if let export { app.launchArguments += ["-export", Self.output.appending(path: export).path] }
+        let backup = Self.output.appending(path: "backup")
+        try? FileManager.default.removeItem(at: backup)
+        try? FileManager.default.createDirectory(at: backup, withIntermediateDirectories: true)
+        app.launch()
+        if export != nil {
+            XCTAssertTrue(app.alerts.buttons["No, keep them in Files"].waitForExistence(timeout: 20))
+            if keepsZips {
+                app.alerts.buttons["No, keep them in Files"].tap()
+                XCTAssertTrue(app.alerts.firstMatch.waitForNonExistence(timeout: 5))
+            }
+        }
+        return app
+    }
+
+    private func capture(_ name: String) {
+        let folder = Self.output.appending(path: "screens")
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: folder.appending(path: "\(name).png"))
+    }
+}

@@ -1,0 +1,97 @@
+import SwiftUI
+
+struct GuideView: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var step = 0
+
+    private static let lastStep = 5
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 16) {
+                TabView(selection: $step) {
+                    page(0, "Log in to Snapchat", "Open accounts.snapchat.com, log in and choose My Data.") {
+                        symbol("person.crop.circle")
+                        if let url = URL(string: "https://accounts.snapchat.com") {
+                            Link("Open accounts.snapchat.com", destination: url).buttonStyle(SecondaryButtonStyle())
+                        }
+                    }
+                    page(1, "Turn on Memories", "It is the only one you need. Dates and places are included.") {
+                        switchRow("Export your Memories", isOn: true)
+                        switchRow("Export JSON files", isOn: false)
+                        switchRow("User information", isOn: false)
+                    }
+                    page(2, "Include every year", "Leave the date range off, check your email address and submit.") {
+                        switchRow("Export data from a specific date range?", isOn: false)
+                        Text("Submit")
+                            .font(.headline)
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 24)
+                            .padding(.vertical, 12)
+                            .background(.blue, in: .capsule)
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                    }
+                    page(3, "Wait for the email", "It can take hours or days. You can follow it on the same page, under Your exports.") {
+                        symbol("envelope.badge")
+                    }
+                    page(4, "Download every ZIP", "Save all of them in Files. Do not unzip them, since that can destroy the dates.") {
+                        file("mydata.zip")
+                        file("mydata-2.zip")
+                        file("mydata-3.zip")
+                    }
+                    page(5, "Choose the ZIPs here", "Select all of them, or add more later. Begin with the one without a number at the end if you take one at a time.") {
+                        symbol("checkmark.circle")
+                    }
+                }
+                .tabViewStyle(.page(indexDisplayMode: .never))
+                Text("Step \(step + 1) of \(Self.lastStep + 1)").font(.subheadline).foregroundStyle(.secondary)
+                Button(step == Self.lastStep ? "Done" : "Next") {
+                    if step == Self.lastStep { dismiss() } else { withAnimation { step += 1 } }
+                }
+                .buttonStyle(PrimaryButtonStyle())
+                .padding(.horizontal, 24)
+            }
+            .padding(.bottom, 24)
+            .navigationTitle("Get your files")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
+        }
+    }
+
+    private func page(_ tag: Int, _ title: LocalizedStringKey, _ text: LocalizedStringKey,
+                      @ViewBuilder illustration: () -> some View) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(title).font(.largeTitle.bold())
+                Text(text).font(.title3).foregroundStyle(.secondary)
+                VStack(spacing: 12, content: illustration).padding(.top, 20)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(24)
+        }
+        .tag(tag)
+    }
+
+    private func symbol(_ name: String) -> some View {
+        Image(systemName: name)
+            .font(.system(size: 80))
+            .frame(maxWidth: .infinity, minHeight: 200)
+            .accessibilityHidden(true)
+    }
+
+    private func switchRow(_ title: LocalizedStringKey, isOn: Bool) -> some View {
+        Toggle(title, isOn: .constant(isOn))
+            .tint(.green)
+            .allowsHitTesting(false)
+            .padding(16)
+            .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 14))
+            .opacity(isOn ? 1 : 0.6)
+    }
+
+    private func file(_ name: String) -> some View {
+        Label { Text(verbatim: name) } icon: { Image(systemName: "doc.zipper") }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(16)
+            .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 14))
+    }
+}
