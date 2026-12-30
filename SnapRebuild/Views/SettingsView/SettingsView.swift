@@ -28,7 +28,7 @@ struct SettingsView: View {
                 Section {
                     row("See what takes up space", "chart.bar.fill", action: openStorage)
                 } footer: {
-                    Text("If only Settings opens, go to General and iPhone Storage.")
+                    Text("General → iPhone Storage")
                 }
                 Section {
                     row("Language, notifications and Photos access", "gearshape") {
@@ -53,9 +53,9 @@ struct SettingsView: View {
         }
     }
 
-    /// Apple has no public link to the page, so it may stop at the start of Settings.
+    /// Only the start of Settings, since iOS does not let apps open a certain page.
     private func openStorage() {
-        guard let page = URL(string: "App-prefs:General&path=STORAGE_MGMT"), let settings = URL(string: UIApplication.openSettingsURLString) else { return }
+        guard let page = URL(string: "App-prefs:"), let settings = URL(string: UIApplication.openSettingsURLString) else { return }
         openURL(page) { isOpened in if !isOpened { openURL(settings) } }
     }
 
