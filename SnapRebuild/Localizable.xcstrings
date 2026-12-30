@@ -1451,6 +1451,16 @@
         }
       }
     },
+    "Keep all" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behåll alla"
+          }
+        }
+      }
+    },
     "Keep all as separate videos" : {
       "localizations" : {
         "sv" : {
@@ -1671,22 +1681,12 @@
         }
       }
     },
-    "Mark the left one" : {
+    "Mark photo %lld" : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Markera det vänstra"
-          }
-        }
-      }
-    },
-    "Mark the right one" : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Markera det högra"
+            "value" : "Markera foto %lld"
           }
         }
       }
@@ -2301,6 +2301,16 @@
         }
       }
     },
+    "Remove all" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta bort alla"
+          }
+        }
+      }
+    },
     "Remove both" : {
       "localizations" : {
         "sv" : {
@@ -2327,6 +2337,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ta bort den andra"
+          }
+        }
+      }
+    },
+    "Remove the others" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta bort de andra"
           }
         }
       }
@@ -2825,6 +2845,16 @@
         }
       }
     },
+    "Tap the photos you want to keep." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck på de foton du vill behålla."
+          }
+        }
+      }
+    },
     "The download stopped. Try again." : {
       "localizations" : {
         "sv" : {
@@ -2861,6 +2891,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Det markerade fotot behålls."
+          }
+        }
+      }
+    },
+    "The marked photos are kept." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De markerade fotona behålls."
           }
         }
       }

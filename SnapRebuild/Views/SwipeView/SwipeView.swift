@@ -5,8 +5,8 @@ struct SwipeView<Source: SwipeSource>: View {
     let source: Source
     /// Why each photo is suggested.
     let suggestions: [String: PhotoSuggestion]
-    /// The photos that others are compared with.
-    let better: [String: Source.Item]
+    /// Similar photos that share a card, by the id of the first. The one that is probably best is last.
+    let groups: [String: [Source.Item]]
     /// Fixed when the view opens, so the deck does not change while swiping.
     @State private var items: [Source.Item]
     @Environment(\.dismiss) private var dismiss
@@ -14,8 +14,8 @@ struct SwipeView<Source: SwipeSource>: View {
     @State private var offset = CGSize.zero
     @State private var steps: [Step] = []
     @State private var isLeaving = false
-    /// The one to keep in a pair.
-    @State private var marked: Source.Item.ID?
+    /// The ones to keep in a group.
+    @State private var marked: Set<Source.Item.ID> = []
 
     private let threshold = 110.0
 
@@ -26,10 +26,10 @@ struct SwipeView<Source: SwipeSource>: View {
     }
 
     init(source: Source, items: [Source.Item], first: Source.Item? = nil, suggestions: [String: PhotoSuggestion] = [:],
-         better: [String: Source.Item] = [:]) {
+         groups: [String: [Source.Item]] = [:]) {
         self.source = source
         self.suggestions = suggestions
-        self.better = better
+        self.groups = groups
         let start = items.firstIndex { $0.id == first?.id } ?? 0
         _items = State(initialValue: Array(items[start...] + items[..<start]))
     }
@@ -39,8 +39,8 @@ struct SwipeView<Source: SwipeSource>: View {
             VStack(spacing: 20) {
                 if index < items.count {
                     cards
-                    if other(than: items[index]) != nil {
-                        Text(marked == nil ? "Tap a photo to mark it as the one to keep." : "The marked photo is kept.")
+                    if let group = groups[items[index].id] {
+                        Text(hint(for: group))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
@@ -84,9 +84,10 @@ struct SwipeView<Source: SwipeSource>: View {
         .accessibilityLabel(Text(items[index].date, format: .dateTime.day().month(.wide).year()))
         .accessibilityValue(suggestions[items[index].id].map { Text($0.flaw.title) } ?? Text(verbatim: ""))
         .accessibilityActions {
-            if let other = other(than: items[index]) {
-                Button("Mark the left one") { mark(items[index]) }
-                Button("Mark the right one") { mark(other) }
+            if let group = groups[items[index].id] {
+                ForEach(Array(group.enumerated()), id: \.element.id) { place, item in
+                    Button("Mark photo \(place + 1)") { mark(item, in: group) }
+                }
             }
         }
         .accessibilityAction(named: "Keep") { choose(.keep) }
@@ -111,7 +112,7 @@ struct SwipeView<Source: SwipeSource>: View {
     private func card(_ item: Source.Item, isTop: Bool) -> some View {
         Color(.secondarySystemBackground)
             .overlay {
-                if let other = other(than: item) { pair(item, other) } else { source.card(item, isActive: isTop) }
+                if let group = groups[item.id] { grid(group) } else { source.card(item, isActive: isTop) }
             }
             .overlay(alignment: .bottomLeading) {
                 Text(item.date, format: .dateTime.day().month(.wide).year())
@@ -134,26 +135,23 @@ struct SwipeView<Source: SwipeSource>: View {
             .clipShape(.rect(cornerRadius: 24))
     }
 
-    /// The one it is compared with, unless that one has been removed.
-    private func other(than item: Source.Item) -> Source.Item? {
-        guard let id = suggestions[item.id]?.better, let other = better[id], source.decision(on: other) != .remove else { return nil }
-        return other
-    }
-
-    /// The one that is probably worse is to the left.
-    private func pair(_ item: Source.Item, _ other: Source.Item) -> some View {
-        HStack(spacing: 4) {
-            half(item)
-            half(other)
+    private func grid(_ group: [Source.Item]) -> some View {
+        let columns = group.count > 4 ? 3 : 2
+        return VStack(spacing: 4) {
+            ForEach(Array(stride(from: 0, to: group.count, by: columns)), id: \.self) { start in
+                HStack(spacing: 4) {
+                    ForEach(group[start..<min(start + columns, group.count)]) { tile($0, in: group) }
+                }
+            }
         }
     }
 
-    private func half(_ item: Source.Item) -> some View {
-        let isMarked = marked == item.id
+    private func tile(_ item: Source.Item, in group: [Source.Item]) -> some View {
+        let isMarked = marked.contains(item.id)
         return Color.clear
             .overlay { source.card(item, isActive: false).allowsHitTesting(false) }
             .clipped()
-            .opacity(marked == nil || isMarked ? 1 : 0.35)
+            .opacity(marked.isEmpty || isMarked ? 1 : 0.35)
             .overlay {
                 if isMarked { Rectangle().strokeBorder(Decision.keep.color, lineWidth: 6) }
             }
@@ -163,18 +161,32 @@ struct SwipeView<Source: SwipeSource>: View {
                 }
             }
             .contentShape(.rect)
-            .onTapGesture { mark(item) }
+            .onTapGesture { mark(item, in: group) }
     }
 
-    private func mark(_ item: Source.Item) {
-        withAnimation(.easeOut(duration: 0.15)) { marked = marked == item.id ? nil : item.id }
+    /// Only one can be marked in a pair, since marking both is the same as keeping both.
+    private func mark(_ item: Source.Item, in group: [Source.Item]) {
+        withAnimation(.easeOut(duration: 0.15)) {
+            if marked.contains(item.id) {
+                marked.remove(item.id)
+            } else {
+                marked = group.count == 2 ? [item.id] : marked.union([item.id])
+            }
+        }
+    }
+
+    private func hint(for group: [Source.Item]) -> LocalizedStringKey {
+        if group.count == 2 { return marked.isEmpty ? "Tap a photo to mark it as the one to keep." : "The marked photo is kept." }
+        return marked.isEmpty ? "Tap the photos you want to keep." : "The marked photos are kept."
     }
 
     private func title(of decision: Decision) -> LocalizedStringKey {
-        let isPair = index < items.count && other(than: items[index]) != nil
+        let count = index < items.count ? groups[items[index].id]?.count ?? 1 : 1
         return switch decision {
-        case .keep: isPair ? "Keep both" : "Keep"
-        case .remove: !isPair ? "Remove" : marked == nil ? "Remove both" : "Remove the other"
+        case .keep: count == 1 ? "Keep" : count == 2 ? "Keep both" : "Keep all"
+        case .remove where count == 1: "Remove"
+        case .remove where marked.isEmpty: count == 2 ? "Remove both" : "Remove all"
+        case .remove: count == 2 ? "Remove the other" : "Remove the others"
         case .maybe: "Maybe"
         }
     }
@@ -201,7 +213,7 @@ struct SwipeView<Source: SwipeSource>: View {
                     .foregroundStyle(.white)
                     .frame(width: 128, height: 128)
                     .background(decision.color, in: .circle)
-                if index < items.count, other(than: items[index]) != nil {
+                if index < items.count, groups[items[index].id] != nil {
                     Text(title(of: decision))
                         .font(.headline)
                         .foregroundStyle(.white)
@@ -269,8 +281,10 @@ struct SwipeView<Source: SwipeSource>: View {
     private func choose(_ decision: Decision) {
         guard index < items.count else { return }
         let item = items[index]
-        guard decision != .maybe, let other = other(than: item) else { return decide([(item, decision)], leaving: decision) }
-        decide([item, other].map { ($0, $0.id == marked ? .keep : decision) }, leaving: decision)
+        guard let group = groups[item.id] else { return decide([(item, decision)], leaving: decision) }
+        // The best one is not a maybe only because others are like it.
+        let changed = decision == .maybe ? group.dropLast() : group[...]
+        decide(changed.map { ($0, decision == .remove && marked.contains($0.id) ? .keep : decision) }, leaving: decision)
     }
 
     private func decide(_ changes: [(item: Source.Item, decision: Decision)], leaving direction: Decision) {
@@ -284,14 +298,10 @@ struct SwipeView<Source: SwipeSource>: View {
             case .maybe: CGSize(width: offset.width, height: -1100)
             }
         } completion: {
-            // Not until the card is gone, since the pair on it depends on the decisions.
             for change in changes { source.decide(change.item, change.decision) }
             index += 1
-            // The other one in a pair may come later, but it is already decided.
-            let decided = Set(steps.flatMap(\.changes).map(\.item.id))
-            while index < items.count, decided.contains(items[index].id) { index += 1 }
             offset = .zero
-            marked = nil
+            marked = []
             isLeaving = false
         }
     }
@@ -299,7 +309,7 @@ struct SwipeView<Source: SwipeSource>: View {
     private func undo() {
         guard !isLeaving, let step = steps.popLast() else { return }
         index = step.index
-        marked = nil
+        marked = []
         for change in step.changes { source.decide(change.item, change.earlier) }
     }
 }
