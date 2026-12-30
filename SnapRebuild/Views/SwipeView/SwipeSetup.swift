@@ -17,8 +17,11 @@ struct SwipeSetup<Source: SwipeSource, Removed: View>: View {
         let id = UUID()
         let items: [Source.Item]
         var suggestions: [String: PhotoSuggestion] = [:]
-        var better: [String: Source.Item] = [:]
+        var groups: [String: [Source.Item]] = [:]
     }
+
+    /// How many photos there is room for on one card.
+    private let maxGroup = 6
 
     var body: some View {
         ScrollView {
@@ -33,7 +36,7 @@ struct SwipeSetup<Source: SwipeSource, Removed: View>: View {
         .overlay {
             if source.timeline == nil { ContentUnavailableView("No photos here", systemImage: "photo") }
         }
-        .fullScreenCover(item: $deck, onDismiss: arrange) { SwipeView(source: source, items: $0.items, suggestions: $0.suggestions, better: $0.better) }
+        .fullScreenCover(item: $deck, onDismiss: arrange) { SwipeView(source: source, items: $0.items, suggestions: $0.suggestions, groups: $0.groups) }
         .onAppear {
             source.updateSuggestions()
             guard let bounds = source.timeline?.bounds, start > bounds.upperBound || end > bounds.upperBound else { return }
@@ -49,9 +52,19 @@ struct SwipeSetup<Source: SwipeSource, Removed: View>: View {
 
     private func open(_ suggested: [Source.Item]) {
         let found = source.suggestions.found
-        let ids = Set(found.values.compactMap(\.better))
-        let better = source.reviewable.filter { ids.contains($0.id) }
-        deck = Deck(items: suggested, suggestions: found, better: Dictionary(uniqueKeysWithValues: better.map { ($0.id, $0) }))
+        let worse = Dictionary(grouping: suggested.filter { found[$0.id]?.better != nil }) { found[$0.id]?.better ?? "" }
+        let best = source.reviewable.filter { worse[$0.id] != nil }
+        var groups: [String: [Source.Item]] = [:]
+        // Those on the card of another one, so that no photo is shown twice.
+        var hidden = Set(best.map(\.id))
+        for best in best {
+            let group = Array((worse[best.id] ?? []).prefix(maxGroup - 1))
+            guard let first = group.first else { continue }
+            groups[first.id] = group + [best]
+            // The ones there was no room for are suggested again next time.
+            hidden.formUnion((worse[best.id] ?? []).dropFirst().map(\.id))
+        }
+        deck = Deck(items: suggested.filter { !hidden.contains($0.id) }, suggestions: found, groups: groups)
     }
 
     private var suggested: [Source.Item] {

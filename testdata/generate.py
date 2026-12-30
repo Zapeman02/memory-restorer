@@ -66,6 +66,9 @@ COPIES = [
     Memory("copy A", "2024-05-01 12:09:00", overlay="webp"),
     Memory("copy B", "2024-06-01 12:00:00"),
     Memory("copy B", "2024-06-01 12:09:00", overlay="webp"),
+    Memory("copy C", "2024-07-01 12:00:00"),
+    Memory("copy C", "2024-07-01 12:04:00"),
+    Memory("copy C", "2024-07-01 12:09:00", overlay="webp"),
 ]
 
 ROW_WITHOUT_MEDIA = Memory("deleted memory", "2021-04-04 04:04:04")

@@ -499,7 +499,7 @@ final class SnapRebuildUITests: XCTestCase {
         XCTAssertTrue(app.buttons["open-suggestions"].waitForExistence(timeout: 60))
         app.buttons["open-suggestions"].tap()
         let card = app.descendants(matching: .any)["card"].firstMatch
-        XCTAssertTrue(app.staticTexts["1 of 4"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["1 of 3"].waitForExistence(timeout: 5))
         XCTAssertEqual(card.value as? String, "Also saved with text")
         sleep(2)
         capture("pair")
@@ -512,18 +512,28 @@ final class SnapRebuildUITests: XCTestCase {
         sleep(1)
         capture("pair-marked")
         card.swipeLeft()
-        XCTAssertTrue(app.staticTexts["3 of 4"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["2 of 3"].waitForExistence(timeout: 5))
         // Tapping again takes the mark away.
         right.tap()
         XCTAssertTrue(app.buttons["Remove the other"].waitForExistence(timeout: 5))
         right.tap()
         XCTAssertTrue(app.buttons["Remove both"].waitForExistence(timeout: 5))
         card.swipeLeft()
-        XCTAssertTrue(app.staticTexts["1 kept, 3 removed, 0 maybe"].waitForExistence(timeout: 5))
+        // Three of the same share a card, so none of them is shown again.
+        XCTAssertTrue(app.staticTexts["3 of 3"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Remove all"].exists)
+        XCTAssertTrue(app.buttons["Keep all"].exists)
+        card.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.25)).tap()
+        card.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)).tap()
+        XCTAssertTrue(app.buttons["Remove the others"].waitForExistence(timeout: 5))
+        sleep(2)
+        capture("group-marked")
+        card.swipeLeft()
+        XCTAssertTrue(app.staticTexts["3 kept, 4 removed, 0 maybe"].waitForExistence(timeout: 5))
         app.buttons["Undo last"].tap()
-        XCTAssertTrue(app.staticTexts["3 of 4"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["3 of 3"].waitForExistence(timeout: 5))
         card.swipeRight()
-        XCTAssertTrue(app.staticTexts["3 kept, 1 removed, 0 maybe"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["4 kept, 3 removed, 0 maybe"].waitForExistence(timeout: 5))
     }
 
     func testSettings() throws {
