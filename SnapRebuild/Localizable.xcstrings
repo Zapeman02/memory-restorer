@@ -1231,6 +1231,16 @@
         }
       }
     },
+    "General → iPhone Storage" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allmänt → iPhone-lagring"
+          }
+        }
+      }
+    },
     "Get your files" : {
       "localizations" : {
         "sv" : {
@@ -1257,16 +1267,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Så hämtar du dina filer"
-          }
-        }
-      }
-    },
-    "If only Settings opens, go to General and iPhone Storage." : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Öppnas bara Inställningar går du till Allmänt och iPhone-lagring."
           }
         }
       }
