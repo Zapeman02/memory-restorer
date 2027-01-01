@@ -87,6 +87,17 @@ func matchesGeneratedExport(name: String) async throws {
     }
 }
 
+/// The ZIPs of the first export are deleted by then, but its history is still saved.
+@Test func newExportUsesItsOwnHistory() async throws {
+    let first = try await SnapExport(zips: zips(in: testdata.appending(path: "out/large")))
+    let second = try await SnapExport(zips: zips(in: smallExport), savedHistory: first.history)
+    let alone = try await SnapExport(zips: zips(in: smallExport))
+    #expect(second.history == alone.history)
+    #expect(second.memories.map(\.date) == alone.memories.map(\.date))
+    let newest = try #require(second.history.flatMap(SnapExport.newestDate))
+    #expect(newest >= second.memories.map(\.date).max()!)
+}
+
 @Test func unfinishedDownloadDoesNotStopTheOthers() async throws {
     let good = try zips(in: smallExport)
     let half = FileManager.default.temporaryDirectory.appending(path: "mydata~1700000000000-9.zip")

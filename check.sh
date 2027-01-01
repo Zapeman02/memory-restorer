@@ -16,17 +16,14 @@ swift test --quiet --package-path SnapCore
 [ "${1:-}" = unit ] && { echo "Unit checks passed"; exit; }
 
 app_tests() {
-    xcodebuild -quiet -project SnapRebuild.xcodeproj -scheme SnapRebuild -derivedDataPath DerivedData \
+    xcodebuild -quiet -project MemoryRestorer.xcodeproj -scheme MemoryRestorer -derivedDataPath DerivedData \
         -destination "platform=iOS Simulator,name=${SIMULATOR:-iPhone 17 Pro}" -parallel-testing-enabled NO \
         test -only-testing:"$1"
 }
 # New names every time, since the simulator's Photos remembers what earlier runs saved.
-rm -rf $out/fresh && python3 testdata/generate.py $out/fresh --seed $RANDOM
-
-python3 testdata/server.py $out/small & server=$!
-trap 'kill $server' EXIT
+for export in fresh again; do rm -rf $out/$export && python3 testdata/generate.py $out/$export --seed $RANDOM; done
 
 # The UI tests come first, since they grant the photo access that the other tests need.
-app_tests SnapRebuildUITests
-app_tests SnapRebuildTests
+app_tests MemoryRestorerUITests
+app_tests MemoryRestorerTests
 echo "All checks passed"

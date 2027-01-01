@@ -19,8 +19,8 @@ Memory Restorer is free, open-source software (MIT) developed by an individual, 
 
 - **No data collection.** No accounts, telemetry, analytics, tracking or server.
 - **Local data only.** Photos and videos are handled on the phone and are never uploaded by the app.
-- **Minimal network use.** The app shows Snapchat's own page and downloads the user's files from it, shows Apple's map when the user fills in a place, and lets iOS fetch the user's own files from iCloud.
-- **No access to the password.** The user logs in on Snapchat's page in a web view. The app reads the page only to find the download buttons. The login is kept by iOS until the user logs out in Settings.
+- **Minimal network use.** The app shows Apple's map when the user fills in a place, and lets iOS fetch the user's own files from iCloud.
+- **No connection to Snapchat.** The user downloads the export in Safari and chooses the ZIP files. The app never sees the login.
 - **One permission.** Access to Photos, to save memories and to delete what the user chooses. iOS asks the user before anything is deleted.
 - **One third-party dependency.** ZIPFoundation, pinned to an exact version (see the SBOM).
 

@@ -33,7 +33,7 @@ gh auth status >/dev/null 2>&1 || fail "The GitHub CLI isn't logged in. Run: gh 
 git checkout -q main
 git pull -q --ff-only
 
-project=SnapRebuild.xcodeproj/project.pbxproj
+project=MemoryRestorer.xcodeproj/project.pbxproj
 setting() { sed -n "s/.*$1 = \(.*\);/\1/p" "$project" | head -1; }
 current=$(setting MARKETING_VERSION)
 build=$(($(setting CURRENT_PROJECT_VERSION) + 1))

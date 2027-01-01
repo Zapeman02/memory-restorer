@@ -13,6 +13,7 @@ public struct Fingerprint: Sendable {
     public let aspectRatio: Double
     private let pixels: [UInt8]
     private let hash: UInt64
+    let isBlank: Bool
 
     /// Nil for nearly blank photos.
     public init?(_ image: CGImage) {
@@ -54,6 +55,7 @@ public struct Fingerprint: Sendable {
         }
         self.hash = hash
         self.pixels = pixels
+        isBlank = contrast < Self.minContrast
         aspectRatio = Double(image.width) / Double(image.height)
     }
 
@@ -64,6 +66,9 @@ public struct Fingerprint: Sendable {
         let distance = difference(to: other)
         return distance <= Self.maxDistance ? distance : nil
     }
+
+    /// Whether it may be the same photo, also when both are blank.
+    func looksLike(_ other: Fingerprint) -> Bool { difference(to: other) <= Self.maxDistance }
 
     /// The average colour difference, between 0 and 255.
     func difference(to other: Fingerprint) -> Double {
@@ -82,8 +87,10 @@ public struct MediaFingerprint: Sendable {
 
     /// Nil for a photo.
     private let duration: Double?
+    /// Nil where there is no picture.
+    private let pictures: [Fingerprint?]
     /// Nil where the picture is nearly blank.
-    private let frames: [Fingerprint?]
+    private var frames: [Fingerprint?] { pictures.map { $0?.isBlank == false ? $0 : nil } }
     /// The first picture of a video, or nil when it is nearly blank.
     private let start: Fingerprint?
     public let hasSound: Bool
@@ -94,7 +101,7 @@ public struct MediaFingerprint: Sendable {
         duration = nil
         start = nil
         hasSound = false
-        frames = [Fingerprint(photo)]
+        pictures = [Fingerprint(photo, minContrast: 0)]
     }
 
     public init(video: AVAsset, composition: AVVideoComposition? = nil) async throws {
@@ -105,13 +112,13 @@ public struct MediaFingerprint: Sendable {
         generator.requestedTimeToleranceBefore = .zero
         generator.requestedTimeToleranceAfter = .zero
         let length = try await video.load(.duration).seconds
-        var frames: [Fingerprint?] = []
+        var pictures: [Fingerprint?] = []
         for moment in Self.moments {
             let time = CMTime(seconds: length * moment, preferredTimescale: 600)
-            frames.append(Fingerprint(try await generator.image(at: time).image))
+            pictures.append(Fingerprint(try await generator.image(at: time).image, minContrast: 0))
         }
         duration = length
-        self.frames = frames
+        self.pictures = pictures
         start = Fingerprint(try await generator.image(at: .zero).image)
         var hasSound = false
         for track in try await video.loadTracks(withMediaType: .audio) where !hasSound {
@@ -122,9 +129,10 @@ public struct MediaFingerprint: Sendable {
 
     /// The average colour difference, or nil when it is not the same photo or video.
     public func distance(to other: MediaFingerprint) -> Double? {
-        guard Self.isSameLength(duration, other.duration), frames.count == other.frames.count else { return nil }
+        let frames = frames, others = other.frames
+        guard Self.isSameLength(duration, other.duration), frames.count == others.count else { return nil }
         var distances: [Double] = []
-        for (own, their) in zip(frames, other.frames) {
+        for (own, their) in zip(frames, others) {
             // A moment that is blank in only one of them is too close to the limit to tell.
             guard let own, let their else { continue }
             guard let distance = own.distance(to: their) else { return nil }
@@ -132,6 +140,16 @@ public struct MediaFingerprint: Sendable {
         }
         guard distances.count * 2 > frames.count else { return nil }
         return distances.reduce(0, +) / Double(distances.count)
+    }
+
+    /// True when they look alike, but too much is blank to say that they are the same.
+    public func isTooBlankToTell(from other: MediaFingerprint) -> Bool {
+        guard Self.isSameLength(duration, other.duration), pictures.count == other.pictures.count,
+              distance(to: other) == nil else { return false }
+        return zip(pictures, other.pictures).allSatisfy { own, their in
+            guard let own, let their else { return true }
+            return own.looksLike(their)
+        }
     }
 
     /// A quick look at the length and first picture, to tell whether a video is worth downloading.
