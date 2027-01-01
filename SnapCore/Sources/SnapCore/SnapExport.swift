@@ -94,6 +94,10 @@ public struct SnapExport: Sendable {
         unknownFiles = unknown + overlays.count
     }
 
+    public static func newestDate(inHistory history: Data) -> Date? {
+        (try? MemoryHistory.parse(history))?.map(\.date).max()
+    }
+
     public static func isReadable(_ zip: URL) -> Bool {
         (try? ZipSource(url: zip)) != nil
     }

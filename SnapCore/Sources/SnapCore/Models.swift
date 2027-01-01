@@ -42,6 +42,12 @@ public struct Clip: Identifiable, Hashable, Sendable {
     public let id: String
     public let main: MediaReference
     public let overlay: MediaReference?
+
+    public init(id: String, main: MediaReference, overlay: MediaReference?) {
+        self.id = id
+        self.main = main
+        self.overlay = overlay
+    }
 }
 
 public enum Issue: Codable, Hashable, Sendable {
@@ -81,6 +87,10 @@ public struct Memory: Identifiable, Hashable, Sendable {
     public var overlay: MediaReference? { clips[0].overlay }
     public var hasOverlay: Bool { clips.contains { $0.overlay != nil } }
     public var size: Int64 { clips.reduce(0) { $0 + $1.main.size + ($1.overlay?.size ?? 0) } }
+
+    public var withoutText: Memory {
+        Memory(kind: kind, clips: clips.map { Clip(id: $0.id, main: $0.main, overlay: nil) }, date: date, place: place, issues: issues)
+    }
 
     /// One video out of several, in the given order.
     public static func joining(_ videos: [Memory], issues: [Issue] = []) -> Memory {

@@ -15,9 +15,9 @@ if [[ "$1" == "release" ]]; then
 fi
 
 rm -rf build
-xcodebuild -quiet -project SnapRebuild.xcodeproj -scheme SnapRebuild -configuration Release -derivedDataPath build/derived \
+xcodebuild -quiet -project MemoryRestorer.xcodeproj -scheme MemoryRestorer -configuration Release -derivedDataPath build/derived \
     -destination "generic/platform=iOS" -disableAutomaticPackageResolution CODE_SIGNING_ALLOWED=NO build
-app=build/derived/Build/Products/Release-iphoneos/SnapRebuild.app
+app=build/derived/Build/Products/Release-iphoneos/MemoryRestorer.app
 ipa=build/MemoryRestorer.ipa
 mkdir -p build/package/Payload
 cp -R "$app" build/package/Payload/
